@@ -1,0 +1,101 @@
+---
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import { CodeBlock } from "../../../components/CodeBlock";
+
+const toc = [
+  { id: "hls-adapter", label: "HLS (hls.js + Native)" },
+  { id: "dash-adapter", label: "DASH (dashjs)" },
+  { id: "quality-switching", label: "Quality & Audio Tracks" },
+];
+
+const hlsSnippet = `import Hls from "hls.js";
+import { createVideoPlayer } from "@rekodo/player/video";
+import {
+  createHlsJsAdapter,
+  createNativeHlsAdapter,
+} from "@rekodo/player/streaming";
+
+const player = createVideoPlayer({
+  streamingAdapters: [
+    createHlsJsAdapter(Hls),
+    createNativeHlsAdapter(), // Safari / iOS fallback
+  ],
+});
+
+await player.load({
+  id: "live-set",
+  src: "https://cdn.example.com/live/master.m3u8",
+  title: "Live at Shelter",
+});`;
+
+const dashSnippet = `import * as dashjs from "dashjs";
+import { createVideoPlayer } from "@rekodo/player/video";
+import { createDashJsAdapter } from "@rekodo/player/streaming";
+
+const player = createVideoPlayer({
+  streamingAdapters: [createDashJsAdapter(dashjs)],
+});`;
+---
+
+<DocsLayout
+  product="player"
+  activeSection="streaming"
+  category="Engines & Streaming"
+  title="Streaming (HLS / DASH) — Rekodo Player"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Streaming (HLS / DASH)
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400">
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">
+          @rekodo/player/streaming
+        </code>{" "}
+        provides pluggable BYO adapters for segmented adaptive streaming so your
+        bundle only includes the streaming engine you choose.
+      </p>
+    </header>
+
+    <section id="hls-adapter" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">HLS (hls.js + Native Safari)</h2>
+      <CodeBlock client:load code={hlsSnippet} language="ts" filename="hls-player.ts" />
+    </section>
+
+    <section id="dash-adapter" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">MPEG-DASH (dashjs)</h2>
+      <CodeBlock client:load code={dashSnippet} language="ts" filename="dash-player.ts" />
+    </section>
+
+    <section id="quality-switching" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">Quality &amp; Multi-Audio Tracks</h2>
+      <p class="text-sm text-zinc-400">
+        Once a manifest parses, the engine populates{" "}
+        <code class="font-mono text-xs text-zinc-300">state.qualities</code>,{" "}
+        <code class="font-mono text-xs text-zinc-300">state.currentQuality</code>{" "}
+        (<code class="font-mono text-xs text-zinc-300">-1</code> for Auto), and{" "}
+        <code class="font-mono text-xs text-zinc-300">state.audioTracks</code>.
+        Switch programmatically with{" "}
+        <code class="font-mono text-xs text-violet-300">player.setQuality(levelId)</code>{" "}
+        and{" "}
+        <code class="font-mono text-xs text-violet-300">player.setAudioTrack(trackId)</code>.
+      </p>
+    </section>
+
+    <div class="pt-6 border-t border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/player/video"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-900 transition-all"
+      >
+        <span>Video Engine</span>
+      </a>
+      <a
+        href="/docs/player/react"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>React Hooks</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

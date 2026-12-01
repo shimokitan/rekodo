@@ -17,9 +17,18 @@ interface NavGroup {
 interface MobileDocsNavProps {
   groups: NavGroup[];
   activeSection: string;
+  product?: "ui" | "player";
+  uiVersion?: string;
+  playerVersion?: string;
 }
 
-export function MobileDocsNav({ groups, activeSection }: MobileDocsNavProps) {
+export function MobileDocsNav({
+  groups,
+  activeSection,
+  product = "ui",
+  uiVersion = "v0.1.4",
+  playerVersion = "v0.0.2",
+}: MobileDocsNavProps) {
   const [open, setOpen] = useState(false);
 
   const activeItem = groups
@@ -60,6 +69,50 @@ export function MobileDocsNav({ groups, activeSection }: MobileDocsNavProps) {
         description="Select a section or component"
       >
         <div className="overflow-y-auto max-h-[calc(100vh-8rem)] pr-1 py-2 space-y-6 rkd-scrollbar">
+          {/* Product Switcher: UI | Player - Version */}
+          <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/80 p-1">
+            <div className="grid grid-cols-2 items-center gap-1">
+              <a
+                href="/docs/introduction"
+                onClick={() => setOpen(false)}
+                aria-current={product === "ui" ? "true" : undefined}
+                className={`flex items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs transition-colors ${
+                  product === "ui"
+                    ? "border-zinc-800 bg-zinc-900 font-semibold text-white"
+                    : "border-transparent font-medium text-zinc-400 hover:bg-zinc-900/60 hover:text-white"
+                }`}
+              >
+                <span>UI</span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    product === "ui" ? "font-medium text-violet-400" : "text-zinc-500"
+                  }`}
+                >
+                  {uiVersion}
+                </span>
+              </a>
+              <a
+                href="/docs/player/introduction"
+                onClick={() => setOpen(false)}
+                aria-current={product === "player" ? "true" : undefined}
+                className={`flex items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs transition-colors ${
+                  product === "player"
+                    ? "border-zinc-800 bg-zinc-900 font-semibold text-white"
+                    : "border-transparent font-medium text-zinc-400 hover:bg-zinc-900/60 hover:text-white"
+                }`}
+              >
+                <span>Player</span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    product === "player" ? "font-medium text-violet-400" : "text-zinc-500"
+                  }`}
+                >
+                  {playerVersion}
+                </span>
+              </a>
+            </div>
+          </div>
+
           {groups.map((group) => (
             <div key={group.title}>
               <div className="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">

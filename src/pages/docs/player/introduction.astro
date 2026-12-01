@@ -1,0 +1,124 @@
+---
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+
+const toc = [
+  { id: "overview", label: "Overview" },
+  { id: "architecture", label: "Subpath Architecture" },
+  { id: "features", label: "Key Capabilities" },
+];
+---
+
+<DocsLayout
+  product="player"
+  activeSection="introduction"
+  category="Getting Started"
+  title="Introduction — Rekodo Player"
+  toc={toc}
+>
+  <div class="space-y-10">
+    <section id="overview" class="scroll-mt-24">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-medium text-violet-300">
+        EXPERIMENTAL · @rekodo/player
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Introduction
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-zinc-400">
+        <strong class="font-semibold text-white">@rekodo/player</strong> is a
+        100% headless, zero-dependency audio and video playback engine designed
+        to pair seamlessly with{" "}
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">
+          @rekodo/react
+        </code>{" "}
+        or any custom UI.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-zinc-400">
+        It owns playback state, HTML5 media lifecycle, queue ordering, chapters
+        &amp; segments, A-B looping, Web Audio spectrum analysis, streaming
+        adapters (HLS/DASH), and Media Session integration — without shipping a
+        single line of CSS or DOM chrome.
+      </p>
+    </section>
+
+    <section
+      id="architecture"
+      class="scroll-mt-24 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-6 space-y-4"
+    >
+      <h2 class="text-lg font-semibold text-zinc-100">Subpath Architecture</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div class="rounded-xl border border-zinc-800/80 bg-black/60 p-4">
+          <code class="font-mono text-xs text-violet-300">@rekodo/player</code>
+          <p class="mt-1.5 text-xs text-zinc-400">
+            Framework-agnostic core: MediaEngine, QueueManager, LRC parser,
+            Media Session, persistence, and keyboard shortcuts.
+          </p>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-black/60 p-4">
+          <code class="font-mono text-xs text-violet-300">@rekodo/player/audio</code>
+          <p class="mt-1.5 text-xs text-zinc-400">
+            createAudioPlayer(), Web Audio AnalyserNode levels, and waveform
+            peak extraction utilities.
+          </p>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-black/60 p-4">
+          <code class="font-mono text-xs text-violet-300">@rekodo/player/video</code>
+          <p class="mt-1.5 text-xs text-zinc-400">
+            createVideoPlayer(), Fullscreen, Picture-in-Picture, WebVTT
+            TextTracks, and idle controls timer.
+          </p>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-black/60 p-4">
+          <code class="font-mono text-xs text-violet-300">@rekodo/player/streaming</code>
+          <p class="mt-1.5 text-xs text-zinc-400">
+            BYO adapters for hls.js, dashjs, and native Safari HLS with quality
+            &amp; multi-audio switching.
+          </p>
+        </div>
+        <div class="sm:col-span-2 rounded-xl border border-zinc-800/80 bg-black/60 p-4">
+          <code class="font-mono text-xs text-violet-300">@rekodo/player/react</code>
+          <p class="mt-1.5 text-xs text-zinc-400">
+            React 18/19 hooks powered by useSyncExternalStore: PlayerProvider,
+            useAudioPlayer, useVideoPlayer, usePlayerState, useAudioAnalyser,
+            and useKeyboardShortcuts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">Key Capabilities</h2>
+      <ul class="space-y-2.5 text-sm text-zinc-400">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500"></span>
+          <span><strong class="text-zinc-200">Zero runtime dependencies:</strong> React, hls.js, and dashjs are strictly optional.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500"></span>
+          <span><strong class="text-zinc-200">Segmentation built in:</strong> Named chapters/segments, A-B looping, and HLS/DASH adaptive streaming.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500"></span>
+          <span><strong class="text-zinc-200">SSR-safe:</strong> Safely renders in Astro, Next.js, and Remix without touching DOM globals on the server.</span>
+        </li>
+      </ul>
+    </section>
+
+    <div class="pt-6 border-t border-zinc-800 flex justify-between items-center">
+      <a
+        href="/player"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-900 transition-all"
+      >
+        <span>Live Playground</span>
+      </a>
+      <a
+        href="/docs/player/installation"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Installation</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

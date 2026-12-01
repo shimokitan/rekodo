@@ -1,0 +1,118 @@
+---
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import { CodeBlock } from "../../../components/CodeBlock";
+
+const toc = [
+  { id: "create-audio-player", label: "createAudioPlayer" },
+  { id: "analyser", label: "Web Audio Analyser" },
+  { id: "chapters-loop", label: "Chapters & A-B Loop" },
+  { id: "lyrics-peaks", label: "LRC Lyrics & Waveform Peaks" },
+];
+
+const audioSnippet = `import { createAudioPlayer } from "@rekodo/player/audio";
+
+const player = createAudioPlayer({
+  tracks: [
+    {
+      id: "side-a",
+      src: "/audio/chazawa-rain.mp3",
+      title: "Chazawa Rain",
+      artist: "Shimokita Sessions",
+      chapters: [
+        { id: "intro", title: "Intro", startTime: 0, endTime: 18 },
+        { id: "groove", title: "Main Groove", startTime: 18, endTime: 140 },
+      ],
+      lyrics: "[00:00.00]Neon reflections\\n[00:18.50]Needle drops",
+    },
+  ],
+  analyser: true,
+  persist: true,
+});
+
+await player.play();
+player.seekToChapter("groove");
+player.setLoopRange({ start: 20, end: 40 });`;
+
+const peaksSnippet = `import { extractPeaksFromUrl } from "@rekodo/player/audio";
+
+const peaks = await extractPeaksFromUrl("/audio/chazawa-rain.mp3", 64);
+// Pass directly into <Waveform peaks={peaks} />`;
+---
+
+<DocsLayout
+  product="player"
+  activeSection="audio"
+  category="Engines & Streaming"
+  title="Audio Engine — Rekodo Player"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Audio Engine
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400">
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">
+          @rekodo/player/audio
+        </code>{" "}
+        extends the core media engine with Web Audio{" "}
+        <code class="font-mono text-xs text-zinc-200">AnalyserNode</code>{" "}
+        spectrum levels, waveform peak extraction, and automatic LRC lyrics syncing.
+      </p>
+    </header>
+
+    <section id="create-audio-player" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">createAudioPlayer()</h2>
+      <CodeBlock client:load code={audioSnippet} language="ts" filename="audio-engine.ts" />
+    </section>
+
+    <section id="analyser" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">Web Audio Analyser</h2>
+      <p class="text-sm text-zinc-400">
+        Pass <code class="font-mono text-xs text-violet-300">analyser: true</code>{" "}
+        (or custom FFT options) to connect an <code class="font-mono text-xs text-zinc-300">AnalyserNode</code>{" "}
+        on play. Call <code class="font-mono text-xs text-zinc-300">player.getFrequencyLevels(bars)</code>{" "}
+        or use the <code class="font-mono text-xs text-zinc-300">useAudioAnalyser()</code>{" "}
+        React hook to drive live equalizers.
+      </p>
+    </section>
+
+    <section id="chapters-loop" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">Chapters &amp; A-B Loop</h2>
+      <p class="text-sm text-zinc-400">
+        Attach <code class="font-mono text-xs text-zinc-300">chapters</code> to any track
+        and navigate with <code class="font-mono text-xs text-zinc-300">seekToChapter(id)</code>,{" "}
+        <code class="font-mono text-xs text-zinc-300">nextChapter()</code>, and{" "}
+        <code class="font-mono text-xs text-zinc-300">prevChapter()</code>.
+        Loop any segment with <code class="font-mono text-xs text-zinc-300">setLoopRange(&#123; start, end &#125;)</code>{" "}
+        and clear with <code class="font-mono text-xs text-zinc-300">clearLoopRange()</code>.
+      </p>
+    </section>
+
+    <section id="lyrics-peaks" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">LRC Lyrics &amp; Waveform Peaks</h2>
+      <p class="text-sm text-zinc-400">
+        Pass raw LRC text or <code class="font-mono text-xs text-zinc-300">LyricLine[]</code>{" "}
+        on <code class="font-mono text-xs text-zinc-300">track.lyrics</code> to
+        automatically compute <code class="font-mono text-xs text-zinc-300">activeLyricIndex</code>.
+        Decode normalized peaks (0..1) for <code class="font-mono text-xs text-zinc-300">&lt;Waveform /&gt;</code>:
+      </p>
+      <CodeBlock client:load code={peaksSnippet} language="ts" filename="peaks.ts" />
+    </section>
+
+    <div class="pt-6 border-t border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/player/installation"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-900 transition-all"
+      >
+        <span>Installation</span>
+      </a>
+      <a
+        href="/docs/player/video"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Video Engine</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

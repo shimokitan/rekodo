@@ -2,6 +2,10 @@
 import RootLayout from "./RootLayout.astro";
 import { Breadcrumb } from "@rekodo/react";
 import { MobileDocsNav } from "../components/MobileDocsNav";
+import pkg from "../../package.json";
+
+const uiVersion = `v${(pkg.dependencies["@rekodo/react"] ?? "0.1.4").replace(/^[^\d]*/, "")}`;
+const playerVersion = `v${(pkg.dependencies["@rekodo/player"] ?? "0.0.2").replace(/^[^\d]*/, "")}`;
 
 interface TocItem {
   id: string;
@@ -10,6 +14,7 @@ interface TocItem {
 
 interface Props {
   activeSection: string;
+  product?: "ui" | "player";
   title?: string;
   category?: string;
   toc?: TocItem[];
@@ -17,12 +22,39 @@ interface Props {
 
 const {
   activeSection,
+  product = "ui",
   title = "Docs — Rekodo",
   category = "Getting Started",
   toc = [],
 } = Astro.props;
 
-const SIDEBAR_GROUPS = [
+const PLAYER_SIDEBAR_GROUPS = [
+  {
+    title: "Getting Started",
+    items: [
+      { id: "introduction", label: "Introduction", href: "/docs/player/introduction" },
+      { id: "installation", label: "Installation", href: "/docs/player/installation" },
+    ],
+  },
+  {
+    title: "Engines & Streaming",
+    items: [
+      { id: "audio", label: "Audio Engine", href: "/docs/player/audio" },
+      { id: "video", label: "Video Engine", href: "/docs/player/video" },
+      { id: "streaming", label: "Streaming (HLS / DASH)", href: "/docs/player/streaming" },
+    ],
+  },
+  {
+    title: "Integrations",
+    items: [
+      { id: "react", label: "React Hooks", href: "/docs/player/react" },
+      { id: "audio-demo", label: "Audio Playground", href: "/player/audio", badge: "Demo" },
+      { id: "video-demo", label: "Video Playground", href: "/player/video", badge: "Demo" },
+    ],
+  },
+];
+
+const UI_SIDEBAR_GROUPS = [
   {
     title: "Getting Started",
     items: [
@@ -114,6 +146,7 @@ const SIDEBAR_GROUPS = [
   },
 ];
 
+const SIDEBAR_GROUPS = product === "player" ? PLAYER_SIDEBAR_GROUPS : UI_SIDEBAR_GROUPS;
 const allItems = SIDEBAR_GROUPS.flatMap((g) => g.items);
 const activeLabel =
   allItems.find((item) => item.id === activeSection)?.label ?? activeSection;
@@ -129,7 +162,14 @@ const activeLabel =
   </div>
 
   <!-- Mobile Docs Drawer Navigation -->
-  <MobileDocsNav client:load groups={SIDEBAR_GROUPS} activeSection={activeSection} />
+  <MobileDocsNav
+    client:load
+    groups={SIDEBAR_GROUPS}
+    activeSection={activeSection}
+    product={product}
+    uiVersion={uiVersion}
+    playerVersion={playerVersion}
+  />
 
   <!-- 3-Column Documentation Shell -->
   <div class="mx-auto flex w-full max-w-[1440px] flex-1 px-4 sm:px-6 lg:px-8">
@@ -138,8 +178,54 @@ const activeLabel =
       <nav
         id="docs-sidebar"
         aria-label="Documentation"
-        class="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto rkd-sidebar-scroll py-8 pr-5 space-y-5"
+        class="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto rkd-sidebar-scroll py-6 pr-5 space-y-5"
       >
+        <!-- Product Switcher: UI | Player - Version -->
+        <div class="rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-100/70 dark:bg-zinc-950/80 p-1">
+          <div class="grid grid-cols-2 items-center gap-1">
+            <a
+              href="/docs/introduction"
+              aria-current={product === "ui" ? "true" : undefined}
+              class={`flex items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs transition-colors ${
+                product === "ui"
+                  ? "bg-white dark:bg-zinc-900 border-zinc-200/80 dark:border-zinc-800 font-semibold text-zinc-950 dark:text-white shadow-xs"
+                  : "border-transparent font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-900/60 hover:text-zinc-950 dark:hover:text-white"
+              }`}
+            >
+              <span>UI</span>
+              <span
+                class={`font-mono text-[10px] ${
+                  product === "ui"
+                    ? "font-medium text-violet-600 dark:text-violet-400"
+                    : "text-zinc-500"
+                }`}
+              >
+                {uiVersion}
+              </span>
+            </a>
+            <a
+              href="/docs/player/introduction"
+              aria-current={product === "player" ? "true" : undefined}
+              class={`flex items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs transition-colors ${
+                product === "player"
+                  ? "bg-white dark:bg-zinc-900 border-zinc-200/80 dark:border-zinc-800 font-semibold text-zinc-950 dark:text-white shadow-xs"
+                  : "border-transparent font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-900/60 hover:text-zinc-950 dark:hover:text-white"
+              }`}
+            >
+              <span>Player</span>
+              <span
+                class={`font-mono text-[10px] ${
+                  product === "player"
+                    ? "font-medium text-violet-600 dark:text-violet-400"
+                    : "text-zinc-500"
+                }`}
+              >
+                {playerVersion}
+              </span>
+            </a>
+          </div>
+        </div>
+
         {SIDEBAR_GROUPS.map((group, idx) => (
           <div class={idx > 0 ? "pt-5 border-t border-zinc-200/70 dark:border-zinc-800/70" : ""}>
             <div class="mb-2.5 px-2.5">
@@ -186,18 +272,24 @@ const activeLabel =
           <Breadcrumb
             variant="station"
             items={
-              activeSection === "components"
+              product === "player"
                 ? [
-                    { label: "Docs", href: "/docs/introduction" },
+                    { label: "Docs", href: "/docs" },
+                    { label: "Player", href: "/docs/player/introduction" },
+                    { label: activeLabel, current: true },
+                  ]
+                : activeSection === "components"
+                ? [
+                    { label: "Docs", href: "/docs" },
                     { label: "Components", current: true },
                   ]
                 : category === "Getting Started"
                 ? [
-                    { label: "Docs", href: "/docs/introduction" },
+                    { label: "Docs", href: "/docs" },
                     { label: activeLabel, current: true },
                   ]
                 : [
-                    { label: "Docs", href: "/docs/introduction" },
+                    { label: "Docs", href: "/docs" },
                     { label: "Components", href: "/docs/components" },
                     { label: activeLabel, current: true },
                   ]

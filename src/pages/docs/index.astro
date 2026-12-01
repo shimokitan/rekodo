@@ -1,4 +1,179 @@
 ---
-// Redirect /docs to /docs/introduction
-return Astro.redirect('/docs/introduction');
+import RootLayout from "../../layouts/RootLayout.astro";
+import pkg from "../../../package.json";
+
+const uiVersion = `v${(pkg.dependencies["@rekodo/react"] ?? "0.1.4").replace(/^[^\d]*/, "")}`;
+const playerVersion = `v${(pkg.dependencies["@rekodo/player"] ?? "0.0.2").replace(/^[^\d]*/, "")}`;
 ---
+
+<RootLayout
+  title="Documentation — Rekodo"
+  description="Choose documentation for Rekodo UI (@rekodo/react) or Rekodo Player (@rekodo/player)."
+  activeNav="docs"
+>
+  <div aria-hidden="true" class="rkd-ashen-backdrop">
+    <div class="rkd-ashen-smoke"></div>
+    <div class="rkd-ashen-plume"></div>
+    <div class="rkd-ashen-grease"></div>
+    <div class="rkd-ashen-vignette"></div>
+  </div>
+
+  <div class="mx-auto flex w-full max-w-[1100px] flex-1 flex-col justify-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <div class="max-w-2xl space-y-4">
+      <p class="font-mono text-xs uppercase tracking-widest text-violet-400">
+        DOCUMENTATION
+      </p>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white">
+        Choose a product.
+      </h1>
+      <p class="text-base leading-relaxed text-zinc-400">
+        Rekodo splits visual craft and media playback into two focused packages.
+        Use them together or independently.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Rekodo UI Card -->
+      <div class="group relative flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-zinc-950/90 p-7 sm:p-8 transition-colors hover:border-zinc-700">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-violet-400">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+                  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+                  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+                </svg>
+              </span>
+              <code class="font-mono text-xs text-zinc-400">@rekodo/react</code>
+            </div>
+            <span class="rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+              {uiVersion}
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight text-white">
+              Rekodo UI
+            </h2>
+            <p class="text-sm leading-relaxed text-zinc-400">
+              Presentational, audio-first React component library with 46 tactile
+              primitives — spinning vinyl, cassette decks, mirrored waveforms,
+              lyrics sheets, setlists, and standard UI controls.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a
+              href="/docs/installation"
+              class="rounded-lg border border-zinc-800/80 bg-black/60 px-2.5 py-1 font-mono text-[11px] text-zinc-400 hover:border-zinc-700 hover:text-white transition-colors"
+            >
+              Installation
+            </a>
+            <a
+              href="/docs/components"
+              class="rounded-lg border border-zinc-800/80 bg-black/60 px-2.5 py-1 font-mono text-[11px] text-zinc-400 hover:border-zinc-700 hover:text-white transition-colors"
+            >
+              Components
+            </a>
+            <a
+              href="/docs/theming"
+              class="rounded-lg border border-zinc-800/80 bg-black/60 px-2.5 py-1 font-mono text-[11px] text-zinc-400 hover:border-zinc-700 hover:text-white transition-colors"
+            >
+              Theming
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-zinc-800/80">
+          <a
+            href="/docs/introduction"
+            class="inline-flex w-full items-center justify-between rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 transition-colors"
+          >
+            <span>Open Rekodo UI Docs</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Rekodo Player Card -->
+      <div class="group relative flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-zinc-950/90 p-7 sm:p-8 transition-colors hover:border-violet-500/40">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10 text-violet-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M6 12c0-1.7.7-3.2 1.8-4.2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M18 12c0 1.7-.7 3.2-1.8 4.2" />
+                </svg>
+              </span>
+              <code class="font-mono text-xs text-zinc-400">@rekodo/player</code>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="rounded-full border border-violet-500/35 bg-violet-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-violet-300">
+                Experimental
+              </span>
+              <span class="rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                {playerVersion}
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight text-white">
+              Rekodo Player
+            </h2>
+            <p class="text-sm leading-relaxed text-zinc-400">
+              Headless, zero-dependency audio &amp; video playback engine with
+              queue management, chapters &amp; segments, A-B looping, Web Audio
+              analysis, HLS/DASH adapters, and React hooks.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a
+              href="/docs/player/installation"
+              class="rounded-lg border border-zinc-800/80 bg-black/60 px-2.5 py-1 font-mono text-[11px] text-zinc-400 hover:border-zinc-700 hover:text-white transition-colors"
+            >
+              Installation
+            </a>
+            <a
+              href="/docs/player/streaming"
+              class="rounded-lg border border-zinc-800/80 bg-black/60 px-2.5 py-1 font-mono text-[11px] text-zinc-400 hover:border-zinc-700 hover:text-white transition-colors"
+            >
+              HLS / DASH
+            </a>
+            <a
+              href="/docs/player/react"
+              class="rounded-lg border border-zinc-800/80 bg-black/60 px-2.5 py-1 font-mono text-[11px] text-zinc-400 hover:border-zinc-700 hover:text-white transition-colors"
+            >
+              React Hooks
+            </a>
+            <a
+              href="/player"
+              class="rounded-lg border border-zinc-800/80 bg-black/60 px-2.5 py-1 font-mono text-[11px] text-violet-300 hover:border-violet-500/40 transition-colors"
+            >
+              Live Demo
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-zinc-800/80">
+          <a
+            href="/docs/player/introduction"
+            class="inline-flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white hover:border-violet-500/50 hover:bg-zinc-800/90 transition-colors"
+          >
+            <span>Open Rekodo Player Docs</span>
+            <svg class="h-4 w-4 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</RootLayout>

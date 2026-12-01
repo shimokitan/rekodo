@@ -1,0 +1,18 @@
+---
+import RootLayout from "../../layouts/RootLayout.astro";
+import { PlayerVideoDemo } from "../../components/PlayerVideoDemo";
+---
+
+<RootLayout
+  title="Video Playground — Rekodo Player"
+  description="Interactive Video Engine playground wired to @rekodo/player/react and @rekodo/react VideoPlayer."
+  activeNav="player"
+>
+  <div aria-hidden="true" class="rkd-ashen-backdrop">
+    <div class="rkd-ashen-smoke"></div>
+    <div class="rkd-ashen-plume"></div>
+    <div class="rkd-ashen-grease"></div>
+    <div class="rkd-ashen-vignette"></div>
+  </div>
+  <PlayerVideoDemo client:load />
+</RootLayout>

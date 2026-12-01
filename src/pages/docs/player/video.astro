@@ -1,0 +1,110 @@
+---
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import { CodeBlock } from "../../../components/CodeBlock";
+
+const toc = [
+  { id: "create-video-player", label: "createVideoPlayer" },
+  { id: "rekodo-ui", label: "Wiring to VideoPlayer UI" },
+  { id: "controls", label: "Fullscreen, PiP & Captions" },
+];
+
+const videoSnippet = `import { useVideoPlayer } from "@rekodo/player/react";
+import { VideoPlayer } from "@rekodo/react";
+
+export function CinemaMonitor() {
+  const video = useVideoPlayer({
+    tracks: [
+      {
+        id: "demo",
+        src: "https://files.vidstack.io/sprite-fight/720p.mp4",
+        poster: "https://files.vidstack.io/sprite-fight/poster.webp",
+        title: "Sprite Fright",
+      },
+    ],
+  });
+
+  return (
+    <VideoPlayer
+      ref={video.containerRef}
+      videoRef={video.videoRef}
+      isPlaying={video.isPlaying}
+      currentTime={video.currentTime}
+      duration={video.duration}
+      buffered={video.bufferedProgress * video.duration}
+      volume={video.volume}
+      muted={video.muted}
+      playbackRate={video.playbackRate}
+      isFullscreen={video.isFullscreen}
+      onPlayPause={video.toggle}
+      onSeek={video.seek}
+      onVolumeChange={video.setVolume}
+      onMuteToggle={video.toggleMute}
+      onPlaybackRateChange={video.setPlaybackRate}
+      onPipToggle={video.togglePiP}
+      onFullscreenToggle={video.toggleFullscreen}
+    />
+  );
+}`;
+---
+
+<DocsLayout
+  product="player"
+  activeSection="video"
+  category="Engines & Streaming"
+  title="Video Engine — Rekodo Player"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Video Engine
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400">
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">
+          @rekodo/player/video
+        </code>{" "}
+        adds Fullscreen API, Picture-in-Picture (PiP), WebVTT{" "}
+        <code class="font-mono text-xs text-zinc-200">TextTrack</code> caption
+        management, resolution tracking, and an auto-idle chrome controller.
+      </p>
+    </header>
+
+    <section id="create-video-player" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">Wiring to @rekodo/react VideoPlayer</h2>
+      <CodeBlock client:load code={videoSnippet} language="tsx" filename="CinemaMonitor.tsx" />
+    </section>
+
+    <section id="controls" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">Fullscreen, PiP &amp; Captions</h2>
+      <ul class="space-y-2 text-sm text-zinc-400">
+        <li>
+          <code class="font-mono text-xs text-violet-300">toggleFullscreen()</code> — targets <code class="font-mono text-xs text-zinc-300">containerRef</code> (or the video element) with Safari webkit fallbacks.
+        </li>
+        <li>
+          <code class="font-mono text-xs text-violet-300">togglePiP()</code> — enters/exits Picture-in-Picture and tracks <code class="font-mono text-xs text-zinc-300">isPiP</code> + <code class="font-mono text-xs text-zinc-300">pipSupported</code>.
+        </li>
+        <li>
+          <code class="font-mono text-xs text-violet-300">setTextTrack(index)</code> / <code class="font-mono text-xs text-zinc-300">disableTextTracks()</code> — toggles WebVTT subtitles &amp; captions.
+        </li>
+        <li>
+          <code class="font-mono text-xs text-violet-300">notifyUserActivity()</code> — resets the auto-idle timer (<code class="font-mono text-xs text-zinc-300">isIdle</code>) for auto-hiding player controls.
+        </li>
+      </ul>
+    </section>
+
+    <div class="pt-6 border-t border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/player/audio"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-900 transition-all"
+      >
+        <span>Audio Engine</span>
+      </a>
+      <a
+        href="/docs/player/streaming"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Streaming (HLS / DASH)</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

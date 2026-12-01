@@ -1,0 +1,30 @@
+---
+import RootLayout from "../../layouts/RootLayout.astro";
+import { PlayerHero } from "../../components/PlayerHero";
+---
+
+<RootLayout
+  title="Rekodo Player — Headless Audio & Video Engine (Experimental)"
+  description="Headless, zero-dependency audio & video playback engine with streaming adapters, chapters, A-B loop, Web Audio analysis, and React hooks."
+  activeNav="player"
+>
+  <div aria-hidden="true" class="rkd-ashen-backdrop">
+    <div class="rkd-ashen-smoke"></div>
+    <div class="rkd-ashen-plume"></div>
+    <div class="rkd-ashen-grease"></div>
+    <div class="rkd-ashen-vignette"></div>
+  </div>
+  <div aria-hidden="true" class="rkd-ashen-band top-[38%]">
+    <div class="rkd-ashen-smoke"></div>
+    <div class="rkd-ashen-plume"></div>
+    <div class="rkd-ashen-grease"></div>
+    <div class="rkd-ashen-vignette"></div>
+  </div>
+  <div aria-hidden="true" class="rkd-ashen-band top-[74%]">
+    <div class="rkd-ashen-smoke"></div>
+    <div class="rkd-ashen-plume"></div>
+    <div class="rkd-ashen-grease"></div>
+    <div class="rkd-ashen-vignette"></div>
+  </div>
+  <PlayerHero client:load />
+</RootLayout>

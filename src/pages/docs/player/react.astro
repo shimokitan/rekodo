@@ -1,0 +1,106 @@
+---
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import { CodeBlock } from "../../../components/CodeBlock";
+
+const toc = [
+  { id: "hooks", label: "Available Hooks" },
+  { id: "provider", label: "Global PlayerProvider" },
+  { id: "shortcuts", label: "Keyboard Shortcuts" },
+];
+
+const providerSnippet = `import { createAudioPlayer } from "@rekodo/player/audio";
+import {
+  PlayerProvider,
+  usePlayerContext,
+  usePlayerState,
+} from "@rekodo/player/react";
+
+const globalPlayer = createAudioPlayer({ persist: true });
+
+export function App({ children }) {
+  return (
+    <PlayerProvider player={globalPlayer}>
+      {children}
+      <MiniBar />
+    </PlayerProvider>
+  );
+}
+
+function MiniBar() {
+  const player = usePlayerContext();
+  const state = usePlayerState(player);
+  return (
+    <button onClick={() => player.toggle()}>
+      {state.isPlaying ? "Pause" : "Play"} — {state.currentTrack?.title}
+    </button>
+  );
+}`;
+
+const shortcutsSnippet = `import { useAudioPlayer, useKeyboardShortcuts } from "@rekodo/player/react";
+
+const audio = useAudioPlayer({ tracks });
+useKeyboardShortcuts(audio.player, {
+  seekStep: 5,
+  largeSeekStep: 10,
+  volumeStep: 0.05,
+});`;
+---
+
+<DocsLayout
+  product="player"
+  activeSection="react"
+  category="Integrations"
+  title="React Hooks — Rekodo Player"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        React Hooks
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400">
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">
+          @rekodo/player/react
+        </code>{" "}
+        ships tear-free React 18/19 bindings built on{" "}
+        <code class="font-mono text-xs text-zinc-200">useSyncExternalStore</code>.
+      </p>
+    </header>
+
+    <section id="hooks" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">Available Hooks</h2>
+      <ul class="space-y-2 text-sm text-zinc-400">
+        <li><code class="font-mono text-xs text-violet-300">useAudioPlayer(options)</code> — manages an AudioPlayerEngine lifecycle + reactive state &amp; actions.</li>
+        <li><code class="font-mono text-xs text-violet-300">useVideoPlayer(options)</code> — manages a VideoPlayerEngine with <code class="font-mono text-xs text-zinc-300">videoRef</code> &amp; <code class="font-mono text-xs text-zinc-300">containerRef</code>.</li>
+        <li><code class="font-mono text-xs text-violet-300">usePlayerState(engine)</code> — subscribes to any external MediaEngine instance.</li>
+        <li><code class="font-mono text-xs text-violet-300">useAudioAnalyser(engine, &#123; bars, fps &#125;)</code> — samples live normalized spectrum levels (0..1) on animation frames.</li>
+        <li><code class="font-mono text-xs text-violet-300">useKeyboardShortcuts(engine, options)</code> — binds Space/K, Arrow keys, J/L, M, F, P, and 0–9.</li>
+      </ul>
+    </section>
+
+    <section id="provider" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">Global PlayerProvider</h2>
+      <CodeBlock client:load code={providerSnippet} language="tsx" filename="App.tsx" />
+    </section>
+
+    <section id="shortcuts" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold text-zinc-100">Keyboard Shortcuts</h2>
+      <CodeBlock client:load code={shortcutsSnippet} language="tsx" filename="Shortcuts.tsx" />
+    </section>
+
+    <div class="pt-6 border-t border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/player/streaming"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-900 transition-all"
+      >
+        <span>Streaming</span>
+      </a>
+      <a
+        href="/player"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Try Live Playground</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

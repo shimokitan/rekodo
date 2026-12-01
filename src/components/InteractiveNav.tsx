@@ -1,15 +1,46 @@
-import React, { useEffect, useState } from "react";
-import { Search, Github, Menu, X, ArrowRight } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Search,
+  Github,
+  Menu,
+  X,
+  ArrowRight,
+  ChevronDown,
+  Layers,
+  Disc3,
+} from "lucide-react";
 import { SearchModal } from "./SearchModal";
 
 interface Props {
-  activeNav: "overview" | "docs";
+  activeNav: "overview" | "docs" | "player";
 }
+
+const PRODUCTS = [
+  {
+    id: "ui",
+    name: "Rekodo UI",
+    href: "/docs/introduction",
+    description: "Tactile React UI primitives for indie music & audio apps.",
+    badge: null as string | null,
+    icon: Layers,
+  },
+  {
+    id: "player",
+    name: "Rekodo Player",
+    href: "/player",
+    description:
+      "Headless audio & video engine with streaming, chapters, and React hooks.",
+    badge: "Experimental",
+    icon: Disc3,
+  },
+];
 
 export default function InteractiveNav({ activeNav }: Props) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,17 +59,120 @@ export default function InteractiveNav({ activeNav }: Props) {
       } else if (e.key === "Escape") {
         setSearchOpen(false);
         setMobileMenuOpen(false);
+        setProductsOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (!productsOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setProductsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [productsOpen]);
+
   const navItems = [
-    { href: "/docs/introduction", label: "Docs", id: "docs" },
+    { href: "/docs", label: "Docs", id: "docs" as const },
   ];
 
-  const isHome = activeNav === "overview";
+  const isHome = activeNav === "overview" || activeNav === "player";
+
+  const productsDropdown = (pill: boolean) => (
+    <div ref={dropdownRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setProductsOpen((prev) => !prev)}
+        aria-expanded={productsOpen}
+        aria-haspopup="menu"
+        className={`inline-flex items-center gap-1.5 font-medium transition-colors cursor-pointer ${
+          pill
+            ? `rounded-full px-4 py-1.5 text-xs sm:text-sm ${
+                productsOpen || activeNav === "player"
+                  ? "text-white bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+                  : "text-zinc-400 hover:text-white hover:bg-white/5"
+              }`
+            : `rounded-lg px-3.5 py-1.5 text-sm ${
+                productsOpen || activeNav === "player"
+                  ? "text-white bg-zinc-800/80"
+                  : "text-zinc-400 hover:text-white hover:bg-zinc-900/70"
+              }`
+        }`}
+      >
+        <span>Products</span>
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+            productsOpen ? "rotate-180 text-violet-400" : "text-zinc-500"
+          }`}
+        />
+      </button>
+
+      {productsOpen && (
+        <div
+          role="menu"
+          className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[340px] rounded-2xl border border-zinc-800/90 bg-zinc-950/95 p-2 backdrop-blur-2xl shadow-[0_16px_48px_rgba(0,0,0,0.75)]"
+        >
+          <div className="px-2.5 pt-1.5 pb-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+            Ecosystem
+          </div>
+          <div className="flex flex-col gap-1">
+            {PRODUCTS.map((product) => {
+              const Icon = product.icon;
+              const isCurrent =
+                (product.id === "player" && activeNav === "player") ||
+                (product.id === "ui" && activeNav === "docs");
+              return (
+                <a
+                  key={product.id}
+                  href={product.href}
+                  role="menuitem"
+                  onClick={() => setProductsOpen(false)}
+                  className={`group flex items-start gap-3 rounded-xl p-2.5 transition-colors ${
+                    isCurrent
+                      ? "bg-zinc-900/90 border border-zinc-800"
+                      : "border border-transparent hover:bg-zinc-900/70 hover:border-zinc-800/80"
+                  }`}
+                >
+                  <div
+                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                      isCurrent
+                        ? "border-violet-500/40 bg-violet-500/15 text-violet-300"
+                        : "border-zinc-800 bg-zinc-900 text-zinc-400 group-hover:border-violet-500/30 group-hover:text-violet-300"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-medium text-zinc-100 group-hover:text-white">
+                        {product.name}
+                      </span>
+                      {product.badge && (
+                        <span className="rounded-full border border-violet-500/35 bg-violet-500/15 px-2 py-0.5 font-mono text-[10px] font-medium text-violet-300">
+                          {product.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">
+                      {product.description}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 
   const searchButton = (
     <button
@@ -64,7 +198,7 @@ export default function InteractiveNav({ activeNav }: Props) {
 
   const githubLink = (
     <a
-      href="https://github.com/rekododev/rekodo"
+      href="https://github.com/shimokitan/rekodo"
       target="_blank"
       rel="noreferrer"
       aria-label="GitHub repository"
@@ -77,7 +211,7 @@ export default function InteractiveNav({ activeNav }: Props) {
   return (
     <>
       {isHome ? (
-        /* Animated Navbar for Homepage: matches docs container width (max-w-[1400px]), smoothly animates to floating glass pill on scroll */
+        /* Animated Navbar for Homepage & Product Pages */
         <div className="sticky top-0 z-40 w-full transition-all duration-300 pointer-events-none">
           <div
             className={`mx-auto transition-all duration-300 pointer-events-auto ${
@@ -98,7 +232,7 @@ export default function InteractiveNav({ activeNav }: Props) {
                 <div className="pointer-events-none absolute top-0 inset-x-8 sm:inset-x-12 h-px bg-gradient-to-r from-transparent via-violet-400/50 to-transparent transition-all duration-300" />
               )}
 
-              {/* Left: Brand (no hover color change on text) */}
+              {/* Left: Brand */}
               <div className="flex items-center min-w-[120px] sm:min-w-[160px]">
                 <a
                   href="/"
@@ -115,8 +249,9 @@ export default function InteractiveNav({ activeNav }: Props) {
                 </a>
               </div>
 
-              {/* Center: Docs Navigation Link */}
-              <nav className="hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2">
+              {/* Center: Products Dropdown + Docs Navigation Link */}
+              <nav className="hidden md:flex items-center justify-center gap-1 absolute left-1/2 -translate-x-1/2">
+                {productsDropdown(true)}
                 {navItems.map((item) => {
                   const isActive = activeNav === item.id;
                   return (
@@ -156,7 +291,37 @@ export default function InteractiveNav({ activeNav }: Props) {
             {/* Mobile Collapsible Dropdown */}
             {mobileMenuOpen && (
               <div className="md:hidden mt-2 mx-3 sm:mx-4 rounded-2xl border border-white/10 bg-zinc-950/95 p-3 backdrop-blur-2xl shadow-2xl">
+                <div className="px-2 pb-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                  Products
+                </div>
                 <nav className="flex flex-col gap-1">
+                  {PRODUCTS.map((product) => {
+                    const Icon = product.icon;
+                    return (
+                      <a
+                        key={product.id}
+                        href={product.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-start gap-2.5 rounded-xl px-2.5 py-2 text-zinc-300 hover:bg-white/5 hover:text-white transition-colors"
+                      >
+                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-violet-400" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-medium">{product.name}</span>
+                            {product.badge && (
+                              <span className="rounded-full border border-violet-500/35 bg-violet-500/15 px-1.5 py-0.5 font-mono text-[9px] text-violet-300">
+                                {product.badge}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-zinc-500">{product.description}</p>
+                        </div>
+                      </a>
+                    );
+                  })}
+
+                  <div className="my-1 border-t border-zinc-800/80" />
+
                   {navItems.map((item) => {
                     const isActive = activeNav === item.id;
                     return (
@@ -181,10 +346,10 @@ export default function InteractiveNav({ activeNav }: Props) {
           </div>
         </div>
       ) : (
-        /* Full-Width Navbar for Docs (plain version, no badge) */
+        /* Full-Width Navbar for Docs */
         <header className="sticky top-0 z-40 h-14 sm:h-16 w-full bg-black/80 backdrop-blur-2xl transition-colors">
           <div className="relative mx-auto flex h-full max-w-[1400px] items-center justify-between px-3 sm:px-6 lg:px-8">
-            {/* Left: Brand (no hover on text) */}
+            {/* Left: Brand */}
             <div className="flex items-center min-w-[120px] sm:min-w-[160px]">
               <a
                 href="/"
@@ -207,8 +372,9 @@ export default function InteractiveNav({ activeNav }: Props) {
               </a>
             </div>
 
-            {/* Center: Nav links */}
-            <nav className="hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2">
+            {/* Center: Products Dropdown + Docs link */}
+            <nav className="hidden md:flex items-center justify-center gap-1 absolute left-1/2 -translate-x-1/2">
+              {productsDropdown(false)}
               {navItems.map((item) => {
                 const isActive = activeNav === item.id;
                 return (

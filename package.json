@@ -10,12 +10,13 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
+    "@rekodo/player": "^0.0.2",
+    "@rekodo/react": "^0.1.4",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "@rekodo/react": "^0.1.4"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.10",

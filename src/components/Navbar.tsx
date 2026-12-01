@@ -97,7 +97,7 @@ export function Navbar({
           </button>
 
           <a
-            href="https://github.com/rekododev/rekodo"
+            href="https://github.com/shimokitan/rekodo"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub repository"

@@ -1,0 +1,18 @@
+---
+import RootLayout from "../../layouts/RootLayout.astro";
+import { PlayerAudioDemo } from "../../components/PlayerAudioDemo";
+---
+
+<RootLayout
+  title="Audio Playground — Rekodo Player"
+  description="Interactive Audio Engine playground wired to @rekodo/player/react and @rekodo/react primitives."
+  activeNav="player"
+>
+  <div aria-hidden="true" class="rkd-ashen-backdrop">
+    <div class="rkd-ashen-smoke"></div>
+    <div class="rkd-ashen-plume"></div>
+    <div class="rkd-ashen-grease"></div>
+    <div class="rkd-ashen-vignette"></div>
+  </div>
+  <PlayerAudioDemo client:load />
+</RootLayout>
