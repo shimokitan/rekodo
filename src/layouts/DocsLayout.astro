@@ -120,6 +120,14 @@ const activeLabel =
 ---
 
 <RootLayout title={title} activeNav="docs">
+  <!-- Subtle Ashen Atmospheric Overlay -->
+  <div aria-hidden="true" class="rkd-ashen-backdrop">
+    <div class="rkd-ashen-smoke"></div>
+    <div class="rkd-ashen-plume"></div>
+    <div class="rkd-ashen-grease"></div>
+    <div class="rkd-ashen-vignette"></div>
+  </div>
+
   <!-- Mobile Docs Drawer Navigation -->
   <MobileDocsNav client:load groups={SIDEBAR_GROUPS} activeSection={activeSection} />
 

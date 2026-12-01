@@ -40,6 +40,40 @@ export default function InteractiveNav({ activeNav }: Props) {
 
   const isHome = activeNav === "overview";
 
+  const searchButton = (
+    <button
+      onClick={() => setSearchOpen(true)}
+      type="button"
+      aria-label="Quick search"
+      className="group flex h-8 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-2.5 sm:px-3 text-xs text-zinc-300 hover:border-white/20 hover:bg-white/10 hover:text-white transition-all cursor-pointer"
+    >
+      <Search className="h-3.5 w-3.5 text-zinc-400 group-hover:text-zinc-200" />
+      <span className="hidden sm:inline pr-1 text-zinc-400 group-hover:text-zinc-200">
+        Search...
+      </span>
+      <span className="hidden sm:inline-flex items-center gap-0.5 font-mono text-[10px]">
+        <kbd className="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300 font-semibold">
+          Ctrl
+        </kbd>
+        <kbd className="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300 font-semibold">
+          K
+        </kbd>
+      </span>
+    </button>
+  );
+
+  const githubLink = (
+    <a
+      href="https://github.com/rekododev/rekodo"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="GitHub repository"
+      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 hover:border-violet-400/50 hover:bg-white/10 hover:text-white transition-all"
+    >
+      <Github className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+    </a>
+  );
+
   return (
     <>
       {isHome ? (
@@ -103,35 +137,8 @@ export default function InteractiveNav({ activeNav }: Props) {
 
               {/* Right controls */}
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <button
-                  onClick={() => setSearchOpen(true)}
-                  type="button"
-                  aria-label="Quick search"
-                  className="group flex h-8 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-2.5 sm:px-3 text-xs text-zinc-300 hover:border-white/20 hover:bg-white/10 hover:text-white transition-all cursor-pointer"
-                >
-                  <Search className="h-3.5 w-3.5 text-zinc-400 group-hover:text-zinc-200" />
-                  <span className="hidden sm:inline pr-1 text-zinc-400 group-hover:text-zinc-200">
-                    Search...
-                  </span>
-                  <span className="hidden sm:inline-flex items-center gap-0.5 font-mono text-[10px]">
-                    <kbd className="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300 font-semibold">
-                      Ctrl
-                    </kbd>
-                    <kbd className="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300 font-semibold">
-                      K
-                    </kbd>
-                  </span>
-                </button>
-
-                <a
-                  href="https://github.com/rekodoui/react"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub repository"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 hover:border-violet-400/50 hover:bg-white/10 hover:text-white transition-all"
-                >
-                  <Github className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </a>
+                {searchButton}
+                {githubLink}
 
                 {/* Mobile Menu Button */}
                 <button
@@ -224,33 +231,9 @@ export default function InteractiveNav({ activeNav }: Props) {
             </nav>
 
             {/* Right controls */}
-            <div className="flex items-center gap-2 sm:gap-2.5">
-              <button
-                onClick={() => setSearchOpen(true)}
-                type="button"
-                className="group flex h-8 sm:h-9 items-center gap-2 sm:gap-3 rounded-lg border border-zinc-800 bg-zinc-900/70 px-2.5 sm:px-3 text-xs text-zinc-400 hover:border-zinc-700 hover:text-zinc-200 transition-all cursor-pointer"
-              >
-                <Search className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline pr-2">Quick search...</span>
-                <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px]">
-                  <kbd className="rounded-[3px] border border-zinc-700 bg-zinc-800 px-1 py-0.5 text-zinc-300 shadow-[0_1.5px_0_0_#27272a] font-semibold">
-                    Ctrl
-                  </kbd>
-                  <kbd className="rounded-[3px] border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 text-zinc-300 shadow-[0_1.5px_0_0_#27272a] font-semibold">
-                    K
-                  </kbd>
-                </span>
-              </button>
-
-              <a
-                href="https://github.com/rekodoui/react"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub repository"
-                className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:border-violet-500/50 hover:text-white transition-all"
-              >
-                <Github className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              </a>
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {searchButton}
+              {githubLink}
             </div>
           </div>
         </header>
