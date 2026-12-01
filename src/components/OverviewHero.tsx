@@ -398,6 +398,25 @@ export function OverviewHero() {
         </div>
       </section>
 
+      {/* ── USED BY ── */}
+      <section aria-label="Used by" className="mt-14 sm:mt-16">
+        <div className="flex flex-col items-center justify-center gap-3.5 border-y border-zinc-900/90 py-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+            Used by
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
+            <a
+              href="https://shimokitan.live"
+              target="_blank"
+              rel="noreferrer"
+              className="text-base font-semibold tracking-[0.18em] text-zinc-300 transition-colors hover:text-white"
+            >
+              SHIMOKITAN
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── 2. LISTENING ROOM (FLAGSHIP INTERACTIVE DECK) ── */}
       <section className="mt-20 sm:mt-24">
         <SectionHeader
