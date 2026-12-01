@@ -1,0 +1,82 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+
+const toc = [
+  { id: "overview", label: "Overview" },
+  { id: "pillars", label: "Design Philosophy" },
+];
+---
+
+<DocsLayout
+  activeSection="introduction"
+  category="Getting Started"
+  title="Introduction — Rekodo"
+  toc={toc}
+>
+  <div class="space-y-10">
+    <section id="overview" class="scroll-mt-24">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Introduction
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-zinc-400">
+        <strong class="font-semibold text-white">Rekodo</strong> is a presentational,
+        audio-first React component library born from <strong class="font-semibold text-zinc-200">Rekodo</strong> — a social and cultural platform for Japanese indie music.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-zinc-400">
+        Shaped by Shimokitazawa&apos;s late-night alleys and underground live houses, it pairs
+        sharp nocturnal dark contrast with tactile music artifacts (<code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">Vinyl</code>,{" "}
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">Tracklist</code>,{" "}
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">Equalizer</code>,{" "}
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">Knob</code>, and{" "}
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">AudioPlayer</code>) —
+        without noisy fake telemetry or HUD clutter.
+      </p>
+    </section>
+
+    <section
+      id="pillars"
+      class="scroll-mt-24 rounded-2xl border border-zinc-800 bg-zinc-950/40 p-6 space-y-4"
+    >
+      <h2 class="text-lg font-semibold text-zinc-100">Design Philosophy</h2>
+      <ul class="space-y-3 text-sm text-zinc-400">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500"></span>
+          <span>
+            <strong class="text-zinc-200">Cyber-alley atmosphere, zero clutter:</strong> High-contrast
+            OLED black, crisp borders, and focused violet glow that let artwork and music lead.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500"></span>
+          <span>
+            <strong class="text-zinc-200">Presentational &amp; engine-agnostic:</strong> Audio
+            components focus on visual craft and tactile interaction—connect them to HTML5 Audio,
+            HLS, Web Audio, or any player state you prefer.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500"></span>
+          <span>
+            <strong class="text-zinc-200">Accessible under the hood:</strong> Built with React,{" "}
+            <code class="rounded bg-zinc-900 px-1 py-0.5 font-mono text-xs text-violet-300">@radix-ui</code>{" "}
+            primitives, and{" "}
+            <code class="rounded bg-zinc-900 px-1 py-0.5 font-mono text-xs text-violet-300">tailwind-variants</code>.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <div class="pt-6 border-t border-zinc-800 flex justify-between items-center">
+      <div></div>
+      <a
+        href="/docs/installation"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Installation</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

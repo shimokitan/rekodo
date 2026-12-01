@@ -1,0 +1,58 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { KbdDemo } from "../../components/demos/KbdDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "shortcuts", label: "Keyboard Shortcuts" },
+  { id: "sizes", label: "Sizes" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Kbd } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-1">
+      <Kbd>Ctrl</Kbd>
+      <Kbd>K</Kbd>
+    </div>
+  );
+}`;
+
+const props = [
+  { name: "variant", type: `"default" | "subtle" | "primary" | "chunky"`, defaultVal: `"default"`, description: "Keycap surface, bevel, and tactile border styling." },
+  { name: "size", type: `"sm" | "default" | "lg"`, defaultVal: `"default"`, description: "Height, padding, and monospace text size." },
+];
+---
+
+<DocsLayout activeSection="kbd" category="Components" title="Kbd — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Kbd</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Tactile monospace keycap indicator for command palettes, shortcuts, and deck controls.
+      </p>
+    </header>
+
+    <KbdDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/drawer" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Drawer</span>
+      </a>
+      <a href="/docs/vinyl" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Vinyl →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

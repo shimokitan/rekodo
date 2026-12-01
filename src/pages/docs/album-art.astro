@@ -1,0 +1,73 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { AlbumArtDemo } from "../../components/demos/AlbumArtDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Album Art" },
+  { id: "formats", label: "Physical Packaging Variants" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { AlbumArt } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <AlbumArt
+      variant="sleeve"
+      title="Chazawa-dori Rain"
+      subtitle="Shimokita Collective"
+      catalogNumber="SMK-014"
+      format="LP"
+      vinylPeek
+    />
+  );
+}`;
+
+const props = [
+  { name: "src / alt", type: "string", defaultVal: "undefined", description: "Cover image URL and alt text (graceful typographic fallback if omitted)." },
+  { name: "variant", type: `"sleeve" | "jewel" | "poster"`, defaultVal: `"sleeve"`, description: "12-inch vinyl sleeve with peeking disc, ribbed CD jewel case, or sharp poster cover." },
+  { name: "size", type: `"sm" | "md" | "lg" | "full"`, defaultVal: `"md"`, description: "Cover dimensions." },
+  { name: "vinylPeek", type: "boolean", defaultVal: "true", description: "Slides a grooved vinyl disc out from the right edge on hover or playback (sleeve variant)." },
+  { name: "catalogNumber / format", type: "string", defaultVal: "undefined", description: "Physical pressing metadata stamps (e.g. SMK-014, LP, 7\")." },
+  { name: "isPlaying / onPlayClick", type: "boolean / () => void", defaultVal: "false / undefined", description: "Renders an interactive hover play/pause overlay." },
+];
+---
+
+<DocsLayout
+  activeSection="album-art"
+  category="Audio & Media"
+  title="Album Art — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Album Art
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Physical media cover presentation supporting 12-inch vinyl sleeves with peeking discs, ribbed CD jewel cases, and sharp poster covers.
+      </p>
+    </header>
+
+    <AlbumArtDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/waveform" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Waveform</span>
+      </a>
+      <a href="/docs/lyrics" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Lyrics →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

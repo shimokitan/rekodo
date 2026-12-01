@@ -1,0 +1,56 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { EqualizerDemo } from "../../components/demos/EqualizerDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Equalizer" },
+  { id: "variants", label: "Sizes & VU Meter" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Equalizer } from "@rekodo/react";
+
+export function Example() {
+  return <Equalizer isPlaying bars={6} variant="vu" color="violet" />;
+}`;
+
+const props = [
+  { name: "isPlaying", type: "boolean", defaultVal: "true", description: "Animates frequency bars when active; settles gently when paused." },
+  { name: "bars", type: "number", defaultVal: "5", description: "Number of frequency bars (clamped between 3 and 16)." },
+  { name: "variant", type: `"bars" | "vu"`, defaultVal: `"bars"`, description: "Minimal bars or framed VU meter with peak red bars." },
+  { name: "size", type: `"sm" | "default" | "lg"`, defaultVal: `"default"`, description: "Overall height and bar thickness." },
+  { name: "color", type: `"violet" | "emerald" | "rose" | "zinc"`, defaultVal: `"violet"`, description: "Accent color of active bars." },
+];
+---
+
+<DocsLayout activeSection="equalizer" category="Audio" title="Equalizer — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Equalizer</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Animated frequency bars and VU meter component built for pairing with <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">AudioPlayer</code> and <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">Tracklist</code>.
+      </p>
+    </header>
+
+    <EqualizerDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/audio-player" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Audio Player</span>
+      </a>
+      <a href="/docs/tracklist" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Tracklist →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

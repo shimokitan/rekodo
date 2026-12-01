@@ -1,0 +1,8 @@
+---
+import RootLayout from "../layouts/RootLayout.astro";
+import { OverviewHero } from "../components/OverviewHero";
+---
+
+<RootLayout activeNav="overview">
+  <OverviewHero client:load />
+</RootLayout>

@@ -1,0 +1,72 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { AccordionDemo } from "../../components/demos/AccordionDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Accordion" },
+  { id: "module", label: "Artist Channels Module" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Accordion type="single" defaultValue="a" variant="bordered">
+      <AccordionItem value="a">
+        <AccordionTrigger>Section Title</AccordionTrigger>
+        <AccordionContent>Collapsible details...</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}`;
+
+const props = [
+  { name: "type", type: `"single" | "multiple"`, defaultVal: `"single"`, description: "Controls whether one or multiple items can be opened at the same time." },
+  { name: "value", type: "string | string[]", defaultVal: "undefined", description: "Controlled open value(s)." },
+  { name: "defaultValue", type: "string | string[]", defaultVal: "undefined", description: "Initial open item value(s)." },
+  { name: "onValueChange", type: "(value: string | string[]) => void", defaultVal: "undefined", description: "Callback fired when disclosure toggles." },
+  { name: "variant", type: `"bordered" | "separated" | "default" | "module"`, defaultVal: `"default"`, description: "Visual border container presentation, including sharp rack-style module panels." },
+  { name: "Trigger.statusColor", type: `"emerald" | "violet" | "sky" | "amber" | "rose" | "zinc"`, defaultVal: "undefined", description: "LED status dot color displayed on the trigger when open." },
+  { name: "Trigger.status", type: "string", defaultVal: "undefined", description: "Optional bordered uppercase status tag next to the trigger title." },
+  { name: "Trigger.count", type: "string | number", defaultVal: "undefined", description: "Right-aligned monospace counter (e.g. 2 CHANNELS)." },
+  { name: "Content.flush", type: "boolean", defaultVal: "false", description: "Removes inner padding for edge-to-edge lists such as ChannelList." },
+];
+---
+
+<DocsLayout activeSection="accordion" category="Components" title="Accordion — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Accordion</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Collapsible disclosure component designed for FAQs, technical audio gear specs, and collapsible track metadata.
+      </p>
+    </header>
+
+    <AccordionDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/kbd" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Kbd</span>
+      </a>
+      <a href="/docs/table" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Table →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

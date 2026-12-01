@@ -1,0 +1,60 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { AlertDemo } from "../../components/demos/AlertDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "variants", label: "Semantic Variants" },
+  { id: "dismissible", label: "Dismissible Alert" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Alert } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Alert variant="success" title="Synced">
+      Playlist exported to local audio cache.
+    </Alert>
+  );
+}`;
+
+const props = [
+  { name: "variant", type: `"default" | "info" | "success" | "warning" | "danger"`, defaultVal: `"default"`, description: "Semantic color and icon preset." },
+  { name: "title", type: "string", defaultVal: "undefined", description: "Uppercase monospace heading." },
+  { name: "icon", type: "ReactNode", defaultVal: "auto", description: "Override the default semantic icon (pass null to hide)." },
+  { name: "dismissible", type: "boolean", defaultVal: "false", description: "Shows a close button on the right." },
+  { name: "onDismiss", type: "() => void", defaultVal: "undefined", description: "Callback fired when dismissed." },
+];
+---
+
+<DocsLayout activeSection="alert" category="Components" title="Alert — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Alert</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Inline status banners backed by Rekodo semantic tokens with automatic icons and optional dismissal.
+      </p>
+    </header>
+
+    <AlertDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/tabs" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Tabs</span>
+      </a>
+      <a href="/docs/dialog" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Dialog →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

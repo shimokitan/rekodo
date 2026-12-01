@@ -1,0 +1,57 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { LabelDemo } from "../../components/demos/LabelDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "preview", label: "Preview" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Label } from "@rekodo/react";
+
+export function Example() {
+  return <Label title="Rekodo" subtitle="レコード" />;
+}`;
+
+const props = [
+  { name: "title", type: "ReactNode", defaultVal: "—", description: "Primary label text displayed before the separator (falls back to children)." },
+  { name: "subtitle", type: "ReactNode", defaultVal: "—", description: "Secondary label text displayed after the separator (e.g. katakana or section tag)." },
+  { name: "separator", type: "ReactNode", defaultVal: `"//"`, description: "Divider rendered between title and subtitle." },
+  { name: "accent", type: `"default" | "violet" | "rose" | "amber" | "cyan"`, defaultVal: `"default"`, description: "Color accent for the label." },
+  { name: "size", type: `"sm" | "default" | "lg"`, defaultVal: `"default"`, description: "Monospace text size." },
+];
+---
+
+<DocsLayout activeSection="label" category="Components" title="Label — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Label</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Monospace bilingual/editorial label in <code class="font-mono text-sm">&lt;title&gt; // &lt;subtitle&gt;</code> format for section headers and form fields.
+      </p>
+    </header>
+
+    <section id="preview" class="scroll-mt-24 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/60 dark:bg-zinc-950/60 p-6">
+      <LabelDemo client:load />
+    </section>
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/kbd" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Kbd</span>
+      </a>
+      <a href="/docs/vinyl" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Vinyl →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

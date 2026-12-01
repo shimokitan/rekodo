@@ -1,0 +1,87 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { ChannelRowDemo } from "../../components/demos/ChannelRowDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Playground" },
+  { id: "stack", label: "Artist Channel Stack" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { ChannelList, ChannelRow } from "@rekodo/react";
+import { Music2 } from "lucide-react";
+
+export function Example() {
+  return (
+    <ChannelList className="border border-zinc-900">
+      <ChannelRow
+        href="https://bandcamp.com"
+        accent="emerald"
+        category="Audio"
+        title="Bandcamp"
+        icon={<Music2 className="h-5 w-5" />}
+      />
+    </ChannelList>
+  );
+}`;
+
+const props = [
+  { name: "title", type: "string", description: "Primary channel, platform, or link title." },
+  { name: "category", type: "string", defaultVal: "undefined", description: "Small uppercase eyebrow label above the title." },
+  { name: "subtitle", type: "string", defaultVal: "undefined", description: "Optional monospace handle or description below the title." },
+  { name: "accent", type: `"emerald" | "violet" | "rose" | "amber" | "sky" | "zinc"`, defaultVal: `"zinc"`, description: "Color-coded left border spine, icon tint, and category label tone." },
+  { name: "icon", type: "ReactNode", defaultVal: "undefined", description: "Leading icon rendered inside the sharp 40x40 square frame." },
+  { name: "trailing", type: "ReactNode", defaultVal: "ArrowUpRight", description: "Custom right-aligned adornment; defaults to an external arrow." },
+  { name: "external", type: "boolean", defaultVal: "auto", description: "Automatically sets target=_blank and rel=noopener noreferrer for http(s) URLs." },
+];
+---
+
+<DocsLayout
+  activeSection="channel-row"
+  category="Layout & Surfaces"
+  title="Channel Row — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Channel Row
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Sharp, color-coded external link rows inspired by artist profiles — ideal for streaming platforms, social handles, merch stores, and pairing inside{" "}
+        <a href="/docs/accordion#module" class="text-violet-600 dark:text-violet-400 hover:underline">
+          Module Accordions
+        </a>.
+      </p>
+    </header>
+
+    <ChannelRowDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        Quick Import
+      </h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/poster"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <span>← Poster</span>
+      </a>
+      <a
+        href="/docs/accordion"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Accordion →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

@@ -1,0 +1,46 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { BackdropDemo } from "../../components/demos/BackdropDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Backdrop" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Backdrop } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Backdrop pattern="grid" glow noise className="p-8">
+      Atmospheric content stage
+    </Backdrop>
+  );
+}`;
+
+const props = [
+  { name: "pattern", type: `"dots" | "grid" | "none"`, defaultVal: `"dots"`, description: "Background surface pattern." },
+  { name: "glow", type: "boolean", defaultVal: "true", description: "Adds a soft radial violet glow from the top edge." },
+  { name: "noise", type: "boolean", defaultVal: "false", description: "Overlays subtle SVG film grain texture." },
+  { name: "scanlines", type: "boolean", defaultVal: "false", description: "Overlays fine CRT-inspired horizontal scanlines." },
+];
+---
+
+<DocsLayout activeSection="backdrop" category="Components" title="Backdrop — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Backdrop</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Composable atmospheric container with dot/grid patterns, radial glow, film grain noise, and optional scanlines.
+      </p>
+    </header>
+    <BackdropDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

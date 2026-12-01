@@ -1,0 +1,68 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { ProgressBarDemo } from "../../components/demos/ProgressBarDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "preview", label: "Preview" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { ProgressBar } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <ProgressBar
+      value={68}
+      label="Mastering Tape Export"
+      showValue
+    />
+  );
+}`;
+
+const props = [
+  { name: "value", type: "number", defaultVal: "0", description: "Current progress value clamped between 0 and max." },
+  { name: "max", type: "number", defaultVal: "100", description: "Maximum progress value." },
+  { name: "indeterminate", type: "boolean", defaultVal: "false", description: "Renders a continuous sweeping animation when duration is unknown." },
+  { name: "variant", type: `"default" | "segmented" | "striped" | "brutalist" | "poster"`, defaultVal: `"default"`, description: "Visual track style, including studio LED segmented bars and tilted gig-poster rectangles." },
+  { name: "size", type: `"sm" | "default" | "lg"`, defaultVal: `"default"`, description: "Track height preset." },
+  { name: "accent", type: `"violet" | "zinc" | "emerald" | "amber" | "rose"`, defaultVal: `"violet"`, description: "Active fill accent color." },
+  { name: "label", type: "ReactNode", defaultVal: "—", description: "Optional monospace label rendered above the track." },
+  { name: "showValue", type: "boolean", defaultVal: "false", description: "Displays the formatted percentage readout above the track." },
+  { name: "valueLabel", type: "ReactNode", defaultVal: "—", description: "Custom right-hand readout that overrides the default percentage." },
+  { name: "segments", type: "number", defaultVal: "16", description: "Number of LED cells when variant is segmented." },
+];
+---
+
+<DocsLayout activeSection="progress-bar" category="Components" title="Progress Bar — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Progress Bar</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Accessible determinate and indeterminate progress indicator with default, segmented LED, striped, and brutalist variants.
+      </p>
+    </header>
+
+    <section id="preview" class="scroll-mt-24 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/60 dark:bg-zinc-950/60 p-6">
+      <ProgressBarDemo client:load />
+    </section>
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/label" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Label</span>
+      </a>
+      <a href="/docs/submit-state" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Submit State →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

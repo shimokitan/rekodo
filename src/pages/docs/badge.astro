@@ -1,0 +1,115 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { BadgeDemo } from "../../components/demos/BadgeDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Badge" },
+  { id: "semantic", label: "Semantic Variants" },
+  { id: "indicators", label: "Presence & Pulse" },
+  { id: "roles", label: "Role Seals" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Badge } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2.5">
+      <Badge variant="primary">FLAC</Badge>
+      <Badge indicator="online" pulse>Live Stream</Badge>
+      <Badge role="verified" />
+    </div>
+  );
+}`;
+
+const props = [
+  {
+    name: "variant",
+    type: `"default" | "primary" | "success" | "danger" | "warning" | "outline" | "live" | "verified" | "resident" | "architect"`,
+    defaultVal: `"default"`,
+    description: "Semantic color style, live stage indicator, or identity seal variant.",
+  },
+  {
+    name: "size",
+    type: `"sm" | "default" | "lg"`,
+    defaultVal: `"default"`,
+    description: "Controls height, padding, font-size, and icon dimensions.",
+  },
+  {
+    name: "role",
+    type: `"verified" | "resident" | "architect"`,
+    defaultVal: "undefined",
+    description: "Explicit role seal shortcut with built-in vector emblem.",
+  },
+  {
+    name: "indicator",
+    type: `"online" | "active" | "idle" | "busy" | "error" | "away" | "offline"`,
+    defaultVal: "undefined",
+    description: "Renders a colored presence dot indicator inside the badge.",
+  },
+  {
+    name: "pulse",
+    type: "boolean",
+    defaultVal: "false",
+    description: "Animates an ambient radar pulse ring around the indicator dot.",
+  },
+  {
+    name: "iconOnly",
+    type: "boolean",
+    defaultVal: "false",
+    description: "Renders a compact circular emblem without text (auto-enabled when role seal has no children).",
+  },
+];
+---
+
+<DocsLayout
+  activeSection="badge"
+  category="Feedback & Display"
+  title="Badge — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Badge
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Compact status indicators, semantic tags, and identity seals with optional pulsing radar dots. Compatible with standalone tags and <a href="/docs/avatar" class="text-violet-400 underline underline-offset-4 hover:text-violet-300">Avatar</a> corner badges.
+      </p>
+    </header>
+
+    <BadgeDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <div>
+        <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Quick Import
+        </h2>
+        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          Import <code class="font-mono text-xs text-zinc-300">Badge</code> directly from the root package entry.
+        </p>
+      </div>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/avatar"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <span>← Avatar</span>
+      </a>
+      <a
+        href="/docs/reaction-bar"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Reaction Bar →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

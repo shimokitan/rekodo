@@ -1,0 +1,72 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { PackageInstallBlock } from "../../components/PackageInstallBlock";
+import { CodeBlock } from "../../components/CodeBlock";
+
+const toc = [
+  { id: "install-package", label: "Install Package" },
+  { id: "import-styles", label: "Import Tokens" },
+];
+
+const cssSnippet = `@import "tailwindcss";
+@import "@rekodo/react/theme/tokens.css";`;
+---
+
+<DocsLayout
+  activeSection="installation"
+  category="Getting Started"
+  title="Installation — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Installation
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Install{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">@rekodo/react</code>{" "}
+        using your preferred package manager. The package ships dual ESM and CJS builds with full
+        TypeScript definitions.
+      </p>
+    </header>
+
+    <section id="install-package" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        1. Install the Package
+      </h2>
+      <PackageInstallBlock client:load />
+    </section>
+
+    <section id="import-styles" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        2. Import Tokens &amp; Tailwind Directives
+      </h2>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400">
+        Import the Rekodo token styles into your root stylesheet or entry point:
+      </p>
+      <CodeBlock client:load code={cssSnippet} language="css" filename="src/styles/global.css" />
+    </section>
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/introduction"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
+        </svg>
+        <span>Introduction</span>
+      </a>
+      <a
+        href="/docs/theming"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Theming</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

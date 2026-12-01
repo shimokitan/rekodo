@@ -1,0 +1,46 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { AvatarDemo } from "../../components/demos/AvatarDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Avatar" },
+  { id: "presence", label: "Presence Status Dots" },
+  { id: "profile-header", label: "Display Name + Badge" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Avatar } from "@rekodo/react";
+
+export function Example() {
+  return <Avatar fallback="YN" size="lg" status="online" />;
+}`;
+
+const props = [
+  { name: "src / alt", type: "string", defaultVal: "undefined", description: "Image URL and accessible alt text." },
+  { name: "fallback", type: "string", defaultVal: "undefined", description: "Up to 3 initials displayed when no image is loaded." },
+  { name: "size", type: `"xs" | "sm" | "md" | "lg" | "xl"`, defaultVal: `"md"`, description: "Avatar dimensions." },
+  { name: "shape", type: `"circle" | "rounded" | "square" | "sharp"`, defaultVal: `"circle"`, description: "Border radius silhouette. Always overrides default shape." },
+  { name: "variant", type: `"default" | "stamp"`, defaultVal: `"default"`, description: "Visual treatment: stamp adds dark photo-booth surface, bold initials, violet corner sheen, and image hover zoom." },
+  { name: "status", type: `"online" | "offline" | "busy" | "away"`, defaultVal: "undefined", description: "Presence dot indicator positioned on the bottom-right corner." },
+];
+---
+
+<DocsLayout activeSection="avatar" category="Feedback & Display" title="Avatar — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Avatar</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Profile image component with initials/icon fallback, live presence dots (<strong class="text-zinc-200">online</strong>, <strong class="text-zinc-200">busy</strong>, <strong class="text-zinc-200">away</strong>, <strong class="text-zinc-200">offline</strong>), and <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">AvatarGroup</code> stacking. Place identity seals beside the user display name using <a href="/docs/badge" class="text-violet-400 underline underline-offset-4 hover:text-violet-300">Badge</a>.
+      </p>
+    </header>
+    <AvatarDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

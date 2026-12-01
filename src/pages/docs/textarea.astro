@@ -1,0 +1,42 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { TextareaDemo } from "../../components/demos/TextareaDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Textarea" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Textarea } from "@rekodo/react";
+
+export function Example() {
+  return <Textarea placeholder="Write liner notes..." maxLength={240} showCount />;
+}`;
+
+const props = [
+  { name: "variant", type: `"default" | "subtle" | "ghost"`, defaultVal: `"default"`, description: "Visual surface style." },
+  { name: "resize", type: `"none" | "vertical" | "both"`, defaultVal: `"vertical"`, description: "Resize handle behavior." },
+  { name: "invalid", type: "boolean", defaultVal: "false", description: "Applies danger ring and aria-invalid." },
+  { name: "showCount", type: "boolean", defaultVal: "false", description: "Displays live monospace character count." },
+];
+---
+
+<DocsLayout activeSection="textarea" category="Components" title="Textarea — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Textarea</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Multiline text field with validation states, custom scrollbar, and optional character counter.
+      </p>
+    </header>
+    <TextareaDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

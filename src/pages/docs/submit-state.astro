@@ -1,0 +1,67 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { SubmitStateDemo } from "../../components/demos/SubmitStateDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "preview", label: "Preview" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { SubmitButton, Spinner, LoadingState } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <SubmitButton
+      status="loading"
+      loadingText="Publishing..."
+      successText="Published"
+      spinnerVariant="bars"
+    >
+      Publish Release
+    </SubmitButton>
+  );
+}`;
+
+const props = [
+  { name: "status", type: `"idle" | "loading" | "success" | "error"`, defaultVal: `"idle"`, description: "Current lifecycle state of SubmitButton. Disables interaction while loading." },
+  { name: "loadingText", type: "ReactNode", defaultVal: `"Submitting..."`, description: "Label displayed alongside the spinner during the loading state." },
+  { name: "successText", type: "ReactNode", defaultVal: `"Saved"`, description: "Label displayed with a checkmark when status is success." },
+  { name: "errorText", type: "ReactNode", defaultVal: `"Failed"`, description: "Label displayed with an error icon when status is error." },
+  { name: "spinnerVariant", type: `"ring" | "bars" | "dots"`, defaultVal: `"ring"`, description: "Loader animation style used in SubmitButton, Spinner, and LoadingState." },
+  { name: "variant", type: `"default" | "secondary" | "outline" | "ghost" | "danger" | "brutalist" | "poster"`, defaultVal: `"default"`, description: "Inherits all Rekodo Button variants for SubmitButton." },
+];
+---
+
+<DocsLayout activeSection="submit-state" category="Components" title="Submit State & Loading — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Submit State &amp; Loading</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Async feedback primitives: <code class="font-mono text-sm">SubmitButton</code> for idle/loading/success/error form actions, <code class="font-mono text-sm">Spinner</code> (ring, equalizer bars, dots), and <code class="font-mono text-sm">LoadingState</code> surfaces.
+      </p>
+    </header>
+
+    <section id="preview" class="scroll-mt-24 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/60 dark:bg-zinc-950/60 p-6">
+      <SubmitStateDemo client:load />
+    </section>
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/progress-bar" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Progress Bar</span>
+      </a>
+      <a href="/docs/vinyl" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Vinyl →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

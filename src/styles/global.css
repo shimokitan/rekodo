@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "@rekodo/react/styles.css";
+@source "../../node_modules/@rekodo/react/dist";
+@source "../**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--rkd-bg-canvas);
+    color: var(--rkd-text-primary);
+    font-family: var(--rkd-font-sans);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+}
+
+/* Signature Rekodo Atmospheric Utilities */
+.rkd-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.rkd-cyber-grid {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.rkd-dot-canvas {
+  background-image: radial-gradient(rgba(113, 113, 122, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dark .rkd-dot-canvas {
+  background-image: radial-gradient(rgba(161, 161, 170, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Sidebar scroll: stable gutter so content width never shifts when scrollbar appears */
+.rkd-sidebar-scroll {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.2s ease;
+}
+.rkd-sidebar-scroll:hover {
+  scrollbar-color: var(--rkd-scrollbar-thumb) transparent;
+}
+.rkd-sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.rkd-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rkd-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+.rkd-sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background: var(--rkd-scrollbar-thumb);
+}
+.rkd-sidebar-scroll:hover::-webkit-scrollbar-thumb:hover {
+  background: var(--rkd-accent-primary);
+}
+
+@keyframes rkd-pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(139, 92, 246, 0.65);
+  }
+}
+
+.rkd-pulse-glow {
+  animation: rkd-pulse-glow 3.5s ease-in-out infinite;
+}

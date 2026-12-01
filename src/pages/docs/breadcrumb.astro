@@ -1,0 +1,53 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { BreadcrumbDemo } from "../../components/demos/BreadcrumbDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "station", label: "Station Line" },
+  { id: "alley", label: "Alley Signpost" },
+  { id: "minimal", label: "Minimal & Composable" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Breadcrumb } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Breadcrumb
+      variant="station"
+      items={[
+        { label: "Shimokitazawa", href: "/" },
+        { label: "Artists", href: "/artists" },
+        { label: "Yoru no Machi" },
+      ]}
+    />
+  );
+}`;
+
+const props = [
+  { name: "variant", type: '"station" | "alley" | "minimal"', defaultVal: '"station"', description: "Shimokitazawa transit-stop rail, nocturnal alley strip, or borderless minimal trail." },
+  { name: "items", type: "BreadcrumbItemData[]", defaultVal: "undefined", description: "Optional array of stops ({ label, href?, icon?, onClick?, current? }) for quick rendering." },
+  { name: "separator", type: "ReactNode", defaultVal: "undefined", description: "Custom separator element overriding the variant default." },
+  { name: "children", type: "ReactNode", defaultVal: "undefined", description: "Composable BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, and BreadcrumbSeparator." },
+];
+---
+
+<DocsLayout activeSection="breadcrumb" category="Layout & Surfaces" title="Breadcrumb — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Breadcrumb</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Wayfinding navigation inspired by Shimokitazawa transit stops and late-night alley signposts. Supports both a concise items prop and composable primitives.
+      </p>
+    </header>
+    <BreadcrumbDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

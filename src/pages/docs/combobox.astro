@@ -1,0 +1,64 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { ComboboxDemo } from "../../components/demos/ComboboxDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Searchable & Creatable" },
+  { id: "multiple", label: "Multi-Select Tags" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Combobox } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Combobox
+      creatable
+      clearable
+      defaultValue="shelter"
+      options={[
+        { value: "shelter", label: "Shimokitazawa SHELTER", group: "Shimokitazawa" },
+        { value: "www", label: "Shibuya WWW", group: "Shibuya" },
+      ]}
+      placeholder="Select or add a venue..."
+    />
+  );
+}`;
+
+const props = [
+  { name: "options", type: "ComboboxOption[]", defaultVal: "required", description: "Array of { value, label, description?, disabled?, group? } items." },
+  { name: "value / defaultValue", type: "string", defaultVal: `""`, description: "Controlled or uncontrolled selected value (single-select mode)." },
+  { name: "onValueChange", type: "(value: string) => void", defaultVal: "undefined", description: "Fires when the selected value changes in single-select mode." },
+  { name: "multiple", type: "boolean", defaultVal: "false", description: "Enables multi-select mode with removable tag pills." },
+  { name: "values / defaultValues", type: "string[]", defaultVal: "[]", description: "Controlled or uncontrolled selected values (multi-select mode)." },
+  { name: "onValuesChange", type: "(values: string[]) => void", defaultVal: "undefined", description: "Fires when selected values change in multi-select mode." },
+  { name: "creatable", type: "boolean", defaultVal: "false", description: "Shows an inline create row when no exact match exists for the search query." },
+  { name: "onCreateOption", type: "(inputValue: string) => ComboboxOption | string | void", defaultVal: "undefined", description: "Optional callback when creating a new option. May return a custom option or value." },
+  { name: "createLabel", type: "(inputValue: string) => ReactNode", defaultVal: '`Create "${q}"`', description: "Custom label renderer for the create row." },
+  { name: "clearable", type: "boolean", defaultVal: "false", description: "Displays a clear button on the trigger when a selection is active." },
+  { name: "placement", type: `"bottom" | "top" | "auto"`, defaultVal: `"bottom"`, description: "Popover placement relative to the trigger." },
+  { name: "size", type: `"sm" | "default" | "lg"`, defaultVal: `"default"`, description: "Trigger height and typography scale." },
+  { name: "accent", type: `"violet" | "rose"`, defaultVal: `"violet"`, description: "Focus ring and active item highlight accent." },
+  { name: "invalid / disabled", type: "boolean", defaultVal: "false", description: "Validation or disabled state." },
+];
+---
+
+<DocsLayout activeSection="combobox" category="Actions & Inputs" title="Combobox — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Combobox</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Searchable dropdown with inline option creation, grouped items, keyboard navigation, and optional multi-select tag pills.
+      </p>
+    </header>
+    <ComboboxDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

@@ -1,0 +1,172 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import {
+  Disc3,
+  Sliders,
+  Layers,
+  PanelTop,
+  Bell,
+  ArrowRight,
+  Sparkles,
+} from "lucide-react";
+
+const toc = [
+  { id: "overview", label: "Overview" },
+  { id: "audio-media", label: "Audio & Media" },
+  { id: "actions-inputs", label: "Actions & Inputs" },
+  { id: "layout-surfaces", label: "Layout & Surfaces" },
+  { id: "overlays-menus", label: "Overlays & Menus" },
+  { id: "feedback-display", label: "Feedback & Display" },
+];
+
+const COMPONENT_SECTIONS = [
+  {
+    id: "audio-media",
+    title: "Audio & Media",
+    description: "Atmospheric, engine-agnostic components for vinyl, playback controls, and tactile sound gear.",
+    icon: Disc3,
+    items: [
+      { name: "Vinyl", href: "/docs/vinyl", desc: "Interactive spinning vinyl disc with tonearm geometry." },
+      { name: "Audio Player", href: "/docs/audio-player", desc: "Docked and draggable floating listening bar." },
+      { name: "Video Player", href: "/docs/video-player", desc: "Analog dark-canvas video monitor in flat, CRT, and cinema presets." },
+      { name: "Tracklist", href: "/docs/tracklist", desc: "Hi-fi release setlist with live active equalizer indicator." },
+      { name: "Setlist", href: "/docs/setlist", desc: "Live-house stage sheet with optional Encore dividers, tunings, and BPM." },
+      { name: "Equalizer", href: "/docs/equalizer", desc: "Animated frequency bars and VU audio meter." },
+      { name: "Waveform", href: "/docs/waveform", desc: "Interactive audio bar and mirrored waveform scrubber." },
+      { name: "Album Art", href: "/docs/album-art", desc: "Vinyl sleeves with peeking discs, CD jewel cases, and poster covers." },
+      { name: "Lyrics", href: "/docs/lyrics", desc: "Time-synced lyric viewer and bilingual liner sheet." },
+      { name: "Discography", href: "/docs/discography", desc: "Artist release catalog in physical cover grid or index list." },
+      { name: "Cassette Player", href: "/docs/cassette-player", desc: "Analog cassette deck with dual spinning reels and Side A/B flip." },
+      { name: "Knob", href: "/docs/knob", desc: "Vintage rotary dial with drag and wheel control." },
+    ],
+  },
+  {
+    id: "actions-inputs",
+    title: "Actions & Inputs",
+    description: "Tactile buttons, analog faders, switches, and rich form controls.",
+    icon: Sliders,
+    items: [
+      { name: "Button", href: "/docs/button", desc: "Chunky push buttons with glow and tactile variants." },
+      { name: "Slider", href: "/docs/slider", desc: "Range slider with studio mixer fader styling." },
+      { name: "Switch", href: "/docs/switch", desc: "Tactile toggle switch with label support." },
+      { name: "Input", href: "/docs/input", desc: "Text field with clear actions and adornments." },
+      { name: "Textarea", href: "/docs/textarea", desc: "Multiline field with counter and validation." },
+      { name: "Select", href: "/docs/select", desc: "Keyboard-accessible dropdown select menu." },
+      { name: "Combobox", href: "/docs/combobox", desc: "Searchable dropdown with inline option creation and multi-select tags." },
+      { name: "Date Picker", href: "/docs/date-picker", desc: "Zero-dependency date picker and inline calendar with range mode." },
+      { name: "File Upload", href: "/docs/file-upload", desc: "Dropzone uploader with previews and validation." },
+    ],
+  },
+  {
+    id: "layout-surfaces",
+    title: "Layout & Surfaces",
+    description: "Nocturnal containers, wayfinding rails, and structured content surfaces.",
+    icon: Layers,
+    items: [
+      { name: "Breadcrumb", href: "/docs/breadcrumb", desc: "Shimokitazawa transit-stop rail and alley signpost navigation." },
+      { name: "Nav Ribbon", href: "/docs/nav-ribbon", desc: "Horizontal kinetic venue, genre, and tag filter ribbon." },
+      { name: "Card", href: "/docs/card", desc: "Atmospheric containers with headers, border glows, and poster framing." },
+      { name: "Poster", href: "/docs/poster", desc: "Shimokitazawa gig-flyer framing, accent rules, and sharp display fields." },
+      { name: "Channel Row", href: "/docs/channel-row", desc: "Color-coded artist link rows with square icon frames and accent spines." },
+      { name: "Stage Ruler", href: "/docs/stage-ruler", desc: "Architectural divider with LED status dot, headline, and timestamp." },
+      { name: "Zine Card", href: "/docs/zine-card", desc: "Album liner note card pairing serif italics with watermark quotes and stamp avatars." },
+      { name: "Backdrop", href: "/docs/backdrop", desc: "Atmospheric surfaces with grid, glow, dots, and noise." },
+      { name: "Tabs", href: "/docs/tabs", desc: "Segmented, underline, and pill navigation bars." },
+      { name: "Accordion", href: "/docs/accordion", desc: "Collapsible disclosure items with animated panels." },
+      { name: "Table", href: "/docs/table", desc: "Structured data table with subtle highlight states." },
+    ],
+  },
+  {
+    id: "overlays-menus",
+    title: "Overlays & Menus",
+    description: "Portal-rendered dialogs, drawers, and context menus with focus traps.",
+    icon: PanelTop,
+    items: [
+      { name: "Dialog", href: "/docs/dialog", desc: "Portal modal with backdrop blur and Escape handling." },
+      { name: "Drawer", href: "/docs/drawer", desc: "Slide-over sheet supporting left, right, top, and bottom." },
+      { name: "Dropdown Menu", href: "/docs/dropdown-menu", desc: "Action menu with shortcut hints and separators." },
+      { name: "Tooltip", href: "/docs/tooltip", desc: "Portal-rendered hint for icon controls." },
+    ],
+  },
+  {
+    id: "feedback-display",
+    title: "Feedback & Display",
+    description: "Signals, tags, keyboard cues, and quiet empty states.",
+    icon: Bell,
+    items: [
+      { name: "Badge", href: "/docs/badge", desc: "Semantic tags, live stage LED dots, and role seals." },
+      { name: "Reaction Bar", href: "/docs/reaction-bar", desc: "Audio feedback shard bar with animated pulse glow and live counts." },
+      { name: "Avatar", href: "/docs/avatar", desc: "Profile avatars with photo-booth stamp frames, fallback states, and presence dots." },
+      { name: "Alert", href: "/docs/alert", desc: "Semantic notifications with icons and dismiss action." },
+      { name: "Toast", href: "/docs/toast", desc: "Ephemeral floating toast notifications." },
+      { name: "Empty State", href: "/docs/empty-state", desc: "Zero-data views with default and quiet minimal variants." },
+      { name: "Kbd", href: "/docs/kbd", desc: "Tactile mechanical keyboard shortcut keycaps." },
+      { name: "Label", href: "/docs/label", desc: "Monospace editorial label in title // subtitle format." },
+    ],
+  },
+];
+---
+
+<DocsLayout
+  activeSection="components"
+  category="Getting Started"
+  title="Components — Rekodo"
+  toc={toc}
+>
+  <div class="space-y-12">
+    <!-- Header -->
+    <section id="overview" class="scroll-mt-24 border-b border-zinc-800/80 pb-8">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs font-mono text-zinc-500">43 Components</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Components
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400">
+        All primitives included in <strong class="text-white">Rekodo</strong>.
+        Every component is crafted for nocturnal dark contrast, keyboard accessibility, and tactile feedback.
+      </p>
+    </section>
+
+    <!-- Component Sections -->
+    {COMPONENT_SECTIONS.map((section) => {
+      const Icon = section.icon;
+      return (
+        <section id={section.id} class="scroll-mt-24 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/80 text-violet-400">
+              <Icon className="h-4 w-4" />
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-white tracking-tight">
+                {section.title}
+              </h2>
+              <p class="text-xs text-zinc-500">{section.description}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2">
+            {section.items.map((item) => (
+              <a
+                href={item.href}
+                class="group flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-4.5 hover:border-violet-500/50 hover:bg-zinc-900/40 transition-all cursor-pointer"
+              >
+                <div>
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-semibold text-zinc-200 group-hover:text-white transition-colors">
+                      {item.name}
+                    </h3>
+                    <ArrowRight class="h-3.5 w-3.5 text-zinc-600 group-hover:text-violet-400 group-hover:translate-x-0.5 transition-all" />
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-zinc-500 group-hover:text-zinc-400 transition-colors">
+                    {item.desc}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</DocsLayout>

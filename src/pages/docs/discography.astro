@@ -1,0 +1,72 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { DiscographyDemo } from "../../components/demos/DiscographyDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Discography" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Discography } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Discography
+      layout="grid"
+      artVariant="sleeve"
+      releases={[
+        { id: "1", title: "Chazawa-dori Midnight Echoes", year: 2026, type: "LP", catalogNumber: "SMK-024", trackCount: 10 },
+        { id: "2", title: "Live at Shelter Basement", year: 2025, type: "Cassette", catalogNumber: "SMK-019", trackCount: 7 },
+      ]}
+    />
+  );
+}`;
+
+const props = [
+  { name: "releases", type: "DiscographyRelease[]", description: "Array of release entries with title, year, type, catalogNumber, and optional cover." },
+  { name: "layout", type: `"grid" | "list"`, defaultVal: `"grid"`, description: "Physical AlbumArt cover grid or structured catalog index list." },
+  { name: "artVariant", type: `"sleeve" | "jewel" | "poster"`, defaultVal: `"sleeve"`, description: "Packaging style passed to AlbumArt in grid layout." },
+  { name: "activeId / isPlaying", type: "string / boolean", defaultVal: "undefined / false", description: "Highlights the currently playing release." },
+  { name: "onSelectRelease", type: "(release: DiscographyRelease) => void", defaultVal: "undefined", description: "Callback fired when a release or its play button is clicked." },
+  { name: "accent", type: `"violet" | "rose"`, defaultVal: `"violet"`, description: "Accent color for active highlights and format tags." },
+];
+---
+
+<DocsLayout
+  activeSection="discography"
+  category="Audio & Media"
+  title="Discography — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Discography
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Release catalog browser supporting physical AlbumArt grid view and chronological index list with catalog numbers and format tags.
+      </p>
+    </header>
+
+    <DiscographyDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/lyrics" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Lyrics</span>
+      </a>
+      <a href="/docs/cassette-player" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Cassette Player →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

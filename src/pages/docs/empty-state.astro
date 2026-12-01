@@ -1,0 +1,51 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { EmptyStateDemo } from "../../components/demos/EmptyStateDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Default Empty State" },
+  { id: "minimal", label: "Minimal Variant" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { EmptyState } from "@rekodo/react";
+import { Music2 } from "lucide-react";
+
+export function Example() {
+  return (
+    <EmptyState
+      variant="minimal"
+      icon={<Music2 className="h-7 w-7" />}
+      description="No tracks queued for tonight's set yet."
+    />
+  );
+}`;
+
+const props = [
+  { name: "variant", type: '"default" | "minimal"', defaultVal: '"default"', description: "Visual style. Minimal renders a quiet, button-free dimmed icon and description." },
+  { name: "title", type: "string", defaultVal: "undefined", description: "Optional heading text." },
+  { name: "description", type: "string", defaultVal: "undefined", description: "Secondary helper copy." },
+  { name: "icon", type: "ReactNode", defaultVal: "undefined", description: "Icon element (framed in default variant, dimmed and bare in minimal variant)." },
+  { name: "action", type: "ReactNode", defaultVal: "undefined", description: "Call-to-action button or link (only rendered in default variant)." },
+];
+---
+
+<DocsLayout activeSection="empty-state" category="Feedback & Display" title="Empty State — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Empty State</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Placeholder view for zero-data states, cleared crates, and empty playlists — available in framed default and quiet minimal variants.
+      </p>
+    </header>
+    <EmptyStateDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

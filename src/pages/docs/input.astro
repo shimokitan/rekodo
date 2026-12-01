@@ -1,0 +1,59 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { InputDemo } from "../../components/demos/InputDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Playground" },
+  { id: "variants", label: "Variants" },
+  { id: "adornments", label: "Adornments & Validation" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Input } from "@rekodo/react";
+
+export function Example() {
+  return <Input placeholder="Search vinyl records..." clearable />;
+}`;
+
+const props = [
+  { name: "variant", type: `"default" | "subtle" | "ghost" | "underline"`, defaultVal: `"default"`, description: "Visual surface style of the input wrapper, including sharp bottom-ruled underline." },
+  { name: "accent", type: `"violet" | "rose"`, defaultVal: `"violet"`, description: "Focus border and ring accent color." },
+  { name: "size", type: `"sm" | "default" | "lg" | "display"`, defaultVal: `"default"`, description: "Height, horizontal padding, and text scale (use display for oversized italic handles)." },
+  { name: "leftElement", type: "ReactNode", defaultVal: "undefined", description: "Leading icon or adornment inside the input." },
+  { name: "rightElement", type: "ReactNode", defaultVal: "undefined", description: "Trailing icon, badge, or Kbd hint." },
+  { name: "clearable", type: "boolean", defaultVal: "false", description: "Displays a clear button when the input has a value." },
+  { name: "invalid", type: "boolean", defaultVal: "false", description: "Applies danger border and aria-invalid state." },
+];
+---
+
+<DocsLayout activeSection="input" category="Components" title="Input — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Input</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Text field primitive with leading/trailing adornments, clearable action, validation styling, and three surface variants.
+      </p>
+    </header>
+
+    <InputDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/card" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Card</span>
+      </a>
+      <a href="/docs/slider" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Slider →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

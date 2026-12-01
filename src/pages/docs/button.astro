@@ -1,0 +1,111 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { ButtonDemo } from "../../components/demos/ButtonDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Playground" },
+  { id: "variants", label: "Variants" },
+  { id: "sizes", label: "Sizes" },
+  { id: "states", label: "Interactive & Icons" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Button } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Button variant="default" size="default">
+      Get Started
+    </Button>
+  );
+}`;
+
+const props = [
+  {
+    name: "variant",
+    type: `"default" | "secondary" | "outline" | "ghost" | "danger" | "brutalist" | "poster"`,
+    defaultVal: `"default"`,
+    description: "Visual style variant of the button, including sharp brutalist and flyer poster styles.",
+  },
+  {
+    name: "size",
+    type: `"sm" | "default" | "lg" | "icon"`,
+    defaultVal: `"default"`,
+    description: "Height, padding, and typography scale.",
+  },
+  {
+    name: "asChild",
+    type: "boolean",
+    defaultVal: "false",
+    description: "Renders the child element via Radix Slot while forwarding button styles and props.",
+  },
+  {
+    name: "disabled",
+    type: "boolean",
+    defaultVal: "false",
+    description: "Disables pointer interactions and reduces opacity.",
+  },
+];
+---
+
+<DocsLayout
+  activeSection="button"
+  category="Components"
+  title="Button — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <!-- Hero Header -->
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Button
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Interactive push buttons with five semantic variants, proportional sizes, and{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">asChild</code>{" "}
+        polymorphic composition.
+      </p>
+    </header>
+
+    <ButtonDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <div>
+        <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Quick Import
+        </h2>
+        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          Import directly from the root package entry.
+        </p>
+      </div>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <!-- Prev / Next Navigation -->
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/theming"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
+        </svg>
+        <span>Theming</span>
+      </a>
+      <a
+        href="/docs/badge"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Badge</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

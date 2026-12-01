@@ -1,0 +1,86 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { ZineCardDemo } from "../../components/demos/ZineCardDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Zine Card" },
+  { id: "grid", label: "Album Liner Notes Grid" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { ZineCard } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <ZineCard
+      referenceTitle="Chazawa-dori Midnight Echoes"
+      quote="The guitar feedback bled into the hiss of late-night rain on corrugated metal."
+      authorName="Mina Takahashi"
+      authorMeta="Sound Engineer"
+      authorFallback="MT"
+      timestamp="OCT 1989"
+      accent="rose"
+    />
+  );
+}`;
+
+const props = [
+  { name: "rounded", type: `"none" | "md" | "lg" | "xl"`, defaultVal: `"none"`, description: "Corner radius option matching other surface cards." },
+  { name: "quote", type: "ReactNode", description: "Primary commentary or excerpt rendered in serif italics." },
+  { name: "referenceTitle", type: "string", defaultVal: "undefined", description: "Referenced track, album, or artifact title." },
+  { name: "referenceLabel", type: "string", defaultVal: `"Resonating With //"`, description: "Eyebrow tag above the referenced title." },
+  { name: "referenceHref", type: "string", defaultVal: "undefined", description: "Optional link wrapping the referenced title." },
+  { name: "authorName", type: "string", defaultVal: "undefined", description: "Author name displayed in bold uppercase." },
+  { name: "authorMeta", type: "string", defaultVal: "undefined", description: "Author role or subtitle." },
+  { name: "authorAvatar / authorFallback", type: "string", defaultVal: "undefined", description: "Author photo or stamp fallback initials." },
+  { name: "timestamp", type: "string", defaultVal: "undefined", description: "Optional right-aligned date or cassette side info." },
+  { name: "accent", type: `"rose" | "violet" | "amber"`, defaultVal: `"rose"`, description: "Quote mark watermark and hover accent color." },
+];
+---
+
+<DocsLayout
+  activeSection="zine-card"
+  category="Layout & Surfaces"
+  title="Zine Card — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Zine Card
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Literary liner note and cassette insert card pairing serif italic excerpts with oversized quote watermarks and stamp avatars.
+      </p>
+    </header>
+
+    <ZineCardDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        Quick Import
+      </h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/stage-ruler"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <span>← Stage Ruler</span>
+      </a>
+      <a
+        href="/docs/reaction-bar"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Reaction Bar →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

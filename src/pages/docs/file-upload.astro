@@ -1,0 +1,43 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { FileUploadDemo } from "../../components/demos/FileUploadDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Drag & Drop File Upload" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { FileUpload } from "@rekodo/react";
+
+export function Example() {
+  return <FileUpload accept="image/*" onFileSelect={(file) => console.log(file)} />;
+}`;
+
+const props = [
+  { name: "accept", type: "string", defaultVal: `"image/*"`, description: "Accepted MIME types or file extensions." },
+  { name: "maxSizeBytes", type: "number", defaultVal: "10485760", description: "Maximum allowed file size in bytes (default 10 MB)." },
+  { name: "previewUrl", type: "string | null", defaultVal: "undefined", description: "Optional external preview image URL." },
+  { name: "progress", type: "number", defaultVal: "undefined", description: "Displays a progress bar when between 1 and 99." },
+  { name: "onFileSelect", type: "(file: File | null) => void", defaultVal: "undefined", description: "Callback when a file is selected or removed." },
+];
+---
+
+<DocsLayout activeSection="file-upload" category="Components" title="File Upload — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">File Upload</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Drag-and-drop file uploader with instant image previews, size validation, and upload progress feedback.
+      </p>
+    </header>
+    <FileUploadDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

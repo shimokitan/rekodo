@@ -1,0 +1,90 @@
+# Rekodo
+
+> Nocturnal React UI component library for indie music & culture — presentational, engine-agnostic audio decks, stage setlists, physical media packaging, and accessible React + Tailwind Variants primitives.
+
+## Quick Install
+
+```bash
+bun add @rekodo/react
+```
+
+Import the stylesheet once at your app entry point:
+
+```tsx
+import "@rekodo/react/styles.css";
+```
+
+## AI & Agent Resources
+
+- [Full Documentation (Single File)](/llms-full.txt): Complete props, usage examples, and theme tokens for all components.
+- [Agent Skills](/docs/agent-skills): Portable SKILL.md instruction package (`skills/rekodo/`) for coding agents.
+- [AGENTS.md](/AGENTS.md): Coding rules, conventions, and audio wiring guidelines for AI agents.
+- [DESIGN.md](/DESIGN.md): Visual design system, color restraint rules, typography, and spacing tokens.
+
+## Getting Started
+
+- [Introduction](/docs/introduction): Philosophy and audio-first design principles.
+- [Installation](/docs/installation): Package installation and Tailwind CSS setup.
+- [Theming](/docs/theming): CSS custom properties (`--rkd-*`) and dark nocturnal tokens.
+- [All Components](/docs/components): Visual directory of every component.
+
+## Audio & Media
+
+- [Album Art](/docs/album-art): Physical media cover presentation supporting 12-inch vinyl sleeves with peeking discs, ribbed CD jewel cases, and sharp poster covers.
+- [Audio Player](/docs/audio-player): Shimokitazawa record-shop inspired audio deck with unified features across inline, square, compact, and draggable floating variants.
+- [Cassette Player](/docs/cassette-player): Analog cassette deck with dual spinning reels, dynamic tape spool thickness, Side A/B flipping, and chunky mechanical transport keys.
+- [Discography](/docs/discography): Release catalog browser supporting physical AlbumArt grid view and chronological index list with catalog numbers and format tags.
+- [Equalizer](/docs/equalizer): Animated frequency bars and VU meter component built for pairing with AudioPlayer and Tracklist.
+- [Knob](/docs/knob): Vintage hi-fi receiver dial with 270° radial rotation, vertical mouse drag, mouse wheel tuning, and tactile knurled edges.
+- [Lyrics](/docs/lyrics): Time-synced lyrics viewport and printed liner-sheet viewer with bilingual translation lines and click-to-seek support.
+- [Setlist](/docs/setlist): Live-house stage setlist sheet with Encore dividers, MC talk cues, guitar tunings, BPM/key metadata, played check-off states, and optional gaffer-tape framing.
+- [Tracklist](/docs/tracklist): Hi-fi record sleeve tracklist designed to drive AudioPlayer with active row highlighting and live Equalizer indicators.
+- [Video Player](/docs/video-player): Minimalist, engine-agnostic video player in flat, cinema, and crt presets. Works standalone with an HTML5 src or fully controlled with your own media engine.
+- [Vinyl](/docs/vinyl): The signature Rekodo display primitive: a rotating grooved record disc with album center label and optional mechanical tonearm.
+- [Waveform](/docs/waveform): Engine-agnostic audio waveform scrubber featuring fluid vector splines, mirrored acoustic reflection, retro stepped meters, playhead needle, and hover timestamp seeking.
+
+## Actions & Inputs
+
+- [Button](/docs/button): Interactive push buttons with five semantic variants, proportional sizes, and asChild polymorphic composition.
+- [Combobox](/docs/combobox): Searchable dropdown with inline option creation, grouped items, keyboard navigation, and optional multi-select tag pills.
+- [Date Picker](/docs/date-picker): Zero-dependency date picker and inline calendar supporting single dates, date ranges, quick month switching, and tabular monospace formatting.
+- [File Upload](/docs/file-upload): Drag-and-drop file uploader with instant image previews, size validation, and upload progress feedback.
+- [Input](/docs/input): Text field primitive with leading/trailing adornments, clearable action, validation styling, and three surface variants.
+- [Select](/docs/select): Accessible dropdown select with arrow-key navigation, optional item descriptions, and smooth light/dark styling.
+- [Slider](/docs/slider): Pointer-draggable and keyboard-navigable range slider with an optional analog mixer fader style.
+- [Switch](/docs/switch): Tactile toggle switch with accessible role="switch" semantics and optional label/description pairing.
+- [Textarea](/docs/textarea): Multiline text field with validation states, custom scrollbar, and optional character counter.
+
+## Layout & Surfaces
+
+- [Accordion](/docs/accordion): Collapsible disclosure component designed for FAQs, technical audio gear specs, and collapsible track metadata.
+- [Backdrop](/docs/backdrop): Composable atmospheric container with dot/grid patterns, radial glow, film grain noise, and optional scanlines.
+- [Breadcrumb](/docs/breadcrumb): Wayfinding navigation inspired by Shimokitazawa transit stops and late-night alley signposts. Supports both a concise items prop and composable primitives.
+- [Card](/docs/card): Composable container cards with optional technical header strips, icons, and action slots.
+- [Channel Row](/docs/channel-row): Sharp, color-coded external link rows inspired by artist profiles — ideal for streaming platforms, social handles, merch stores, and pairing inside Module Accordions .
+- [Nav Ribbon](/docs/nav-ribbon): Horizontal, scrollbar-hidden kinetic selector for mobile sub-navigation, live venue filters, and genre tags.
+- [Poster](/docs/poster): Shimokitazawa gig-flyer framing primitives — PosterFrame, PosterHeader, and PosterField for sharp editorial layouts, auth screens, and live-house passes.
+- [Stage Ruler](/docs/stage-ruler): Architectural divider combining a pulsing LED stage dot, uppercase typography, hairline rule, and timestamp metadata.
+- [Table](/docs/table): Clean data table primitive styled with Rekodo header strips, monospace uppercase labels, row hover highlights, and custom scrollbars.
+- [Tabs](/docs/tabs): Composable tab switching primitive with segmented, underline, and pills styles.
+- [Zine Card](/docs/zine-card): Literary liner note and cassette insert card pairing serif italic excerpts with oversized quote watermarks and stamp avatars.
+
+## Overlays & Menus
+
+- [Dialog](/docs/dialog): Accessible modal dialog rendered in a portal with backdrop blur, body scroll lock, Escape-key handling, and a Rekodo header strip.
+- [Drawer](/docs/drawer): Slide-over sheet supporting right, left, bottom, and top edges — ideal for settings panels, playlists, and mobile navigation.
+- [Dropdown Menu](/docs/dropdown-menu): Composable action menu with section labels, separators, icons, keyboard hints, and destructive items.
+- [Tooltip](/docs/tooltip): Portal-rendered floating hint for icon buttons, status indicators, and keyboard shortcuts.
+
+## Feedback & Display
+
+- [Alert](/docs/alert): Inline status banners backed by Rekodo semantic tokens with automatic icons and optional dismissal.
+- [Avatar](/docs/avatar): Profile image component with initials/icon fallback, live presence dots (online, busy, away, offline), and AvatarGroup stacking. Place identity seals beside the user display name using Badge.
+- [Badge](/docs/badge): Compact status indicators, semantic tags, and identity seals with optional pulsing radar dots. Compatible with standalone tags and Avatar corner badges.
+- [Empty State](/docs/empty-state): Placeholder view for zero-data states, cleared crates, and empty playlists — available in framed default and quiet minimal variants.
+- [Kbd](/docs/kbd): Tactile monospace keycap indicator for command palettes, shortcuts, and deck controls.
+- [Label](/docs/label): Monospace bilingual/editorial label in <title> // <subtitle> format for section headers and form fields.
+- [Progress Bar](/docs/progress-bar): Accessible determinate and indeterminate progress indicator with default, segmented LED, striped, and brutalist variants.
+- [Reaction Bar](/docs/reaction-bar): Audio pulse reaction shard bar for track releases, album liner reviews, and live broadcast interactions.
+- [Submit State & Loading](/docs/submit-state): Async feedback primitives: SubmitButton for idle/loading/success/error form actions, Spinner (ring, equalizer bars, dots), and LoadingState surfaces.
+- [Toast](/docs/toast): Non-blocking floating feedback notifications with auto-dismiss timers and semantic presets.

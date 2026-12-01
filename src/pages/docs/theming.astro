@@ -1,0 +1,64 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+
+const toc = [
+  { id: "dark-mode", label: "Dark Mode Strategy" },
+  { id: "tokens", label: "Design Tokens" },
+];
+---
+
+<DocsLayout
+  activeSection="theming"
+  category="Getting Started"
+  title="Theming — Rekodo"
+  toc={toc}
+>
+  <div class="space-y-10">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Theming
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-zinc-400">
+        Rekodo is optimized and crafted exclusively for nocturnal dark palettes inspired by Tokyo jazz kissatens, indie live houses, and vintage hi-fi receivers.
+      </p>
+    </div>
+
+    <section id="dark-mode" class="scroll-mt-24 space-y-4">
+      <h2 class="text-lg font-semibold text-zinc-100">Dark-First Philosophy</h2>
+      <p class="text-sm leading-relaxed text-zinc-400">
+        All CSS variables and design tokens in <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-300">tokens.css</code> are calibrated for high-contrast deep zinc backgrounds (<code class="font-mono text-xs text-zinc-300">#000000</code> / <code class="font-mono text-xs text-zinc-300">#09090b</code>), mechanical chassis borders, and neon-violet accent glows out of the box with zero configuration required.
+      </p>
+    </section>
+
+    <section id="tokens" class="scroll-mt-24 space-y-4">
+      <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Design Tokens</h2>
+      <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Explore the complete interactive catalog of surface, accent, and status tokens on the{" "}
+        <a href="/tokens" class="text-violet-600 dark:text-violet-400 underline font-medium">
+          Design Tokens page
+        </a>.
+      </p>
+    </section>
+
+    <div class="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex justify-between items-center">
+      <a
+        href="/docs/installation"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-5 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
+        </svg>
+        <span>Installation</span>
+      </a>
+      <a
+        href="/docs/button"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Button</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

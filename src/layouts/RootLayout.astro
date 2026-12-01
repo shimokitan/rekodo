@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: "overview" | "docs";
+}
+
+const {
+  title = "Rekodo — Cyber-Alley & Indie Music React UI",
+  description = "A presentational, audio-first React component library born from Rekodo — nocturnal Tokyo street aesthetics without the clutter.",
+  activeNav = "overview",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      document.documentElement.classList.add("dark");
+      document.documentElement.setAttribute("data-theme", "dark");
+    </script>
+  </head>
+  <body class="relative min-h-screen flex flex-col bg-black text-zinc-50 antialiased selection:bg-violet-500/30 selection:text-violet-200">
+    <!-- Subtle Film Noise Overlay -->
+    <div class="rkd-noise"></div>
+
+    <Header activeNav={activeNav} />
+
+    <main class="relative z-10 flex-1 flex flex-col">
+      <slot />
+    </main>
+
+    <footer class="relative z-10 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/60 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-[1400px] flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-6">
+        <a href="/" class="flex items-center gap-2 text-left focus:outline-none">
+          <img
+            src="/assets/logo-duo-dark.svg"
+            alt="Rekodo"
+            class="h-4 w-4"
+          />
+          <span class="font-semibold text-xs tracking-tight text-zinc-300 select-none">
+            Rekodo
+          </span>
+        </a>
+        <div class="font-mono text-xs text-zinc-500">
+          Apache-2.0 License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

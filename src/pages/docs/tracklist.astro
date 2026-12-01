@@ -1,0 +1,61 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { TracklistDemo } from "../../components/demos/TracklistDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Tracklist" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Tracklist } from "@rekodo/react";
+
+export function Example({ tracks, activeTrackId, onSelectTrack }) {
+  return (
+    <Tracklist
+      tracks={tracks}
+      activeTrackId={activeTrackId}
+      isPlaying
+      onSelectTrack={onSelectTrack}
+    />
+  );
+}`;
+
+const props = [
+  { name: "tracks", type: "TracklistItem[]", defaultVal: "required", description: "Array of track objects (id, title, artist, duration, cover?, format?)." },
+  { name: "activeTrackId", type: "string", defaultVal: "undefined", description: "Highlights the currently selected track." },
+  { name: "isPlaying", type: "boolean", defaultVal: "false", description: "Replaces the active track number with a live Equalizer." },
+  { name: "onSelectTrack", type: "(track, index) => void", defaultVal: "undefined", description: "Callback when a track row is clicked." },
+  { name: "title", type: "string", defaultVal: `"Side A — Tracklist"`, description: "Monospace header strip title." },
+  { name: "showCover / showFormat", type: "boolean", defaultVal: "true", description: "Toggle thumbnail artwork and audio format pills." },
+];
+---
+
+<DocsLayout activeSection="tracklist" category="Audio" title="Tracklist — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Tracklist</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Hi-fi record sleeve tracklist designed to drive <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">AudioPlayer</code> with active row highlighting and live Equalizer indicators.
+      </p>
+    </header>
+
+    <TracklistDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/equalizer" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Equalizer</span>
+      </a>
+      <div></div>
+    </div>
+  </div>
+</DocsLayout>

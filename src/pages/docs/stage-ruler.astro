@@ -1,0 +1,77 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { StageRulerDemo } from "../../components/demos/StageRulerDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Stage Ruler" },
+  { id: "setlist", label: "Setlist Timeline Breakdown" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { StageRuler } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <StageRuler
+      title="SIDE_A"
+      accent="rose"
+      pulse
+      meta="4 TRACKS · 18:24"
+    />
+  );
+}`;
+
+const props = [
+  { name: "title", type: "string", description: "Section title or telemetry headline rendered in uppercase italic." },
+  { name: "accent", type: `"emerald" | "violet" | "rose" | "amber" | "sky" | "zinc"`, defaultVal: `"emerald"`, description: "Status dot glow and label color accent." },
+  { name: "pulse", type: "boolean", defaultVal: "true", description: "Applies a rhythmic pulse animation to the status dot." },
+  { name: "meta", type: "ReactNode", defaultVal: "undefined", description: "Right-aligned timestamp or metadata string (e.g. 01:24 JST)." },
+];
+---
+
+<DocsLayout
+  activeSection="stage-ruler"
+  category="Layout & Surfaces"
+  title="Stage Ruler — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Stage Ruler
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Architectural divider combining a pulsing LED stage dot, uppercase typography, hairline rule, and timestamp metadata.
+      </p>
+    </header>
+
+    <StageRulerDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        Quick Import
+      </h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/nav-ribbon"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <span>← Nav Ribbon</span>
+      </a>
+      <a
+        href="/docs/zine-card"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Zine Card →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

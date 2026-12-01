@@ -1,0 +1,1573 @@
+# Rekodo — Full Documentation for LLMs
+
+> Auto-generated complete reference covering installation, design rules, CSS theme tokens, and all components.
+
+## Installation
+
+```bash
+bun add @rekodo/react
+```
+
+```tsx
+import "@rekodo/react/styles.css";
+import { CassettePlayer, Waveform, Setlist } from "@rekodo/react";
+```
+
+---
+
+# DESIGN.md — Rekodo Design System
+
+Visual language, tokens, typography, and aesthetic rules for **Rekodo**. Read this before designing or generating any page with Rekodo.
+
+---
+
+## 1. Aesthetic Direction
+
+**Nocturnal Tokyo indie music & culture — clean, tactile, and restrained.**
+
+Rekodo is inspired by Shimokitazawa's late-night alleys, vinyl kissaten, cassette labels, and basement live houses. It balances two qualities:
+1. **Modern UI library clarity** — clean monochrome dark surfaces, hairline borders, generous whitespace, high-readability typography, and disciplined layout grids.
+2. **Tactile physical media soul** — spinning vinyl grooves, dual-reel cassettes, mirrored waveforms, gig-sheet setlists, sleeve packaging, and studio mixer faders.
+
+---
+
+## 2. Color System & Restraint Rules
+
+### Surfaces (Dark Mode Default)
+| Token | Value | Role |
+| :--- | :--- | :--- |
+| `--rkd-bg-canvas` | `#000000` | Page background canvas |
+| `--rkd-bg-surface` | `#09090b` (`zinc-950`) | Primary cards, showcase frames, panels |
+| `--rkd-bg-elevated` | `#18181b` (`zinc-900`) | Elevated controls, active tabs, badges |
+| `--rkd-bg-subtle` | `rgba(24, 24, 27, 0.8)` | Translucent elevated overlays & glass strips |
+| `--rkd-bg-hover` | `#27272a` (`zinc-800`) | Interactive hover states |
+
+### Text Hierarchy
+| Token | Value | Role |
+| :--- | :--- | :--- |
+| `--rkd-text-primary` | `#fafafa` (`zinc-50` / `white`) | Headings, active track titles, primary labels |
+| `--rkd-text-secondary` | `#a1a1aa` (`zinc-400`) | Body copy, descriptions, secondary metadata |
+| `--rkd-text-muted` | `#71717a` (`zinc-500`) | Timestamps, catalog numbers, eyebrows, hints |
+
+### Borders
+| Token | Value | Role |
+| :--- | :--- | :--- |
+| `--rkd-border-subtle` | `rgba(39, 39, 42, 0.8)` (`zinc-800/80`) | Default hairline borders on cards & frames |
+| `--rkd-border-default` | `#27272a` (`zinc-800`) | Inputs, buttons, dividers |
+| `--rkd-border-strong` | `#3f3f46` (`zinc-700`) | Hover borders |
+| `--rkd-border-accent` | `rgba(139, 92, 246, 0.45)` | Active focus / selected states |
+
+### Accents
+- **Primary Accent:** `--rkd-accent-primary: #8b5cf6` (`violet-500`), hover `--rkd-accent-primary-hover: #a78bfa` (`violet-400`), soft `--rkd-accent-primary-soft: rgba(139, 92, 246, 0.14)`, glow `--rkd-accent-glow: rgba(139, 92, 246, 0.35)`.
+- **Secondary Flyer Accent (opt-in only):** `--rkd-accent-rose: #e11d48` (`rose-600`), hover `--rkd-accent-rose-hover: #f43f5e` (`rose-500`), soft `--rkd-accent-rose-soft: rgba(225, 29, 72, 0.14)`.
+- **Semantic Status:** Success `--rkd-status-success: #10b981` (`emerald-500`), Danger `--rkd-status-danger: #f43f5e` (`rose-500`), Warning `--rkd-status-warning: #f59e0b` (`amber-500`), Info `--rkd-status-info: #3b82f6` (`blue-500`).
+
+### Strict Color Rules
+- **90% monochrome, 10% accent.** Let black, `zinc-950`, `zinc-800` hairlines, and crisp white carry the page. Reserve `violet` for active playback states (playheads, active tracks, waveforms, switches, active tabs).
+- **Never clash `rose` (red) and `violet` on the same page.** Pick one accent per page (`violet` by default). Only use `rose` (`accent="rose"`, `Button variant="poster"`, `Badge variant="live"`) when intentionally building a dedicated crimson gig-poster experience without violet.
+- **Avoid rainbow lists.** For `ChannelRow`, `Accordion`, or `Badge` groups, use `zinc` for neutral rows and `violet` for the single primary highlight.
+- **Primary page CTAs:** Prefer high-contrast solid white (`bg-white text-black hover:bg-zinc-200`) paired with dark bordered secondary buttons (`border-zinc-800 bg-zinc-950 text-zinc-200`).
+
+---
+
+## 3. Typography
+
+- **Sans (`--rkd-font-sans`):** `Geist`, system sans-serif.
+  - Display hero: `text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08]` (normal case, never screaming all-caps italic for main body headings).
+  - Section headings: `text-2xl sm:text-3xl font-semibold tracking-tight text-white`.
+  - Card titles: `text-sm` to `text-base font-semibold text-white`.
+  - Body copy: `text-sm` to `text-base leading-relaxed text-zinc-400`.
+- **Mono (`--rkd-font-mono`):** `Geist Mono`, monospace.
+  - Used for catalog numbers (`SMK-024`), timestamps (`03:48`), audio formats (`FLAC`, `24-BIT`), section eyebrows (`01 / LISTENING ROOM`), keyboard shortcuts (`Kbd`), and install commands.
+
+---
+
+## 4. Layout, Spacing & Radii
+
+- **Container width:** `max-w-[1200px]` for marketing/landing pages, `max-w-[1400px]` for documentation shells.
+- **Vertical rhythm:** Generous section spacing (`mt-24` to `mt-36`) so complex audio hardware components have room to breathe.
+- **Radii (`--rkd-radius-*`):**
+  - Scale: `xs` (`2px`), `sm` (`4px`), `md` (`8px`), `lg` (`12px`), `xl` (`16px`), `full` (`9999px`).
+  - Page frames & cards: `rounded-xl` (`12px`) or `rounded-lg` (`8px`).
+  - Hardware & physical media artifacts (`Setlist`, `PosterFrame`, `ChannelList`, `AlbumArt`, `ZineCard`): crisp sharp corners (`rounded-none` / `2px`–`4px`) to contrast with smooth UI chrome.
+- **Dividers & Utilities:** Use 1px hairline borders (`border-zinc-800/80` or `gap-px bg-zinc-800/80` grids) instead of heavy drop shadows. Stylesheet utilities include `.rkd-scrollbar`, `.rkd-hide-scrollbar`, and `@keyframes rkd-eq-bar`.
+
+---
+
+## 5. Do's & Don'ts
+
+| Do | Don't |
+| :--- | :--- |
+| Use monochrome dark surfaces + single muted `violet` accent | Mix `rose` (red) and `violet` in the same hero or card |
+| Give audio widgets generous padding (`p-6 sm:p-8`) | Cram 5+ interactive widgets tightly into one frame |
+| Use `Geist Mono` for musical metadata (BPM, key, duration, catalog #) | Add fake sci-fi telemetry, random hex codes, or noisy HUD chrome |
+| Pair `CassettePlayer` or `Vinyl` with `Waveform` + `Tracklist` / `Lyrics` | Build generic rounded SaaS cards for music releases |
+| Keep core audio primitives (`CassettePlayer`, `Vinyl`, `Waveform`, `Lyrics`) controlled & engine-agnostic | Hardcode hidden `<audio>` elements inside presentational UI primitives |
+
+---
+
+## Theme Tokens (`packages/react/src/theme/tokens.css`)
+
+```css
+:root {
+  /* Rekodo — Dark Nocturnal Theme (Default) */
+  --rkd-bg-canvas: #000000;
+  --rkd-bg-surface: #09090b;            /* Zinc 950 */
+  --rkd-bg-elevated: #18181b;           /* Zinc 900 */
+  --rkd-bg-subtle: rgba(24, 24, 27, 0.8);
+  --rkd-bg-hover: #27272a;              /* Zinc 800 */
+
+  --rkd-text-primary: #fafafa;          /* Zinc 50 */
+  --rkd-text-secondary: #a1a1aa;        /* Zinc 400 */
+  --rkd-text-muted: #71717a;            /* Zinc 500 */
+
+  /* Primary & Semantic Accents */
+  --rkd-accent-primary: #8b5cf6;        /* Violet 500 */
+  --rkd-accent-primary-hover: #a78bfa;  /* Violet 400 */
+  --rkd-accent-primary-soft: rgba(139, 92, 246, 0.14);
+  --rkd-accent-glow: rgba(139, 92, 246, 0.35);
+
+  --rkd-accent-rose: #e11d48;           /* Rose 600 — Live-house flyer crimson */
+  --rkd-accent-rose-hover: #f43f5e;     /* Rose 500 */
+  --rkd-accent-rose-soft: rgba(225, 29, 72, 0.14);
+
+  --rkd-status-success: #10b981;        /* Emerald 500 */
+  --rkd-status-danger: #f43f5e;         /* Rose 500 */
+  --rkd-status-warning: #f59e0b;        /* Amber 500 */
+  --rkd-status-info: #3b82f6;           /* Blue 500 */
+
+  /* Borders */
+  --rkd-border-subtle: rgba(39, 39, 42, 0.8);   /* Zinc 800/80 */
+  --rkd-border-default: #27272a;                /* Zinc 800 */
+  --rkd-border-strong: #3f3f46;                 /* Zinc 700 */
+  --rkd-border-accent: rgba(139, 92, 246, 0.45);
+
+  /* Radii */
+  --rkd-radius-xs: 2px;
+  --rkd-radius-sm: 4px;
+  --rkd-radius-md: 8px;
+  --rkd-radius-lg: 12px;
+  --rkd-radius-xl: 16px;
+  --rkd-radius-full: 9999px;
+
+  /* Typography */
+  --rkd-font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --rkd-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Scrollbar */
+  --rkd-scrollbar-track: #09090b;
+  --rkd-scrollbar-thumb: #27272a;
+  --rkd-scrollbar-thumb-hover: #3f3f46;
+}
+
+/* Custom Tactical Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rkd-scrollbar-thumb) var(--rkd-scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--rkd-scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--rkd-scrollbar-thumb);
+  border-radius: 3px;
+  border: 1px solid var(--rkd-scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--rkd-scrollbar-thumb-hover);
+}
+
+.rkd-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.rkd-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rkd-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--rkd-scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+.rkd-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--rkd-accent-primary);
+}
+
+.rkd-hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.rkd-hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes rkd-eq-bar {
+  0%, 100% {
+    transform: scaleY(0.22);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes rkd-progress-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(40%) scaleX(0.6);
+  }
+  100% {
+    transform: translateX(220%) scaleX(0.35);
+  }
+}
+
+@keyframes rkd-stripe-flow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 28px 0;
+  }
+}
+
+@keyframes rkd-poster-fire {
+  0%, 100% {
+    filter: brightness(1) saturate(1.1);
+  }
+  50% {
+    filter: brightness(1.22) saturate(1.35);
+  }
+}
+```
+
+---
+
+## Component API Reference (46 Components)
+
+### Category: Audio & Media
+
+#### Album Art
+- Docs: `/docs/album-art`
+- Description: Physical media cover presentation supporting 12-inch vinyl sleeves with peeking discs, ribbed CD jewel cases, and sharp poster covers.
+
+```tsx
+import { AlbumArt } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <AlbumArt
+      variant="sleeve"
+      title="Chazawa-dori Rain"
+      subtitle="Shimokita Collective"
+      catalogNumber="SMK-014"
+      format="LP"
+      vinylPeek
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `src / alt` | `string` | `undefined` | Cover image URL and alt text (graceful typographic fallback if omitted). |
+| `variant` | `"sleeve" \| "jewel" \| "poster"` | `"sleeve"` | 12-inch vinyl sleeve with peeking disc, ribbed CD jewel case, or sharp poster cover. |
+| `size` | `"sm" \| "md" \| "lg" \| "full"` | `"md"` | Cover dimensions. |
+| `vinylPeek` | `boolean` | `true` | Slides a grooved vinyl disc out from the right edge on hover or playback (sleeve variant). |
+| `catalogNumber / format` | `string` | `undefined` | Physical pressing metadata stamps (e.g. SMK-014, LP, 7"). |
+| `isPlaying / onPlayClick` | `boolean / () => void` | `false / undefined` | Renders an interactive hover play/pause overlay. |
+
+#### Audio Player
+- Docs: `/docs/audio-player`
+- Description: Shimokitazawa record-shop inspired audio deck with unified features across inline, square, compact, and draggable floating variants.
+
+```tsx
+import { AudioPlayer } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <AudioPlayer
+      variant="square"
+      track={{
+        title: "Midnight Groove",
+        artist: "Shimokita Sessions",
+        format: "FLAC",
+        bitrate: "320 KBPS",
+        cover: "/album-art.jpg",
+      }}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `track` | `AudioPlayerTrack` | — | Track metadata including title, artist, format, bitrate, cover, and optional audio src. |
+| `variant` | `"inline" \| "square" \| "compact" \| "floating"` | `"inline"` | Layout preset sharing the same full transport, scrubber, and metadata features. |
+| `showTonearm` | `boolean` | `true (inline/floating), false (square/compact)` | Controls whether the mechanical tonearm is shown on the vinyl platter. |
+| `spawnPosition` | `"bottom-center" \| "bottom-left" \| "bottom-right" \| "top-right" \| "center" \| { x: number; y: number }` | `"bottom-center"` | Initial viewport anchor or coordinates when using the floating variant. |
+| `defaultExpanded` | `boolean` | `true` | Whether the floating variant starts expanded as a deck or minimized as a vinyl disc. |
+| `onPlayChange` | `(isPlaying: boolean) => void` | — | Callback fired whenever playback state toggles. |
+| `repeatMode` | `"off" \| "all" \| "one"` | `"off"` | Repeat playback mode: 'off', repeat playlist/all ('all'), or repeat current track ('one'). Supports controlled or uncontrolled via defaultRepeatMode. |
+| `shuffle` | `boolean` | `false` | Whether shuffle playback mode is enabled. Supports controlled or uncontrolled via defaultShuffle. |
+| `onRepeatModeChange` | `(mode: "off" \| "all" \| "one") => void` | — | Callback triggered when clicking the repeat button. |
+| `onShuffleChange` | `(shuffle: boolean) => void` | — | Callback triggered when clicking the shuffle toggle button. |
+| `onClose` | `() => void` | — | Optional close handler for dismissing the floating player. |
+
+#### Cassette Player
+- Docs: `/docs/cassette-player`
+- Description: Analog cassette deck with dual spinning reels, dynamic tape spool thickness, Side A/B flipping, and chunky mechanical transport keys.
+
+```tsx
+import { CassettePlayer } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <CassettePlayer
+      title="SHIMOKITA LATE NIGHTS"
+      artist="Setagaya Tape Club"
+      side="A"
+      isPlaying
+      progress={0.35}
+      duration={1800}
+      onPlayPause={() => {}}
+      onFlipSide={() => {}}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title / artist` | `string` | — | Tape title and artist printed on the J-card label sticker. |
+| `side` | `"A" \| "B"` | `"A"` | Active cassette side indicator. |
+| `tapeType` | `string` | `"C-60 · CrO2"` | Cassette specification label. |
+| `isPlaying` | `boolean` | `false` | Spins both sprocket reels smoothly while true. |
+| `progress` | `number` | `0.35` | Playback position (0..1) controlling left/right wound tape thickness. |
+| `duration` | `number` | `1800` | Total side duration in seconds. |
+| `accent` | `"rose" \| "violet" \| "amber"` | `"rose"` | Label stripe and active transport button accent color. |
+| `onPlayPause / onRewind / onFastForward / onFlipSide / onSeek` | `callbacks` | `undefined` | Engine-agnostic mechanical transport controls. |
+
+#### Discography
+- Docs: `/docs/discography`
+- Description: Release catalog browser supporting physical AlbumArt grid view and chronological index list with catalog numbers and format tags.
+
+```tsx
+import { Discography } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Discography
+      layout="grid"
+      artVariant="sleeve"
+      releases={[
+        { id: "1", title: "Chazawa-dori Midnight Echoes", year: 2026, type: "LP", catalogNumber: "SMK-024", trackCount: 10 },
+        { id: "2", title: "Live at Shelter Basement", year: 2025, type: "Cassette", catalogNumber: "SMK-019", trackCount: 7 },
+      ]}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `releases` | `DiscographyRelease[]` | — | Array of release entries with title, year, type, catalogNumber, and optional cover. |
+| `layout` | `"grid" \| "list"` | `"grid"` | Physical AlbumArt cover grid or structured catalog index list. |
+| `artVariant` | `"sleeve" \| "jewel" \| "poster"` | `"sleeve"` | Packaging style passed to AlbumArt in grid layout. |
+| `activeId / isPlaying` | `string / boolean` | `undefined / false` | Highlights the currently playing release. |
+| `onSelectRelease` | `(release: DiscographyRelease) => void` | `undefined` | Callback fired when a release or its play button is clicked. |
+| `accent` | `"violet" \| "rose"` | `"violet"` | Accent color for active highlights and format tags. |
+
+#### Equalizer
+- Docs: `/docs/equalizer`
+- Description: Animated frequency bars and VU meter component built for pairing with AudioPlayer and Tracklist.
+
+```tsx
+import { Equalizer } from "@rekodo/react";
+
+export function Example() {
+  return <Equalizer isPlaying bars={6} variant="vu" color="violet" />;
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `isPlaying` | `boolean` | `true` | Animates frequency bars when active; settles gently when paused. |
+| `bars` | `number` | `5` | Number of frequency bars (clamped between 3 and 16). |
+| `variant` | `"bars" \| "vu"` | `"bars"` | Minimal bars or framed VU meter with peak red bars. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Overall height and bar thickness. |
+| `color` | `"violet" \| "emerald" \| "rose" \| "zinc"` | `"violet"` | Accent color of active bars. |
+
+#### Knob
+- Docs: `/docs/knob`
+- Description: Vintage hi-fi receiver dial with 270° radial rotation, vertical mouse drag, mouse wheel tuning, and tactile knurled edges.
+
+```tsx
+import { Knob } from "@rekodo/react";
+
+export function Example() {
+  return <Knob label="Master Volume" defaultValue={70} unit="%" />;
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value / defaultValue` | `number` | `0` | Controlled or initial rotary dial position. |
+| `min / max / step` | `number` | `0 / 100 / 1` | Dial rotation bounds and stepped snapping. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Rotary dial circumference. |
+| `label / unit` | `string` | `undefined` | Monospace uppercase dial label and value suffix. |
+| `onValueChange` | `(value: number) => void` | `undefined` | Fires during mouse drag, scroll wheel, or arrow-key changes. |
+
+#### Lyrics
+- Docs: `/docs/lyrics`
+- Description: Time-synced lyrics viewport and printed liner-sheet viewer with bilingual translation lines and click-to-seek support.
+
+```tsx
+import { Lyrics } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Lyrics
+      title="Rain on Chazawa-dori"
+      artist="Shimokita Collective"
+      activeIndex={1}
+      lines={[
+        { time: 0, section: "Verse 1", text: "茶沢通りの雨がアスファルトを叩く", translation: "Rain on Chazawa-dori taps across the asphalt" },
+        { time: 12, text: "地下室の扉を開ければ、歪んだギターの音", translation: "Open the basement door and distorted guitars spill out" },
+      ]}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `lines` | `LyricLine[]` | — | Array of { text, time?, translation?, section? } lyric lines. |
+| `mode` | `"synced" \| "sheet"` | `"synced"` | Synced playback highlighting or printed serif liner-sheet presentation. |
+| `activeIndex / currentTime` | `number` | `undefined` | Highlight a line explicitly by index or automatically by playback seconds. |
+| `onSelectLine` | `(line: LyricLine, index: number) => void` | `undefined` | Enables click-to-seek on any lyric line. |
+| `showTranslations` | `boolean` | `true` | Displays secondary translation text beneath each line when provided. |
+| `accent` | `"violet" \| "rose"` | `"violet"` | Active line spine and section marker color. |
+
+#### Setlist
+- Docs: `/docs/setlist`
+- Description: Live-house stage setlist sheet with Encore dividers, MC talk cues, guitar tunings, BPM/key metadata, played check-off states, and optional gaffer-tape framing.
+
+```tsx
+import { Setlist } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Setlist
+      venue="SHELTER · SHIMOKITAZAWA"
+      title="SHIMOKITA NIGHTS TOUR"
+      date="2026.11.30"
+      tape
+      activeId="2"
+      isPlaying
+      entries={[
+        { id: "1", title: "Rain on Chazawa-dori", tuning: "Std", bpm: 132, duration: "03:48", played: true },
+        { id: "2", title: "Basement Fuzz Loop", tuning: "Drop D", bpm: 146, duration: "04:12", note: "Segue into next" },
+        { id: "enc", title: "Encore", type: "encore" },
+        { id: "3", title: "Last Train Out", tuning: "Std", bpm: 152, duration: "04:36" },
+      ]}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `entries` | `SetlistEntry[]` | — | Ordered list of main set songs and interludes (SE). |
+| `encore` | `SetlistEntry[]` | `undefined` | Optional bonus encore songs rendered beneath an automatic Encore divider. |
+| `encoreLabel` | `string` | `"Encore"` | Custom label for the encore divider row. |
+| `activeId` | `string` | `undefined` | Highlights the currently active or cued song with an accent spine. |
+| `isPlaying` | `boolean` | `false` | Replaces the active song number with live animated Equalizer bars. |
+| `onSelectEntry` | `(entry: SetlistEntry, index: number) => void` | `undefined` | Makes song rows interactive buttons and fires when clicked. |
+| `title / venue / date` | `string` | `undefined` | Show header details: band/tour name, live house venue, and show date. |
+| `variant` | `"stage" \| "minimal"` | `"stage"` | Sharp 90-degree gig-sheet style or compact rounded minimal list. |
+| `accent` | `"rose" \| "violet"` | `"rose"` | Accent color for the header bar, active spine, and Encore dividers. |
+| `tape` | `boolean` | `false` | Adds subtle gaffer-tape corner strips when using the stage variant. |
+| `showMeta` | `boolean` | `true` | Displays tuning, musicalKey, and BPM tags when provided on entries. |
+
+#### Tracklist
+- Docs: `/docs/tracklist`
+- Description: Hi-fi record sleeve tracklist designed to drive AudioPlayer with active row highlighting and live Equalizer indicators.
+
+```tsx
+import { Tracklist } from "@rekodo/react";
+
+export function Example({ tracks, activeTrackId, onSelectTrack }) {
+  return (
+    <Tracklist
+      tracks={tracks}
+      activeTrackId={activeTrackId}
+      isPlaying
+      onSelectTrack={onSelectTrack}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `tracks` | `TracklistItem[]` | `required` | Array of track objects (id, title, artist, duration, cover?, format?). |
+| `activeTrackId` | `string` | `undefined` | Highlights the currently selected track. |
+| `isPlaying` | `boolean` | `false` | Replaces the active track number with a live Equalizer. |
+| `onSelectTrack` | `(track, index) => void` | `undefined` | Callback when a track row is clicked. |
+| `title` | `string` | `"Side A — Tracklist"` | Monospace header strip title. |
+| `showCover / showFormat` | `boolean` | `true` | Toggle thumbnail artwork and audio format pills. |
+
+#### Video Player
+- Docs: `/docs/video-player`
+- Description: Minimalist, engine-agnostic video player in flat, cinema, and crt presets. Works standalone with an HTML5 src or fully controlled with your own media engine.
+
+```tsx
+import { VideoPlayer } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <VideoPlayer
+      src="/live-session.mp4"
+      title="SHIMOKITA LIVE ARCHIVE · REEL 04"
+      meta="1080P · 24FPS"
+      variant="crt"
+      accent="violet"
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `src` | `string` | — | Video source URL when using the built-in <video> element. |
+| `poster` | `string` | — | Poster image displayed prior to playback. |
+| `title` | `string` | — | Optional reel or channel label rendered in the top monitor HUD. |
+| `meta` | `string` | — | Optional mono metadata tag (e.g. '1080P · 24FPS'). |
+| `variant` | `"flat" \| "cinema" \| "crt"` | `"flat"` | Visual preset: minimalist docked bar (flat), edge-to-edge auto-fade (cinema), or subtle scanline frame (crt). |
+| `accent` | `"violet" \| "amber" \| "rose"` | `"violet"` | Accent color applied to the play button, live indicator dot, and scrubber. |
+| `isPlaying` | `boolean` | — | Controlled playback state. Pair with any external media controller or engine. |
+| `currentTime / duration / buffered` | `number` | — | Controlled timeline values in seconds. |
+| `volume / muted / isFullscreen` | `number / boolean` | — | Controlled volume (0..1), mute state, and fullscreen indicator. |
+| `playbackRate / loop` | `number / boolean` | `1 / false` | Controlled playback speed and loop toggle surfaced in the settings menu. |
+| `qualities / quality` | `string[] / string` | — | Optional quality options rendered inside the settings menu. |
+| `onPlayPause / onSeek / onVolumeChange / onMuteToggle / onPlaybackRateChange / onLoopChange / onPipToggle / onQualityChange / onFullscreenToggle` | `Callbacks` | — | Transport and menu callbacks fired by the player. |
+
+#### Vinyl
+- Docs: `/docs/vinyl`
+- Description: The signature Rekodo display primitive: a rotating grooved record disc with album center label and optional mechanical tonearm.
+
+```tsx
+import { Vinyl } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Vinyl
+      size="md"
+      isSpinning={true}
+      showTonearm={true}
+      cover="/album-art.jpg"
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Controls disc diameter, groove rings, and tonearm scale. |
+| `isSpinning` | `boolean` | `false` | Toggles smooth vinyl platter rotation and tonearm engagement. |
+| `showTonearm` | `boolean` | `false` | Displays the articulated mechanical tonearm alongside the platter. |
+| `cover` | `string` | — | Optional image URL rendered on the center record label. |
+
+#### Waveform
+- Docs: `/docs/waveform`
+- Description: Engine-agnostic audio waveform scrubber featuring fluid vector splines, mirrored acoustic reflection, retro stepped meters, playhead needle, and hover timestamp seeking.
+
+```tsx
+import { Waveform } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Waveform
+      variant="curve"
+      accent="violet"
+      glow
+      progress={0.4}
+      duration={240}
+      showTime
+      onSeek={(p) => console.log("Seek to", p)}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `peaks` | `number[]` | `48 preset peaks` | Normalized amplitude peaks between 0 and 1. |
+| `progress` | `number` | `0` | Current playback progress between 0 and 1. |
+| `onSeek` | `(progress: number) => void` | `undefined` | Enables click, drag, and keyboard arrow seeking. |
+| `variant` | `"curve" \| "bars" \| "mirror" \| "steps"` | `"bars"` | Visual mode: continuous spline curve, organic bars, SoundCloud mirror, or retro meter steps. |
+| `accent` | `"violet" \| "rose" \| "emerald" \| "amber" \| "zinc"` | `"violet"` | Active played bar/waveform color. |
+| `glow` | `boolean` | `false` | Adds subtle analog tube/tape glow around the active track. |
+| `showNeedle` | `boolean` | `true` | Displays a diamond playhead needle indicating exact playback location. |
+| `height` | `number` | `56` | Waveform track height in pixels. |
+| `duration / showTime` | `number / boolean` | `undefined / false` | Total duration in seconds for hover preview and elapsed/total readout. |
+
+### Category: Actions & Inputs
+
+#### Button
+- Docs: `/docs/button`
+- Description: Interactive push buttons with five semantic variants, proportional sizes, and asChild polymorphic composition.
+
+```tsx
+import { Button } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Button variant="default" size="default">
+      Get Started
+    </Button>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "brutalist" \| "poster"` | `"default"` | Visual style variant of the button, including sharp brutalist and flyer poster styles. |
+| `size` | `"sm" \| "default" \| "lg" \| "icon"` | `"default"` | Height, padding, and typography scale. |
+| `asChild` | `boolean` | `false` | Renders the child element via Radix Slot while forwarding button styles and props. |
+| `disabled` | `boolean` | `false` | Disables pointer interactions and reduces opacity. |
+
+#### Combobox
+- Docs: `/docs/combobox`
+- Description: Searchable dropdown with inline option creation, grouped items, keyboard navigation, and optional multi-select tag pills.
+
+```tsx
+import { Combobox } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Combobox
+      creatable
+      clearable
+      defaultValue="shelter"
+      options={[
+        { value: "shelter", label: "Shimokitazawa SHELTER", group: "Shimokitazawa" },
+        { value: "www", label: "Shibuya WWW", group: "Shibuya" },
+      ]}
+      placeholder="Select or add a venue..."
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `options` | `ComboboxOption[]` | `required` | Array of { value, label, description?, disabled?, group? } items. |
+| `value / defaultValue` | `string` | `""` | Controlled or uncontrolled selected value (single-select mode). |
+| `onValueChange` | `(value: string) => void` | `undefined` | Fires when the selected value changes in single-select mode. |
+| `multiple` | `boolean` | `false` | Enables multi-select mode with removable tag pills. |
+| `values / defaultValues` | `string[]` | `[]` | Controlled or uncontrolled selected values (multi-select mode). |
+| `onValuesChange` | `(values: string[]) => void` | `undefined` | Fires when selected values change in multi-select mode. |
+| `creatable` | `boolean` | `false` | Shows an inline create row when no exact match exists for the search query. |
+| `onCreateOption` | `(inputValue: string) => ComboboxOption \| string \| void` | `undefined` | Optional callback when creating a new option. May return a custom option or value. |
+| `createLabel` | `(inputValue: string) => ReactNode` | ``Create "${q}"`` | Custom label renderer for the create row. |
+| `clearable` | `boolean` | `false` | Displays a clear button on the trigger when a selection is active. |
+| `placement` | `"bottom" \| "top" \| "auto"` | `"bottom"` | Popover placement relative to the trigger. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Trigger height and typography scale. |
+| `accent` | `"violet" \| "rose"` | `"violet"` | Focus ring and active item highlight accent. |
+| `invalid / disabled` | `boolean` | `false` | Validation or disabled state. |
+
+#### Date Picker
+- Docs: `/docs/date-picker`
+- Description: Zero-dependency date picker and inline calendar supporting single dates, date ranges, quick month switching, and tabular monospace formatting.
+
+```tsx
+import { useState } from "react";
+import { DatePicker, Calendar } from "@rekodo/react";
+
+export function Example() {
+  const [date, setDate] = useState<Date | null>(new Date());
+  return (
+    <DatePicker
+      value={date}
+      onValueChange={setDate}
+      placeholder="Pick release date..."
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `mode` | `"single" \| "range"` | `"single"` | Single date selection or start/end range selection. |
+| `value / defaultValue` | `Date \| null` | `null` | Controlled or uncontrolled selected date (single mode). |
+| `onValueChange` | `(date: Date \| null) => void` | `undefined` | Fires when the selected date changes in single mode. |
+| `range / defaultRange` | `DateRange` | `{}` | Controlled or uncontrolled { from?, to? } range (range mode). |
+| `onRangeChange` | `(range: DateRange) => void` | `undefined` | Fires when the date range changes in range mode. |
+| `minDate / maxDate` | `Date` | `undefined` | Lower and upper selectable date bounds. |
+| `fromYear / toYear` | `number` | `1900 / 2100` | Year bounds for the scrollable year picker grid. |
+| `isDateDisabled` | `(date: Date) => boolean` | `undefined` | Custom predicate to disable specific dates. |
+| `weekStartsOn` | `0 \| 1` | `0` | First day of the week (0 = Sunday, 1 = Monday). |
+| `locale` | `string` | `"en-US"` | BCP 47 locale passed to Intl.DateTimeFormat. |
+| `formatDate` | `(date: Date) => string` | `undefined` | Custom date formatter for the trigger label. |
+| `closeOnSelect` | `boolean` | `true` | Automatically closes the popover once selection completes. |
+| `clearable` | `boolean` | `true` | Shows a clear button on the trigger when a date is selected. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Trigger height and typography scale. |
+| `accent` | `"violet" \| "rose"` | `"violet"` | Selected day, range highlight, and focus accent. |
+| `invalid / disabled` | `boolean` | `false` | Validation or disabled state. |
+
+#### File Upload
+- Docs: `/docs/file-upload`
+- Description: Drag-and-drop file uploader with instant image previews, size validation, and upload progress feedback.
+
+```tsx
+import { FileUpload } from "@rekodo/react";
+
+export function Example() {
+  return <FileUpload accept="image/*" onFileSelect={(file) => console.log(file)} />;
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `accept` | `string` | `"image/*"` | Accepted MIME types or file extensions. |
+| `maxSizeBytes` | `number` | `10485760` | Maximum allowed file size in bytes (default 10 MB). |
+| `previewUrl` | `string \| null` | `undefined` | Optional external preview image URL. |
+| `progress` | `number` | `undefined` | Displays a progress bar when between 1 and 99. |
+| `onFileSelect` | `(file: File \| null) => void` | `undefined` | Callback when a file is selected or removed. |
+
+#### Input
+- Docs: `/docs/input`
+- Description: Text field primitive with leading/trailing adornments, clearable action, validation styling, and three surface variants.
+
+```tsx
+import { Input } from "@rekodo/react";
+
+export function Example() {
+  return <Input placeholder="Search vinyl records..." clearable />;
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "subtle" \| "ghost" \| "underline"` | `"default"` | Visual surface style of the input wrapper, including sharp bottom-ruled underline. |
+| `accent` | `"violet" \| "rose"` | `"violet"` | Focus border and ring accent color. |
+| `size` | `"sm" \| "default" \| "lg" \| "display"` | `"default"` | Height, horizontal padding, and text scale (use display for oversized italic handles). |
+| `leftElement` | `ReactNode` | `undefined` | Leading icon or adornment inside the input. |
+| `rightElement` | `ReactNode` | `undefined` | Trailing icon, badge, or Kbd hint. |
+| `clearable` | `boolean` | `false` | Displays a clear button when the input has a value. |
+| `invalid` | `boolean` | `false` | Applies danger border and aria-invalid state. |
+
+#### Select
+- Docs: `/docs/select`
+- Description: Accessible dropdown select with arrow-key navigation, optional item descriptions, and smooth light/dark styling.
+
+```tsx
+import { Select } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Select
+      defaultValue="33"
+      options={[
+        { value: "33", label: "33⅓ RPM" },
+        { value: "45", label: "45 RPM" },
+      ]}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `options` | `SelectOption[]` | `required` | Array of { value, label, description?, disabled? } items. |
+| `value / defaultValue` | `string` | `""` | Controlled or uncontrolled selected value. |
+| `onValueChange` | `(value: string) => void` | `undefined` | Fires when an option is chosen. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Trigger height and typography scale. |
+| `invalid / disabled` | `boolean` | `false` | Validation or disabled state. |
+
+#### Slider
+- Docs: `/docs/slider`
+- Description: Pointer-draggable and keyboard-navigable range slider with an optional analog mixer fader style.
+
+```tsx
+import { Slider } from "@rekodo/react";
+
+export function Example() {
+  return <Slider variant="fader" label="Master Gain" defaultValue={75} showValue />;
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `number` | `undefined` | Controlled numeric value. |
+| `defaultValue` | `number` | `50` | Initial uncontrolled value. |
+| `min / max / step` | `number` | `0 / 100 / 1` | Range bounds and step increment. |
+| `variant` | `"default" \| "fader" \| "tape"` | `"default"` | Standard circular thumb, analog mixer fader cap, or sharp rectangular tape scrubber. |
+| `color` | `"violet" \| "rose" \| "amber" \| "emerald" \| "zinc"` | `"violet"` | Track fill and thumb focus ring accent color. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Track thickness and thumb scale. |
+| `onValueChange` | `(value: number) => void` | `undefined` | Fires when the slider value changes. |
+
+#### Switch
+- Docs: `/docs/switch`
+- Description: Tactile toggle switch with accessible role="switch" semantics and optional label/description pairing.
+
+```tsx
+import { Switch } from "@rekodo/react";
+
+export function Example() {
+  return <Switch defaultChecked label="Mechanical Tonearm" />;
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `checked` | `boolean` | `undefined` | Controlled checked state. |
+| `defaultChecked` | `boolean` | `false` | Initial uncontrolled checked state. |
+| `onCheckedChange` | `(checked: boolean) => void` | `undefined` | Called when toggled. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Switch track and thumb dimensions. |
+| `label / description` | `string` | `undefined` | Optional accessible label and helper text. |
+
+#### Textarea
+- Docs: `/docs/textarea`
+- Description: Multiline text field with validation states, custom scrollbar, and optional character counter.
+
+```tsx
+import { Textarea } from "@rekodo/react";
+
+export function Example() {
+  return <Textarea placeholder="Write liner notes..." maxLength={240} showCount />;
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "subtle" \| "ghost"` | `"default"` | Visual surface style. |
+| `resize` | `"none" \| "vertical" \| "both"` | `"vertical"` | Resize handle behavior. |
+| `invalid` | `boolean` | `false` | Applies danger ring and aria-invalid. |
+| `showCount` | `boolean` | `false` | Displays live monospace character count. |
+
+### Category: Layout & Surfaces
+
+#### Accordion
+- Docs: `/docs/accordion`
+- Description: Collapsible disclosure component designed for FAQs, technical audio gear specs, and collapsible track metadata.
+
+```tsx
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Accordion type="single" defaultValue="a" variant="bordered">
+      <AccordionItem value="a">
+        <AccordionTrigger>Section Title</AccordionTrigger>
+        <AccordionContent>Collapsible details...</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `type` | `"single" \| "multiple"` | `"single"` | Controls whether one or multiple items can be opened at the same time. |
+| `value` | `string \| string[]` | `undefined` | Controlled open value(s). |
+| `defaultValue` | `string \| string[]` | `undefined` | Initial open item value(s). |
+| `onValueChange` | `(value: string \| string[]) => void` | `undefined` | Callback fired when disclosure toggles. |
+| `variant` | `"bordered" \| "separated" \| "default" \| "module"` | `"default"` | Visual border container presentation, including sharp rack-style module panels. |
+| `Trigger.statusColor` | `"emerald" \| "violet" \| "sky" \| "amber" \| "rose" \| "zinc"` | `undefined` | LED status dot color displayed on the trigger when open. |
+| `Trigger.status` | `string` | `undefined` | Optional bordered uppercase status tag next to the trigger title. |
+| `Trigger.count` | `string \| number` | `undefined` | Right-aligned monospace counter (e.g. 2 CHANNELS). |
+| `Content.flush` | `boolean` | `false` | Removes inner padding for edge-to-edge lists such as ChannelList. |
+
+#### Backdrop
+- Docs: `/docs/backdrop`
+- Description: Composable atmospheric container with dot/grid patterns, radial glow, film grain noise, and optional scanlines.
+
+```tsx
+import { Backdrop } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Backdrop pattern="grid" glow noise className="p-8">
+      Atmospheric content stage
+    </Backdrop>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `pattern` | `"dots" \| "grid" \| "none"` | `"dots"` | Background surface pattern. |
+| `glow` | `boolean` | `true` | Adds a soft radial violet glow from the top edge. |
+| `noise` | `boolean` | `false` | Overlays subtle SVG film grain texture. |
+| `scanlines` | `boolean` | `false` | Overlays fine CRT-inspired horizontal scanlines. |
+
+#### Breadcrumb
+- Docs: `/docs/breadcrumb`
+- Description: Wayfinding navigation inspired by Shimokitazawa transit stops and late-night alley signposts. Supports both a concise items prop and composable primitives.
+
+```tsx
+import { Breadcrumb } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Breadcrumb
+      variant="station"
+      items={[
+        { label: "Shimokitazawa", href: "/" },
+        { label: "Artists", href: "/artists" },
+        { label: "Yoru no Machi" },
+      ]}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"station" \| "alley" \| "minimal"` | `"station"` | Shimokitazawa transit-stop rail, nocturnal alley strip, or borderless minimal trail. |
+| `items` | `BreadcrumbItemData[]` | `undefined` | Optional array of stops ({ label, href?, icon?, onClick?, current? }) for quick rendering. |
+| `separator` | `ReactNode` | `undefined` | Custom separator element overriding the variant default. |
+| `children` | `ReactNode` | `undefined` | Composable BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, and BreadcrumbSeparator. |
+
+#### Card
+- Docs: `/docs/card`
+- Description: Composable container cards with optional technical header strips, icons, and action slots.
+
+```tsx
+import { Card, Badge } from "@rekodo/react";
+import { Terminal } from "lucide-react";
+
+export function Example() {
+  return (
+    <Card
+      title="Telemetry Unit"
+      icon={<Terminal className="h-4 w-4" />}
+      headerAction={<Badge variant="primary">Active</Badge>}
+    >
+      Card body content goes here...
+    </Card>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "technical" \| "poster"` | `"default"` | Surface style: rounded glass card, grid-backed technical card, or sharp corner-bracketed poster card. |
+| `accent` | `"violet" \| "rose"` | `"violet"` | Accent color for hover borders, header highlights, and poster corner brackets. |
+| `title` | `string` | — | Optional monospaced uppercase header label. |
+| `icon` | `React.ReactNode` | — | Optional leading icon rendered inside the header strip. |
+| `headerAction` | `React.ReactNode` | — | Optional right-aligned slot for badges, buttons, or toggles. |
+| `children` | `React.ReactNode` | — | Primary card body content. |
+
+#### Channel Row
+- Docs: `/docs/channel-row`
+- Description: Sharp, color-coded external link rows inspired by artist profiles — ideal for streaming platforms, social handles, merch stores, and pairing inside Module Accordions .
+
+```tsx
+import { ChannelList, ChannelRow } from "@rekodo/react";
+import { Music2 } from "lucide-react";
+
+export function Example() {
+  return (
+    <ChannelList className="border border-zinc-900">
+      <ChannelRow
+        href="https://bandcamp.com"
+        accent="emerald"
+        category="Audio"
+        title="Bandcamp"
+        icon={<Music2 className="h-5 w-5" />}
+      />
+    </ChannelList>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | — | Primary channel, platform, or link title. |
+| `category` | `string` | `undefined` | Small uppercase eyebrow label above the title. |
+| `subtitle` | `string` | `undefined` | Optional monospace handle or description below the title. |
+| `accent` | `"emerald" \| "violet" \| "rose" \| "amber" \| "sky" \| "zinc"` | `"zinc"` | Color-coded left border spine, icon tint, and category label tone. |
+| `icon` | `ReactNode` | `undefined` | Leading icon rendered inside the sharp 40x40 square frame. |
+| `trailing` | `ReactNode` | `ArrowUpRight` | Custom right-aligned adornment; defaults to an external arrow. |
+| `external` | `boolean` | `auto` | Automatically sets target=_blank and rel=noopener noreferrer for http(s) URLs. |
+
+#### Nav Ribbon
+- Docs: `/docs/nav-ribbon`
+- Description: Horizontal, scrollbar-hidden kinetic selector for mobile sub-navigation, live venue filters, and genre tags.
+
+```tsx
+import { NavRibbon } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <NavRibbon
+      defaultValue="shelter"
+      items={[
+        { value: "shelter", label: "Shelter" },
+        { value: "club-que", label: "CLUB Que" },
+        { value: "three", label: "THREE" },
+      ]}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `items` | `NavRibbonItem[]` | — | Array of { value, label, href?, icon?, count?, disabled? } items. |
+| `value / defaultValue` | `string` | `items[0].value` | Controlled or initial active item value. |
+| `onValueChange` | `(value: string) => void` | `undefined` | Callback fired when an item is selected. |
+| `variant` | `"pill" \| "sharp"` | `"pill"` | Rounded kinetic pill strip or sharp 90-degree live-house tag strip. |
+| `accent` | `"violet" \| "rose"` | `"violet"` | Active glow and background color. |
+| `bordered` | `boolean` | `true` | Renders a bottom hairline border below the ribbon. |
+
+#### Poster
+- Docs: `/docs/poster`
+- Description: Shimokitazawa gig-flyer framing primitives — PosterFrame, PosterHeader, and PosterField for sharp editorial layouts, auth screens, and live-house passes.
+
+```tsx
+import { PosterFrame, PosterHeader, PosterField, Input, Button } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <PosterFrame accent="rose" corners>
+      <PosterHeader accent="rose" rule="vertical" title="LIVE TONIGHT" />
+      <PosterField index="01" label="Username" accent="rose" className="mt-8">
+        <Input variant="underline" accent="rose" size="display" placeholder="handle" />
+      </PosterField>
+      <Button variant="poster" size="lg" className="mt-8">
+        Reserve Pass
+      </Button>
+    </PosterFrame>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `PosterFrame.accent` | `"rose" \| "violet"` | `"rose"` | Accent color for corner brackets and optional vertical rail. |
+| `PosterFrame.corners` | `boolean` | `true` | Renders sharp L-shaped corner brackets at top-left and bottom-right. |
+| `PosterFrame.rail` | `boolean` | `false` | Renders a vertical accent hairline offset along the left side. |
+| `PosterHeader.rule` | `"vertical" \| "inline" \| "none"` | `"vertical"` | Accent rule layout: solid vertical bar on the left or horizontal inline slash. |
+| `PosterField.index` | `string` | `undefined` | Optional numbered prefix (e.g. 01, 02) rendered in accent monospace. |
+| `PosterField.error` | `string` | `undefined` | Accessible validation message displayed below the wrapped control. |
+
+#### Stage Ruler
+- Docs: `/docs/stage-ruler`
+- Description: Architectural divider combining a pulsing LED stage dot, uppercase typography, hairline rule, and timestamp metadata.
+
+```tsx
+import { StageRuler } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <StageRuler
+      title="SIDE_A"
+      accent="rose"
+      pulse
+      meta="4 TRACKS · 18:24"
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | — | Section title or telemetry headline rendered in uppercase italic. |
+| `accent` | `"emerald" \| "violet" \| "rose" \| "amber" \| "sky" \| "zinc"` | `"emerald"` | Status dot glow and label color accent. |
+| `pulse` | `boolean` | `true` | Applies a rhythmic pulse animation to the status dot. |
+| `meta` | `ReactNode` | `undefined` | Right-aligned timestamp or metadata string (e.g. 01:24 JST). |
+
+#### Table
+- Docs: `/docs/table`
+- Description: Clean data table primitive styled with Rekodo header strips, monospace uppercase labels, row hover highlights, and custom scrollbars.
+
+```tsx
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Catalog ID</TableHead>
+          <TableHead>Title</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>SMK-01</TableCell>
+          <TableCell>Midnight Kissaten</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `Table` | `HTMLTableElement` | `-` | Responsive wrapper with rounded border and custom scrollbar. |
+| `TableHeader` | `HTMLTableSectionElement` | `-` | Technical header strip container. |
+| `TableHead` | `HTMLTableCellElement (th)` | `-` | Monospace uppercase header cell. |
+| `TableRow` | `HTMLTableRowElement` | `-` | Row with subtle hover highlight. |
+| `TableCell` | `HTMLTableCellElement (td)` | `-` | Body cell with padded alignment. |
+| `TableFooter` | `HTMLTableSectionElement` | `-` | Footer summary row container. |
+
+#### Tabs
+- Docs: `/docs/tabs`
+- Description: Composable tab switching primitive with segmented, underline, and pills styles.
+
+```tsx
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="a" variant="segmented">
+      <TabsList>
+        <TabsTrigger value="a">Side A</TabsTrigger>
+        <TabsTrigger value="b">Side B</TabsTrigger>
+      </TabsList>
+      <TabsContent value="a">Tracklist for Side A</TabsContent>
+      <TabsContent value="b">Tracklist for Side B</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `string` | `undefined` | Controlled active tab value. |
+| `defaultValue` | `string` | `""` | Initial uncontrolled active tab. |
+| `onValueChange` | `(value: string) => void` | `undefined` | Fires when the active tab changes. |
+| `variant` | `"segmented" \| "underline" \| "pills"` | `"segmented"` | Visual presentation of the tab bar. |
+
+#### Zine Card
+- Docs: `/docs/zine-card`
+- Description: Literary liner note and cassette insert card pairing serif italic excerpts with oversized quote watermarks and stamp avatars.
+
+```tsx
+import { ZineCard } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <ZineCard
+      referenceTitle="Chazawa-dori Midnight Echoes"
+      quote="The guitar feedback bled into the hiss of late-night rain on corrugated metal."
+      authorName="Mina Takahashi"
+      authorMeta="Sound Engineer"
+      authorFallback="MT"
+      timestamp="OCT 1989"
+      accent="rose"
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `rounded` | `"none" \| "md" \| "lg" \| "xl"` | `"none"` | Corner radius option matching other surface cards. |
+| `quote` | `ReactNode` | — | Primary commentary or excerpt rendered in serif italics. |
+| `referenceTitle` | `string` | `undefined` | Referenced track, album, or artifact title. |
+| `referenceLabel` | `string` | `"Resonating With //"` | Eyebrow tag above the referenced title. |
+| `referenceHref` | `string` | `undefined` | Optional link wrapping the referenced title. |
+| `authorName` | `string` | `undefined` | Author name displayed in bold uppercase. |
+| `authorMeta` | `string` | `undefined` | Author role or subtitle. |
+| `authorAvatar / authorFallback` | `string` | `undefined` | Author photo or stamp fallback initials. |
+| `timestamp` | `string` | `undefined` | Optional right-aligned date or cassette side info. |
+| `accent` | `"rose" \| "violet" \| "amber"` | `"rose"` | Quote mark watermark and hover accent color. |
+
+### Category: Overlays & Menus
+
+#### Dialog
+- Docs: `/docs/dialog`
+- Description: Accessible modal dialog rendered in a portal with backdrop blur, body scroll lock, Escape-key handling, and a Rekodo header strip.
+
+```tsx
+import { Dialog } from "@rekodo/react";
+
+export function Example({ open, onOpenChange }) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange} title="Record Info">
+      Modal body content
+    </Dialog>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `open` | `boolean` | `required` | Controls whether the dialog is visible. |
+| `onOpenChange` | `(open: boolean) => void` | `required` | Called when closed via backdrop, close button, or Escape. |
+| `size` | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | Maximum width of the dialog panel. |
+| `title / description` | `string` | `undefined` | Technical header title and optional lead description. |
+| `footer` | `ReactNode` | `undefined` | Action buttons rendered in the footer bar. |
+| `closeOnOverlayClick / closeOnEsc` | `boolean` | `true` | Controls dismissal interactions. |
+
+#### Drawer
+- Docs: `/docs/drawer`
+- Description: Slide-over sheet supporting right, left, bottom, and top edges — ideal for settings panels, playlists, and mobile navigation.
+
+```tsx
+import { Drawer } from "@rekodo/react";
+
+export function Example({ open, onOpenChange }) {
+  return (
+    <Drawer open={open} onOpenChange={onOpenChange} side="right" title="Deck Settings">
+      Slide-over panel content
+    </Drawer>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `open` | `boolean` | `required` | Controls drawer visibility. |
+| `onOpenChange` | `(open: boolean) => void` | `required` | Called when closed via backdrop, close button, or Escape. |
+| `side` | `"right" \| "left" \| "bottom" \| "top"` | `"right"` | Viewport edge from which the drawer slides in. |
+| `size` | `"sm" \| "default" \| "lg" \| "full"` | `"default"` | Width (left/right) or max height (top/bottom). |
+| `title / description / icon` | `string / ReactNode` | `undefined` | Header strip metadata. |
+| `footer` | `ReactNode` | `undefined` | Sticky bottom action bar. |
+
+#### Dropdown Menu
+- Docs: `/docs/dropdown-menu`
+- Description: Composable action menu with section labels, separators, icons, keyboard hints, and destructive items.
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@rekodo/react";
+
+export function Example() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>Edit</DropdownMenuItem>
+        <DropdownMenuItem destructive>Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `open / onOpenChange` | `boolean / (open) => void` | `uncontrolled` | Optional controlled open state on DropdownMenu. |
+| `align` | `"start" \| "end"` | `"start"` | Horizontal alignment on DropdownMenuContent. |
+| `icon / shortcut` | `ReactNode / string` | `undefined` | Leading icon and trailing shortcut hint on DropdownMenuItem. |
+| `destructive` | `boolean` | `false` | Applies rose danger styling to a menu item. |
+
+#### Tooltip
+- Docs: `/docs/tooltip`
+- Description: Portal-rendered floating hint for icon buttons, status indicators, and keyboard shortcuts.
+
+```tsx
+import { Tooltip, Button } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Tooltip content="Play Track" side="top">
+      <Button size="icon">▶</Button>
+    </Tooltip>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `content` | `ReactNode` | `required` | Label content displayed inside the floating tooltip. |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"top"` | Preferred placement relative to trigger. |
+| `delayMs` | `number` | `200` | Hover delay before showing the tooltip in milliseconds. |
+
+### Category: Feedback & Display
+
+#### Alert
+- Docs: `/docs/alert`
+- Description: Inline status banners backed by Rekodo semantic tokens with automatic icons and optional dismissal.
+
+```tsx
+import { Alert } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Alert variant="success" title="Synced">
+      Playlist exported to local audio cache.
+    </Alert>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "info" \| "success" \| "warning" \| "danger"` | `"default"` | Semantic color and icon preset. |
+| `title` | `string` | `undefined` | Uppercase monospace heading. |
+| `icon` | `ReactNode` | `auto` | Override the default semantic icon (pass null to hide). |
+| `dismissible` | `boolean` | `false` | Shows a close button on the right. |
+| `onDismiss` | `() => void` | `undefined` | Callback fired when dismissed. |
+
+#### Avatar
+- Docs: `/docs/avatar`
+- Description: Profile image component with initials/icon fallback, live presence dots (online, busy, away, offline), and AvatarGroup stacking. Place identity seals beside the user display name using Badge.
+
+```tsx
+import { Avatar } from "@rekodo/react";
+
+export function Example() {
+  return <Avatar fallback="YN" size="lg" status="online" />;
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `src / alt` | `string` | `undefined` | Image URL and accessible alt text. |
+| `fallback` | `string` | `undefined` | Up to 3 initials displayed when no image is loaded. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Avatar dimensions. |
+| `shape` | `"circle" \| "rounded" \| "square" \| "sharp"` | `"circle"` | Border radius silhouette. Always overrides default shape. |
+| `variant` | `"default" \| "stamp"` | `"default"` | Visual treatment: stamp adds dark photo-booth surface, bold initials, violet corner sheen, and image hover zoom. |
+| `status` | `"online" \| "offline" \| "busy" \| "away"` | `undefined` | Presence dot indicator positioned on the bottom-right corner. |
+
+#### Badge
+- Docs: `/docs/badge`
+- Description: Compact status indicators, semantic tags, and identity seals with optional pulsing radar dots. Compatible with standalone tags and Avatar corner badges.
+
+```tsx
+import { Badge } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2.5">
+      <Badge variant="primary">FLAC</Badge>
+      <Badge indicator="online" pulse>Live Stream</Badge>
+      <Badge role="verified" />
+    </div>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "primary" \| "success" \| "danger" \| "warning" \| "outline" \| "live" \| "verified" \| "resident" \| "architect"` | `"default"` | Semantic color style, live stage indicator, or identity seal variant. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Controls height, padding, font-size, and icon dimensions. |
+| `role` | `"verified" \| "resident" \| "architect"` | `undefined` | Explicit role seal shortcut with built-in vector emblem. |
+| `indicator` | `"online" \| "active" \| "idle" \| "busy" \| "error" \| "away" \| "offline"` | `undefined` | Renders a colored presence dot indicator inside the badge. |
+| `pulse` | `boolean` | `false` | Animates an ambient radar pulse ring around the indicator dot. |
+| `iconOnly` | `boolean` | `false` | Renders a compact circular emblem without text (auto-enabled when role seal has no children). |
+
+#### Empty State
+- Docs: `/docs/empty-state`
+- Description: Placeholder view for zero-data states, cleared crates, and empty playlists — available in framed default and quiet minimal variants.
+
+```tsx
+import { EmptyState } from "@rekodo/react";
+import { Music2 } from "lucide-react";
+
+export function Example() {
+  return (
+    <EmptyState
+      variant="minimal"
+      icon={<Music2 className="h-7 w-7" />}
+      description="No tracks queued for tonight's set yet."
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "minimal"` | `"default"` | Visual style. Minimal renders a quiet, button-free dimmed icon and description. |
+| `title` | `string` | `undefined` | Optional heading text. |
+| `description` | `string` | `undefined` | Secondary helper copy. |
+| `icon` | `ReactNode` | `undefined` | Icon element (framed in default variant, dimmed and bare in minimal variant). |
+| `action` | `ReactNode` | `undefined` | Call-to-action button or link (only rendered in default variant). |
+
+#### Kbd
+- Docs: `/docs/kbd`
+- Description: Tactile monospace keycap indicator for command palettes, shortcuts, and deck controls.
+
+```tsx
+import { Kbd } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-1">
+      <Kbd>Ctrl</Kbd>
+      <Kbd>K</Kbd>
+    </div>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "subtle" \| "primary" \| "chunky"` | `"default"` | Keycap surface, bevel, and tactile border styling. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Height, padding, and monospace text size. |
+
+#### Label
+- Docs: `/docs/label`
+- Description: Monospace bilingual/editorial label in <title> // <subtitle> format for section headers and form fields.
+
+```tsx
+import { Label } from "@rekodo/react";
+
+export function Example() {
+  return <Label title="Rekodo" subtitle="レコード" />;
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `ReactNode` | `—` | Primary label text displayed before the separator (falls back to children). |
+| `subtitle` | `ReactNode` | `—` | Secondary label text displayed after the separator (e.g. katakana or section tag). |
+| `separator` | `ReactNode` | `"//"` | Divider rendered between title and subtitle. |
+| `accent` | `"default" \| "violet" \| "rose" \| "amber" \| "cyan"` | `"default"` | Color accent for the label. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Monospace text size. |
+
+#### Progress Bar
+- Docs: `/docs/progress-bar`
+- Description: Accessible determinate and indeterminate progress indicator with default, segmented LED, striped, and brutalist variants.
+
+```tsx
+import { ProgressBar } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <ProgressBar
+      value={68}
+      label="Mastering Tape Export"
+      showValue
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `number` | `0` | Current progress value clamped between 0 and max. |
+| `max` | `number` | `100` | Maximum progress value. |
+| `indeterminate` | `boolean` | `false` | Renders a continuous sweeping animation when duration is unknown. |
+| `variant` | `"default" \| "segmented" \| "striped" \| "brutalist" \| "poster"` | `"default"` | Visual track style, including studio LED segmented bars and tilted gig-poster rectangles. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Track height preset. |
+| `accent` | `"violet" \| "zinc" \| "emerald" \| "amber" \| "rose"` | `"violet"` | Active fill accent color. |
+| `label` | `ReactNode` | `—` | Optional monospace label rendered above the track. |
+| `showValue` | `boolean` | `false` | Displays the formatted percentage readout above the track. |
+| `valueLabel` | `ReactNode` | `—` | Custom right-hand readout that overrides the default percentage. |
+| `segments` | `number` | `16` | Number of LED cells when variant is segmented. |
+
+#### Reaction Bar
+- Docs: `/docs/reaction-bar`
+- Description: Audio pulse reaction shard bar for track releases, album liner reviews, and live broadcast interactions.
+
+```tsx
+import { ReactionBar } from "@rekodo/react";
+import { Heart, Waves, Zap } from "lucide-react";
+
+const reactions = [
+  { id: "core", label: "LIKE", icon: <Heart className="h-3.5 w-3.5" />, count: 142, tone: "rose" },
+  { id: "flux", label: "FLUX", icon: <Waves className="h-3.5 w-3.5" />, count: 89, tone: "violet" },
+  { id: "spark", label: "SPARK", icon: <Zap className="h-3.5 w-3.5" />, count: 64, tone: "emerald" },
+];
+
+export function Example() {
+  return (
+    <ReactionBar
+      reactions={reactions}
+      activeIds={["core"]}
+      onToggle={(id) => console.log("Toggled", id)}
+    />
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `reactions` | `ReactionItem[]` | — | Array of { id, label, icon?, count?, tone? } reaction items. |
+| `activeIds` | `string[]` | `[]` | Array of active/selected reaction IDs. |
+| `onToggle` | `(reactionId: string) => void` | `undefined` | Callback fired when a reaction is clicked. |
+| `pulse` | `boolean` | `false` | Enables an optional breathing pulse on active reaction shards (disabled by default to prevent visual fatigue). |
+| `size` | `"sm" \| "default"` | `"default"` | Padding and typography scale. |
+
+#### Submit State & Loading
+- Docs: `/docs/submit-state`
+- Description: Async feedback primitives: SubmitButton for idle/loading/success/error form actions, Spinner (ring, equalizer bars, dots), and LoadingState surfaces.
+
+```tsx
+import { SubmitButton, Spinner, LoadingState } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <SubmitButton
+      status="loading"
+      loadingText="Publishing..."
+      successText="Published"
+      spinnerVariant="bars"
+    >
+      Publish Release
+    </SubmitButton>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `status` | `"idle" \| "loading" \| "success" \| "error"` | `"idle"` | Current lifecycle state of SubmitButton. Disables interaction while loading. |
+| `loadingText` | `ReactNode` | `"Submitting..."` | Label displayed alongside the spinner during the loading state. |
+| `successText` | `ReactNode` | `"Saved"` | Label displayed with a checkmark when status is success. |
+| `errorText` | `ReactNode` | `"Failed"` | Label displayed with an error icon when status is error. |
+| `spinnerVariant` | `"ring" \| "bars" \| "dots"` | `"ring"` | Loader animation style used in SubmitButton, Spinner, and LoadingState. |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "brutalist" \| "poster"` | `"default"` | Inherits all Rekodo Button variants for SubmitButton. |
+
+#### Toast
+- Docs: `/docs/toast`
+- Description: Non-blocking floating feedback notifications with auto-dismiss timers and semantic presets.
+
+```tsx
+import { toast, Toaster, Button } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <>
+      <Toaster position="bottom-right" />
+      <Button onClick={() => toast.success("Synced", "Saved to playlist.")}>
+        Notify
+      </Button>
+    </>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `toast.show(opts)` | `method` | `-` | Display a custom notification object ({ title, description, variant, duration }). |
+| `toast.success / error / info / warning` | `helpers` | `-` | Shorthand trigger functions with semantic icons. |
+| `Toaster.position` | `"bottom-right" \| "bottom-left" \| "top-right" \| "top-left" \| "bottom-center"` | `"bottom-right"` | Viewport anchor placement. |

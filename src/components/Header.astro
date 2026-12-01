@@ -1,0 +1,11 @@
+---
+import InteractiveNav from "./InteractiveNav";
+
+interface Props {
+  activeNav?: "overview" | "docs";
+}
+
+const { activeNav = "overview" } = Astro.props;
+---
+
+<InteractiveNav client:load activeNav={activeNav} />

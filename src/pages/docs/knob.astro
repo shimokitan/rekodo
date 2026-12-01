@@ -1,0 +1,43 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { KnobDemo } from "../../components/demos/KnobDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Rotary Knob" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Knob } from "@rekodo/react";
+
+export function Example() {
+  return <Knob label="Master Volume" defaultValue={70} unit="%" />;
+}`;
+
+const props = [
+  { name: "value / defaultValue", type: "number", defaultVal: "0", description: "Controlled or initial rotary dial position." },
+  { name: "min / max / step", type: "number", defaultVal: "0 / 100 / 1", description: "Dial rotation bounds and stepped snapping." },
+  { name: "size", type: `"sm" | "default" | "lg"`, defaultVal: `"default"`, description: "Rotary dial circumference." },
+  { name: "label / unit", type: "string", defaultVal: "undefined", description: "Monospace uppercase dial label and value suffix." },
+  { name: "onValueChange", type: "(value: number) => void", defaultVal: "undefined", description: "Fires during mouse drag, scroll wheel, or arrow-key changes." },
+];
+---
+
+<DocsLayout activeSection="knob" category="Audio" title="Knob — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Knob</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Vintage hi-fi receiver dial with 270° radial rotation, vertical mouse drag, mouse wheel tuning, and tactile knurled edges.
+      </p>
+    </header>
+    <KnobDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

@@ -1,0 +1,64 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { DatePickerDemo } from "../../components/demos/DatePickerDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Single Date Picker" },
+  { id: "range", label: "Date Range Mode" },
+  { id: "calendar", label: "Inline Calendar" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { useState } from "react";
+import { DatePicker, Calendar } from "@rekodo/react";
+
+export function Example() {
+  const [date, setDate] = useState<Date | null>(new Date());
+  return (
+    <DatePicker
+      value={date}
+      onValueChange={setDate}
+      placeholder="Pick release date..."
+    />
+  );
+}`;
+
+const props = [
+  { name: "mode", type: `"single" | "range"`, defaultVal: `"single"`, description: "Single date selection or start/end range selection." },
+  { name: "value / defaultValue", type: "Date | null", defaultVal: "null", description: "Controlled or uncontrolled selected date (single mode)." },
+  { name: "onValueChange", type: "(date: Date | null) => void", defaultVal: "undefined", description: "Fires when the selected date changes in single mode." },
+  { name: "range / defaultRange", type: "DateRange", defaultVal: "{}", description: "Controlled or uncontrolled { from?, to? } range (range mode)." },
+  { name: "onRangeChange", type: "(range: DateRange) => void", defaultVal: "undefined", description: "Fires when the date range changes in range mode." },
+  { name: "minDate / maxDate", type: "Date", defaultVal: "undefined", description: "Lower and upper selectable date bounds." },
+  { name: "fromYear / toYear", type: "number", defaultVal: "1900 / 2100", description: "Year bounds for the scrollable year picker grid." },
+  { name: "isDateDisabled", type: "(date: Date) => boolean", defaultVal: "undefined", description: "Custom predicate to disable specific dates." },
+  { name: "weekStartsOn", type: "0 | 1", defaultVal: "0", description: "First day of the week (0 = Sunday, 1 = Monday)." },
+  { name: "locale", type: "string", defaultVal: `"en-US"`, description: "BCP 47 locale passed to Intl.DateTimeFormat." },
+  { name: "formatDate", type: "(date: Date) => string", defaultVal: "undefined", description: "Custom date formatter for the trigger label." },
+  { name: "closeOnSelect", type: "boolean", defaultVal: "true", description: "Automatically closes the popover once selection completes." },
+  { name: "clearable", type: "boolean", defaultVal: "true", description: "Shows a clear button on the trigger when a date is selected." },
+  { name: "size", type: `"sm" | "default" | "lg"`, defaultVal: `"default"`, description: "Trigger height and typography scale." },
+  { name: "accent", type: `"violet" | "rose"`, defaultVal: `"violet"`, description: "Selected day, range highlight, and focus accent." },
+  { name: "invalid / disabled", type: "boolean", defaultVal: "false", description: "Validation or disabled state." },
+];
+---
+
+<DocsLayout activeSection="date-picker" category="Actions & Inputs" title="Date Picker — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Date Picker</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Zero-dependency date picker and inline calendar supporting single dates, date ranges, quick month switching, and tabular monospace formatting.
+      </p>
+    </header>
+    <DatePickerDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

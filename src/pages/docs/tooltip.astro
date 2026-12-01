@@ -1,0 +1,45 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { TooltipDemo } from "../../components/demos/TooltipDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Tooltips" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Tooltip, Button } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Tooltip content="Play Track" side="top">
+      <Button size="icon">▶</Button>
+    </Tooltip>
+  );
+}`;
+
+const props = [
+  { name: "content", type: "ReactNode", defaultVal: "required", description: "Label content displayed inside the floating tooltip." },
+  { name: "side", type: `"top" | "bottom" | "left" | "right"`, defaultVal: `"top"`, description: "Preferred placement relative to trigger." },
+  { name: "delayMs", type: "number", defaultVal: "200", description: "Hover delay before showing the tooltip in milliseconds." },
+];
+---
+
+<DocsLayout activeSection="tooltip" category="Components" title="Tooltip — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Tooltip</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Portal-rendered floating hint for icon buttons, status indicators, and keyboard shortcuts.
+      </p>
+    </header>
+    <TooltipDemo client:load />
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+    <PropsTable props={props} />
+  </div>
+</DocsLayout>

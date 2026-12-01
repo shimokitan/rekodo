@@ -1,0 +1,76 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { CassettePlayerDemo } from "../../components/demos/CassettePlayerDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Cassette Deck" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { CassettePlayer } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <CassettePlayer
+      title="SHIMOKITA LATE NIGHTS"
+      artist="Setagaya Tape Club"
+      side="A"
+      isPlaying
+      progress={0.35}
+      duration={1800}
+      onPlayPause={() => {}}
+      onFlipSide={() => {}}
+    />
+  );
+}`;
+
+const props = [
+  { name: "title / artist", type: "string", description: "Tape title and artist printed on the J-card label sticker." },
+  { name: "side", type: `"A" | "B"`, defaultVal: `"A"`, description: "Active cassette side indicator." },
+  { name: "tapeType", type: "string", defaultVal: `"C-60 · CrO2"`, description: "Cassette specification label." },
+  { name: "isPlaying", type: "boolean", defaultVal: "false", description: "Spins both sprocket reels smoothly while true." },
+  { name: "progress", type: "number", defaultVal: "0.35", description: "Playback position (0..1) controlling left/right wound tape thickness." },
+  { name: "duration", type: "number", defaultVal: "1800", description: "Total side duration in seconds." },
+  { name: "accent", type: `"rose" | "violet" | "amber"`, defaultVal: `"rose"`, description: "Label stripe and active transport button accent color." },
+  { name: "onPlayPause / onRewind / onFastForward / onFlipSide / onSeek", type: "callbacks", defaultVal: "undefined", description: "Engine-agnostic mechanical transport controls." },
+];
+---
+
+<DocsLayout
+  activeSection="cassette-player"
+  category="Audio & Media"
+  title="Cassette Player — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Cassette Player
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Analog cassette deck with dual spinning reels, dynamic tape spool thickness, Side A/B flipping, and chunky mechanical transport keys.
+      </p>
+    </header>
+
+    <CassettePlayerDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/discography" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Discography</span>
+      </a>
+      <a href="/docs/knob" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Knob →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

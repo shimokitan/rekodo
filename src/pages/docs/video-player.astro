@@ -1,0 +1,151 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { VideoPlayerDemo } from "../../components/demos/VideoPlayerDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Video Monitor" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { VideoPlayer } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <VideoPlayer
+      src="/live-session.mp4"
+      title="SHIMOKITA LIVE ARCHIVE · REEL 04"
+      meta="1080P · 24FPS"
+      variant="crt"
+      accent="violet"
+    />
+  );
+}`;
+
+const props = [
+  {
+    name: "src",
+    type: "string",
+    description: "Video source URL when using the built-in <video> element.",
+  },
+  {
+    name: "poster",
+    type: "string",
+    description: "Poster image displayed prior to playback.",
+  },
+  {
+    name: "title",
+    type: "string",
+    description: "Optional reel or channel label rendered in the top monitor HUD.",
+  },
+  {
+    name: "meta",
+    type: "string",
+    description: "Optional mono metadata tag (e.g. '1080P · 24FPS').",
+  },
+  {
+    name: "variant",
+    type: `"flat" | "cinema" | "crt"`,
+    defaultVal: `"flat"`,
+    description: "Visual preset: minimalist docked bar (flat), edge-to-edge auto-fade (cinema), or subtle scanline frame (crt).",
+  },
+  {
+    name: "accent",
+    type: `"violet" | "amber" | "rose"`,
+    defaultVal: `"violet"`,
+    description: "Accent color applied to the play button, live indicator dot, and scrubber.",
+  },
+  {
+    name: "isPlaying",
+    type: "boolean",
+    description: "Controlled playback state. Pair with any external media controller or engine.",
+  },
+  {
+    name: "currentTime / duration / buffered",
+    type: "number",
+    description: "Controlled timeline values in seconds.",
+  },
+  {
+    name: "volume / muted / isFullscreen",
+    type: "number / boolean",
+    description: "Controlled volume (0..1), mute state, and fullscreen indicator.",
+  },
+  {
+    name: "playbackRate / loop",
+    type: "number / boolean",
+    defaultVal: "1 / false",
+    description: "Controlled playback speed and loop toggle surfaced in the settings menu.",
+  },
+  {
+    name: "qualities / quality",
+    type: "string[] / string",
+    description: "Optional quality options rendered inside the settings menu.",
+  },
+  {
+    name: "onPlayPause / onSeek / onVolumeChange / onMuteToggle / onPlaybackRateChange / onLoopChange / onPipToggle / onQualityChange / onFullscreenToggle",
+    type: "Callbacks",
+    description: "Transport and menu callbacks fired by the player.",
+  },
+];
+---
+
+<DocsLayout
+  activeSection="video-player"
+  category="Components"
+  title="Video Player — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Video Player
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Minimalist, engine-agnostic video player in{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">flat</code>,{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">cinema</code>, and{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">crt</code>{" "}
+        presets. Works standalone with an HTML5 <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">src</code> or fully controlled with your own media engine.
+      </p>
+    </header>
+
+    <VideoPlayerDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <div>
+        <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Quick Import
+        </h2>
+        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          Drop into any dark canvas or wire controlled props from your media engine.
+        </p>
+      </div>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="VideoMonitorExample.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/audio-player"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
+        </svg>
+        <span>Audio Player</span>
+      </a>
+      <a
+        href="/docs/tracklist"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Tracklist</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

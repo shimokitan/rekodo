@@ -1,0 +1,83 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { ReactionBarDemo } from "../../components/demos/ReactionBarDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Reaction Bar" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { ReactionBar } from "@rekodo/react";
+import { Heart, Waves, Zap } from "lucide-react";
+
+const reactions = [
+  { id: "core", label: "LIKE", icon: <Heart className="h-3.5 w-3.5" />, count: 142, tone: "rose" },
+  { id: "flux", label: "FLUX", icon: <Waves className="h-3.5 w-3.5" />, count: 89, tone: "violet" },
+  { id: "spark", label: "SPARK", icon: <Zap className="h-3.5 w-3.5" />, count: 64, tone: "emerald" },
+];
+
+export function Example() {
+  return (
+    <ReactionBar
+      reactions={reactions}
+      activeIds={["core"]}
+      onToggle={(id) => console.log("Toggled", id)}
+    />
+  );
+}`;
+
+const props = [
+  { name: "reactions", type: "ReactionItem[]", description: "Array of { id, label, icon?, count?, tone? } reaction items." },
+  { name: "activeIds", type: "string[]", defaultVal: "[]", description: "Array of active/selected reaction IDs." },
+  { name: "onToggle", type: "(reactionId: string) => void", defaultVal: "undefined", description: "Callback fired when a reaction is clicked." },
+  { name: "pulse", type: "boolean", defaultVal: "false", description: "Enables an optional breathing pulse on active reaction shards (disabled by default to prevent visual fatigue)." },
+  { name: "size", type: `"sm" | "default"`, defaultVal: `"default"`, description: "Padding and typography scale." },
+];
+---
+
+<DocsLayout
+  activeSection="reaction-bar"
+  category="Feedback & Display"
+  title="Reaction Bar — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Reaction Bar
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Audio pulse reaction shard bar for track releases, album liner reviews, and live broadcast interactions.
+      </p>
+    </header>
+
+    <ReactionBarDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        Quick Import
+      </h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/zine-card"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <span>← Zine Card</span>
+      </a>
+      <a
+        href="/docs/alert"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Alert →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

@@ -1,0 +1,124 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { CodeBlock } from "../../components/CodeBlock";
+
+const toc = [
+  { id: "overview", label: "Overview" },
+  { id: "structure", label: "Skill Package Structure" },
+  { id: "install", label: "Installing in Your Project" },
+  { id: "whats-included", label: "What Agents Learn" },
+];
+
+const structureSnippet = `skills/rekodo/
+├── SKILL.md                  # Rules, setup checklist, component map
+└── references/
+    └── recipes.md            # Listening Room, Live Stage, Discography & HTML5 Audio recipes`;
+
+const installSnippet = `# Copy the skill into your project's agent skills folder:
+cp -r skills/rekodo .agents/skills/rekodo
+
+# Or for Claude Code:
+cp -r skills/rekodo .claude/skills/rekodo`;
+---
+
+<DocsLayout
+  activeSection="agent-skills"
+  category="AI & Agents"
+  title="Agent Skills — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header id="overview" class="scroll-mt-24 border-b border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Agent Skills
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400">
+        A portable <code class="font-mono text-sm text-violet-300">SKILL.md</code> instruction
+        package that coding agents load on demand whenever you ask them to build music apps, artist
+        pages, or audio dashboards with Rekodo.
+      </p>
+    </header>
+
+    <section id="structure" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
+        Skill Package Structure
+      </h2>
+      <p class="text-sm leading-relaxed text-zinc-400">
+        The skill lives in <code class="font-mono text-xs text-zinc-300">skills/rekodo/</code>{" "}
+        and follows the open Agent Skills specification so it works across Claude Code, Cursor,
+        Codex, Antigravity, and other compatible agents.
+      </p>
+      <CodeBlock client:load code={structureSnippet} language="bash" filename="Directory" />
+    </section>
+
+    <section id="install" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
+        Installing in Your Project
+      </h2>
+      <p class="text-sm leading-relaxed text-zinc-400">
+        Drop the <code class="font-mono text-xs text-zinc-300">rekodo</code> skill folder into
+        your workspace&apos;s skills directory so your agent activates it automatically when relevant:
+      </p>
+      <CodeBlock client:load code={installSnippet} language="bash" filename="Terminal" />
+    </section>
+
+    <section id="whats-included" class="scroll-mt-24 space-y-4">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
+        What Agents Learn
+      </h2>
+      <ul class="space-y-3 rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-6 text-sm text-zinc-400">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span>
+          <span>
+            <strong class="text-zinc-200">Controlled audio architecture:</strong> Wiring HTML5{" "}
+            <code class="font-mono text-xs text-zinc-300">&lt;audio&gt;</code>, Howler.js, or Web
+            Audio into <code class="font-mono text-xs text-zinc-300">CassettePlayer</code>,{" "}
+            <code class="font-mono text-xs text-zinc-300">Vinyl</code>,{" "}
+            <code class="font-mono text-xs text-zinc-300">Waveform</code>, and{" "}
+            <code class="font-mono text-xs text-zinc-300">Lyrics</code>.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span>
+          <span>
+            <strong class="text-zinc-200">Color restraint &amp; layout taste:</strong> Monochrome dark
+            canvas with a single restrained violet accent, preventing red/violet clashes and noisy
+            rainbow lists.
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span>
+          <span>
+            <strong class="text-zinc-200">Complete component map (43 components):</strong> Accurate
+            props for audio decks, physical media, and zero-dependency inputs like{" "}
+            <code class="font-mono text-xs text-zinc-300">Combobox</code> (searchable/creatable) and{" "}
+            <code class="font-mono text-xs text-zinc-300">DatePicker</code> /{" "}
+            <code class="font-mono text-xs text-zinc-300">Calendar</code> (single &amp; range).
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span>
+          <span>
+            <strong class="text-zinc-200">Complete page recipes:</strong> Ready-to-adapt Listening
+            Room, Live Stage Setlist, and Artist Discography compositions.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <div class="pt-6 border-t border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/llms"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-900 transition-all"
+      >
+        <span>← LLMs.txt</span>
+      </a>
+      <a
+        href="/docs/agents-md"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>AGENTS.md →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

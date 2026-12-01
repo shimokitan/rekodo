@@ -1,0 +1,106 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+
+const toc = [
+  { id: "overview", label: "Overview" },
+  { id: "principles", label: "Core Visual Rules" },
+  { id: "raw", label: "Raw File" },
+];
+---
+
+<DocsLayout
+  activeSection="design-md"
+  category="AI & Agents"
+  title="DESIGN.md — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header id="overview" class="scroll-mt-24 border-b border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        DESIGN.md
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400">
+        The visual taste guide for AI agents and contributors — documenting surface tokens,
+        typography hierarchy, spacing rhythm, and strict color restraint rules.
+      </p>
+    </header>
+
+    <section id="principles" class="scroll-mt-24 space-y-4">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
+        Core Visual Rules
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-5">
+          <h3 class="text-sm font-semibold text-white">90% Monochrome, 10% Accent</h3>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Let OLED black, <code class="font-mono text-zinc-300">zinc-950</code> surfaces, hairline{" "}
+            <code class="font-mono text-zinc-300">zinc-800/80</code> borders, and white typography
+            carry the screen. Reserve <code class="font-mono text-zinc-300">violet</code> for active
+            playback and focus states.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-5">
+          <h3 class="text-sm font-semibold text-white">No Red + Violet Clashes</h3>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Never mix <code class="font-mono text-zinc-300">rose</code> and{" "}
+            <code class="font-mono text-zinc-300">violet</code> on the same page. Pick one accent
+            per screen, and use <code class="font-mono text-zinc-300">zinc</code> for neutral list
+            items.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-5">
+          <h3 class="text-sm font-semibold text-white">Readable Editorial Type</h3>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Pair clean normal-case <code class="font-mono text-zinc-300">Geist</code> headings with{" "}
+            <code class="font-mono text-zinc-300">Geist Mono</code> for musical metadata (BPM,
+            tuning, timestamps, catalog numbers, audio formats).
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-5">
+          <h3 class="text-sm font-semibold text-white">Generous Breathing Room</h3>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Give audio decks and setlists spacious padding (<code class="font-mono text-zinc-300">p-6 sm:p-8</code>)
+            and clear vertical rhythm instead of cramming widgets together.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="raw" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
+        Raw File
+      </h2>
+      <p class="text-sm leading-relaxed text-zinc-400">
+        Fetch the complete <code class="font-mono text-xs text-zinc-300">DESIGN.md</code> specification
+        with full token tables and do&apos;s/don&apos;ts:
+      </p>
+      <a
+        href="/DESIGN.md"
+        target="_blank"
+        rel="noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-zinc-700 hover:text-white"
+      >
+        <span>Open /DESIGN.md</span>
+        <span>↗</span>
+      </a>
+    </section>
+
+    <div class="pt-6 border-t border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/agents-md"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-900 transition-all"
+      >
+        <span>← AGENTS.md</span>
+      </a>
+      <a
+        href="/docs/vinyl"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Explore Vinyl →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

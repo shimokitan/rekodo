@@ -1,0 +1,73 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { LyricsDemo } from "../../components/demos/LyricsDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Lyrics Sheet" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Lyrics } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <Lyrics
+      title="Rain on Chazawa-dori"
+      artist="Shimokita Collective"
+      activeIndex={1}
+      lines={[
+        { time: 0, section: "Verse 1", text: "茶沢通りの雨がアスファルトを叩く", translation: "Rain on Chazawa-dori taps across the asphalt" },
+        { time: 12, text: "地下室の扉を開ければ、歪んだギターの音", translation: "Open the basement door and distorted guitars spill out" },
+      ]}
+    />
+  );
+}`;
+
+const props = [
+  { name: "lines", type: "LyricLine[]", description: "Array of { text, time?, translation?, section? } lyric lines." },
+  { name: "mode", type: `"synced" | "sheet"`, defaultVal: `"synced"`, description: "Synced playback highlighting or printed serif liner-sheet presentation." },
+  { name: "activeIndex / currentTime", type: "number", defaultVal: "undefined", description: "Highlight a line explicitly by index or automatically by playback seconds." },
+  { name: "onSelectLine", type: "(line: LyricLine, index: number) => void", defaultVal: "undefined", description: "Enables click-to-seek on any lyric line." },
+  { name: "showTranslations", type: "boolean", defaultVal: "true", description: "Displays secondary translation text beneath each line when provided." },
+  { name: "accent", type: `"violet" | "rose"`, defaultVal: `"violet"`, description: "Active line spine and section marker color." },
+];
+---
+
+<DocsLayout
+  activeSection="lyrics"
+  category="Audio & Media"
+  title="Lyrics — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Lyrics
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Time-synced lyrics viewport and printed liner-sheet viewer with bilingual translation lines and click-to-seek support.
+      </p>
+    </header>
+
+    <LyricsDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/album-art" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Album Art</span>
+      </a>
+      <a href="/docs/discography" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Discography →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

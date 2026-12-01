@@ -1,0 +1,116 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { PosterDemo } from "../../components/demos/PosterDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "auth-showcase", label: "Shimokitazawa Entry Showcase" },
+  { id: "header-rules", label: "Poster Header Rules" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { PosterFrame, PosterHeader, PosterField, Input, Button } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <PosterFrame accent="rose" corners>
+      <PosterHeader accent="rose" rule="vertical" title="LIVE TONIGHT" />
+      <PosterField index="01" label="Username" accent="rose" className="mt-8">
+        <Input variant="underline" accent="rose" size="display" placeholder="handle" />
+      </PosterField>
+      <Button variant="poster" size="lg" className="mt-8">
+        Reserve Pass
+      </Button>
+    </PosterFrame>
+  );
+}`;
+
+const props = [
+  {
+    name: "PosterFrame.accent",
+    type: `"rose" | "violet"`,
+    defaultVal: `"rose"`,
+    description: "Accent color for corner brackets and optional vertical rail.",
+  },
+  {
+    name: "PosterFrame.corners",
+    type: "boolean",
+    defaultVal: "true",
+    description: "Renders sharp L-shaped corner brackets at top-left and bottom-right.",
+  },
+  {
+    name: "PosterFrame.rail",
+    type: "boolean",
+    defaultVal: "false",
+    description: "Renders a vertical accent hairline offset along the left side.",
+  },
+  {
+    name: "PosterHeader.rule",
+    type: `"vertical" | "inline" | "none"`,
+    defaultVal: `"vertical"`,
+    description: "Accent rule layout: solid vertical bar on the left or horizontal inline slash.",
+  },
+  {
+    name: "PosterField.index",
+    type: "string",
+    defaultVal: "undefined",
+    description: "Optional numbered prefix (e.g. 01, 02) rendered in accent monospace.",
+  },
+  {
+    name: "PosterField.error",
+    type: "string",
+    defaultVal: "undefined",
+    description: "Accessible validation message displayed below the wrapped control.",
+  },
+];
+---
+
+<DocsLayout
+  activeSection="poster"
+  category="Layout & Surfaces"
+  title="Poster — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Poster
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Shimokitazawa gig-flyer framing primitives —{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-rose-600 dark:text-rose-400">PosterFrame</code>,{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-rose-600 dark:text-rose-400">PosterHeader</code>, and{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-rose-600 dark:text-rose-400">PosterField</code>{" "}
+        for sharp editorial layouts, auth screens, and live-house passes.
+      </p>
+    </header>
+
+    <PosterDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        Quick Import
+      </h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/card"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <span>← Card</span>
+      </a>
+      <a
+        href="/docs/backdrop"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Backdrop →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

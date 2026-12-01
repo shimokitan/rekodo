@@ -1,0 +1,60 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { DialogDemo } from "../../components/demos/DialogDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Dialog" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { Dialog } from "@rekodo/react";
+
+export function Example({ open, onOpenChange }) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange} title="Record Info">
+      Modal body content
+    </Dialog>
+  );
+}`;
+
+const props = [
+  { name: "open", type: "boolean", defaultVal: "required", description: "Controls whether the dialog is visible." },
+  { name: "onOpenChange", type: "(open: boolean) => void", defaultVal: "required", description: "Called when closed via backdrop, close button, or Escape." },
+  { name: "size", type: `"sm" | "default" | "lg" | "xl"`, defaultVal: `"default"`, description: "Maximum width of the dialog panel." },
+  { name: "title / description", type: "string", defaultVal: "undefined", description: "Technical header title and optional lead description." },
+  { name: "footer", type: "ReactNode", defaultVal: "undefined", description: "Action buttons rendered in the footer bar." },
+  { name: "closeOnOverlayClick / closeOnEsc", type: "boolean", defaultVal: "true", description: "Controls dismissal interactions." },
+];
+---
+
+<DocsLayout activeSection="dialog" category="Components" title="Dialog — Rekodo" toc={toc}>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">Dialog</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Accessible modal dialog rendered in a portal with backdrop blur, body scroll lock, Escape-key handling, and a Rekodo header strip.
+      </p>
+    </header>
+
+    <DialogDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Quick Import</h2>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a href="/docs/alert" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">
+        <span>← Alert</span>
+      </a>
+      <a href="/docs/drawer" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all">
+        <span>Drawer →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

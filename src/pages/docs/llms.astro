@@ -1,0 +1,114 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { CodeBlock } from "../../components/CodeBlock";
+
+const toc = [
+  { id: "overview", label: "Overview" },
+  { id: "endpoints", label: "Available Files" },
+  { id: "usage", label: "Using with AI Tools" },
+  { id: "regenerate", label: "Regenerating Locally" },
+];
+
+const cursorSnippet = `# In Cursor, Claude, or ChatGPT, reference the hosted URLs:
+https://your-docs-domain/llms.txt
+https://your-docs-domain/llms-full.txt`;
+
+const generateSnippet = `bun run generate:llms`;
+---
+
+<DocsLayout
+  activeSection="llms"
+  category="AI & Agents"
+  title="LLMs.txt — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header id="overview" class="scroll-mt-24 border-b border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        LLMs.txt
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400">
+        Machine-readable Markdown documentation served directly from the docs root so AI coding
+        agents and LLMs can ingest Rekodo props, tokens, and examples without scraping HTML.
+      </p>
+    </header>
+
+    <section id="endpoints" class="scroll-mt-24 space-y-4">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
+        Available Files
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a
+          href="/llms.txt"
+          target="_blank"
+          rel="noreferrer"
+          class="group rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-5 transition-colors hover:border-zinc-700"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-sm font-semibold text-white">/llms.txt</span>
+            <span class="font-mono text-[11px] text-zinc-500 group-hover:text-zinc-300">Open ↗</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Compact index of all guides, AI files, and 43 components grouped by category. Ideal for
+            quick discovery.
+          </p>
+        </a>
+
+        <a
+          href="/llms-full.txt"
+          target="_blank"
+          rel="noreferrer"
+          class="group rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-5 transition-colors hover:border-zinc-700"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-sm font-semibold text-white">/llms-full.txt</span>
+            <span class="font-mono text-[11px] text-zinc-500 group-hover:text-zinc-300">Open ↗</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Complete single-file Markdown documentation containing install instructions,{" "}
+            <code class="font-mono text-zinc-300">DESIGN.md</code>, CSS theme tokens, TSX examples,
+            and prop tables for every component.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
+        Using with AI Tools
+      </h2>
+      <p class="text-sm leading-relaxed text-zinc-400">
+        Point Cursor Docs (<code class="font-mono text-xs text-zinc-300">@Docs</code>), Claude, or
+        any LLM agent at <code class="font-mono text-xs text-zinc-300">/llms-full.txt</code> so it
+        uses accurate component names, variants, and controlled audio props.
+      </p>
+      <CodeBlock client:load code={cursorSnippet} language="bash" filename="ai-context.txt" />
+    </section>
+
+    <section id="regenerate" class="scroll-mt-24 space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
+        Regenerating Locally
+      </h2>
+      <p class="text-sm leading-relaxed text-zinc-400">
+        Both files are generated automatically from the Astro docs pages before every build, or you
+        can run the generator manually:
+      </p>
+      <CodeBlock client:load code={generateSnippet} language="bash" filename="Terminal" />
+    </section>
+
+    <div class="pt-6 border-t border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/components"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-900 transition-all"
+      >
+        <span>← Components</span>
+      </a>
+      <a
+        href="/docs/agent-skills"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Agent Skills →</span>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

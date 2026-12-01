@@ -1,0 +1,156 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { AudioPlayerDemo } from "../../components/demos/AudioPlayerDemo";
+import { CodeBlock } from "../../components/CodeBlock";
+import PropsTable from "../../components/PropsTable.astro";
+
+const toc = [
+  { id: "playground", label: "Interactive Playground" },
+  { id: "square", label: "Square Card" },
+  { id: "compact", label: "Compact Strip" },
+  { id: "floating", label: "Draggable Floating Dock" },
+  { id: "usage", label: "Quick Import" },
+  { id: "api", label: "API Reference" },
+];
+
+const usageCode = `import { AudioPlayer } from "@rekodo/react";
+
+export function Example() {
+  return (
+    <AudioPlayer
+      variant="square"
+      track={{
+        title: "Midnight Groove",
+        artist: "Shimokita Sessions",
+        format: "FLAC",
+        bitrate: "320 KBPS",
+        cover: "/album-art.jpg",
+      }}
+    />
+  );
+}`;
+
+const props = [
+  {
+    name: "track",
+    type: "AudioPlayerTrack",
+    description: "Track metadata including title, artist, format, bitrate, cover, and optional audio src.",
+  },
+  {
+    name: "variant",
+    type: `"inline" | "square" | "compact" | "floating"`,
+    defaultVal: `"inline"`,
+    description: "Layout preset sharing the same full transport, scrubber, and metadata features.",
+  },
+  {
+    name: "showTonearm",
+    type: "boolean",
+    defaultVal: `true (inline/floating), false (square/compact)`,
+    description: "Controls whether the mechanical tonearm is shown on the vinyl platter.",
+  },
+  {
+    name: "spawnPosition",
+    type: `"bottom-center" | "bottom-left" | "bottom-right" | "top-right" | "center" | { x: number; y: number }`,
+    defaultVal: `"bottom-center"`,
+    description: "Initial viewport anchor or coordinates when using the floating variant.",
+  },
+  {
+    name: "defaultExpanded",
+    type: "boolean",
+    defaultVal: "true",
+    description: "Whether the floating variant starts expanded as a deck or minimized as a vinyl disc.",
+  },
+  {
+    name: "onPlayChange",
+    type: "(isPlaying: boolean) => void",
+    description: "Callback fired whenever playback state toggles.",
+  },
+  {
+    name: "repeatMode",
+    type: `"off" | "all" | "one"`,
+    defaultVal: `"off"`,
+    description: "Repeat playback mode: 'off', repeat playlist/all ('all'), or repeat current track ('one'). Supports controlled or uncontrolled via defaultRepeatMode.",
+  },
+  {
+    name: "shuffle",
+    type: "boolean",
+    defaultVal: "false",
+    description: "Whether shuffle playback mode is enabled. Supports controlled or uncontrolled via defaultShuffle.",
+  },
+  {
+    name: "onRepeatModeChange",
+    type: `(mode: "off" | "all" | "one") => void`,
+    description: "Callback triggered when clicking the repeat button.",
+  },
+  {
+    name: "onShuffleChange",
+    type: "(shuffle: boolean) => void",
+    description: "Callback triggered when clicking the shuffle toggle button.",
+  },
+  {
+    name: "onClose",
+    type: "() => void",
+    description: "Optional close handler for dismissing the floating player.",
+  },
+];
+---
+
+<DocsLayout
+  activeSection="audio-player"
+  category="Components"
+  title="Audio Player — Rekodo"
+  toc={toc}
+>
+  <div class="flex flex-col gap-12">
+    <header class="border-b border-zinc-200/80 dark:border-zinc-800/80 pb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        Audio Player
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Shimokitazawa record-shop inspired audio deck with unified features across{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">inline</code>,{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">square</code>,{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">compact</code>, and draggable{" "}
+        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">floating</code>{" "}
+        variants.
+      </p>
+    </header>
+
+    <AudioPlayerDemo client:load />
+
+    <section id="usage" class="scroll-mt-24 space-y-3">
+      <div>
+        <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Quick Import
+        </h2>
+        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          Drop into any layout with a track object and your preferred variant.
+        </p>
+      </div>
+      <CodeBlock client:load code={usageCode} language="tsx" filename="Example.tsx" />
+    </section>
+
+    <PropsTable props={props} />
+
+    <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center">
+      <a
+        href="/docs/vinyl"
+        class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
+        </svg>
+        <span>Vinyl</span>
+      </a>
+      <a
+        href="/docs/equalizer"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-all"
+      >
+        <span>Equalizer</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</DocsLayout>

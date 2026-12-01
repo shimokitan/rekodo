@@ -1,0 +1,235 @@
+---
+import RootLayout from "./RootLayout.astro";
+import { Breadcrumb } from "@rekodo/react";
+import { MobileDocsNav } from "../components/MobileDocsNav";
+
+interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  activeSection: string;
+  title?: string;
+  category?: string;
+  toc?: TocItem[];
+}
+
+const {
+  activeSection,
+  title = "Docs — Rekodo",
+  category = "Getting Started",
+  toc = [],
+} = Astro.props;
+
+const SIDEBAR_GROUPS = [
+  {
+    title: "Getting Started",
+    items: [
+      { id: "introduction", label: "Introduction", href: "/docs/introduction" },
+      { id: "installation", label: "Installation", href: "/docs/installation" },
+      { id: "theming", label: "Theming", href: "/docs/theming" },
+      { id: "components", label: "Components", href: "/docs/components" },
+    ],
+  },
+  {
+    title: "AI & Agents",
+    items: [
+      { id: "llms", label: "LLMs.txt", href: "/docs/llms" },
+      { id: "agent-skills", label: "Agent Skills", href: "/docs/agent-skills" },
+      { id: "agents-md", label: "AGENTS.md", href: "/docs/agents-md" },
+      { id: "design-md", label: "DESIGN.md", href: "/docs/design-md" },
+    ],
+  },
+  {
+    title: "Audio & Media",
+    items: [
+      { id: "vinyl", label: "Vinyl", href: "/docs/vinyl" },
+      { id: "audio-player", label: "Audio Player", href: "/docs/audio-player" },
+      { id: "video-player", label: "Video Player", href: "/docs/video-player" },
+      { id: "tracklist", label: "Tracklist", href: "/docs/tracklist" },
+      { id: "setlist", label: "Setlist", href: "/docs/setlist" },
+      { id: "equalizer", label: "Equalizer", href: "/docs/equalizer" },
+      { id: "waveform", label: "Waveform", href: "/docs/waveform" },
+      { id: "album-art", label: "Album Art", href: "/docs/album-art" },
+      { id: "lyrics", label: "Lyrics", href: "/docs/lyrics" },
+      { id: "discography", label: "Discography", href: "/docs/discography" },
+      { id: "cassette-player", label: "Cassette Player", href: "/docs/cassette-player" },
+      { id: "knob", label: "Knob", href: "/docs/knob" },
+    ],
+  },
+  {
+    title: "Actions & Inputs",
+    items: [
+      { id: "button", label: "Button", href: "/docs/button" },
+      { id: "input", label: "Input", href: "/docs/input" },
+      { id: "textarea", label: "Textarea", href: "/docs/textarea" },
+      { id: "select", label: "Select", href: "/docs/select" },
+      { id: "combobox", label: "Combobox", href: "/docs/combobox", badge: "New" },
+      { id: "date-picker", label: "Date Picker", href: "/docs/date-picker", badge: "New" },
+      { id: "slider", label: "Slider", href: "/docs/slider" },
+      { id: "switch", label: "Switch", href: "/docs/switch" },
+      { id: "file-upload", label: "File Upload", href: "/docs/file-upload" },
+    ],
+  },
+  {
+    title: "Layout & Surfaces",
+    items: [
+      { id: "card", label: "Card", href: "/docs/card" },
+      { id: "poster", label: "Poster", href: "/docs/poster" },
+      { id: "channel-row", label: "Channel Row", href: "/docs/channel-row" },
+      { id: "backdrop", label: "Backdrop", href: "/docs/backdrop" },
+      { id: "stage-ruler", label: "Stage Ruler", href: "/docs/stage-ruler" },
+      { id: "zine-card", label: "Zine Card", href: "/docs/zine-card" },
+      { id: "breadcrumb", label: "Breadcrumb", href: "/docs/breadcrumb" },
+      { id: "nav-ribbon", label: "Nav Ribbon", href: "/docs/nav-ribbon" },
+      { id: "tabs", label: "Tabs", href: "/docs/tabs" },
+      { id: "accordion", label: "Accordion", href: "/docs/accordion" },
+      { id: "table", label: "Table", href: "/docs/table" },
+    ],
+  },
+  {
+    title: "Overlays & Menus",
+    items: [
+      { id: "dialog", label: "Dialog", href: "/docs/dialog" },
+      { id: "drawer", label: "Drawer", href: "/docs/drawer" },
+      { id: "dropdown-menu", label: "Dropdown Menu", href: "/docs/dropdown-menu" },
+      { id: "tooltip", label: "Tooltip", href: "/docs/tooltip" },
+    ],
+  },
+  {
+    title: "Feedback & Display",
+    items: [
+      { id: "badge", label: "Badge", href: "/docs/badge" },
+      { id: "reaction-bar", label: "Reaction Bar", href: "/docs/reaction-bar" },
+      { id: "avatar", label: "Avatar", href: "/docs/avatar" },
+      { id: "alert", label: "Alert", href: "/docs/alert" },
+      { id: "toast", label: "Toast", href: "/docs/toast" },
+      { id: "empty-state", label: "Empty State", href: "/docs/empty-state" },
+      { id: "kbd", label: "Kbd", href: "/docs/kbd" },
+      { id: "label", label: "Label", href: "/docs/label", badge: "New" },
+      { id: "progress-bar", label: "Progress Bar", href: "/docs/progress-bar", badge: "New" },
+      { id: "submit-state", label: "Submit State", href: "/docs/submit-state", badge: "New" },
+    ],
+  },
+];
+
+const allItems = SIDEBAR_GROUPS.flatMap((g) => g.items);
+const activeLabel =
+  allItems.find((item) => item.id === activeSection)?.label ?? activeSection;
+---
+
+<RootLayout title={title} activeNav="docs">
+  <!-- Mobile Docs Drawer Navigation -->
+  <MobileDocsNav client:load groups={SIDEBAR_GROUPS} activeSection={activeSection} />
+
+  <!-- 3-Column Documentation Shell -->
+  <div class="mx-auto flex w-full max-w-[1440px] flex-1 px-4 sm:px-6 lg:px-8">
+    <!-- Left Sticky Scrollable Sidebar -->
+    <aside class="hidden lg:block w-64 shrink-0 border-r border-zinc-200/80 dark:border-zinc-800/70">
+      <nav
+        id="docs-sidebar"
+        aria-label="Documentation"
+        class="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto rkd-sidebar-scroll py-8 pr-5 space-y-5"
+      >
+        {SIDEBAR_GROUPS.map((group, idx) => (
+          <div class={idx > 0 ? "pt-5 border-t border-zinc-200/70 dark:border-zinc-800/70" : ""}>
+            <div class="mb-2.5 px-2.5">
+              <h4 class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                {group.title}
+              </h4>
+            </div>
+            <ul class="space-y-0.5">
+              {group.items.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      data-active={isActive ? "true" : undefined}
+                      class={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors ${
+                        isActive
+                          ? "bg-violet-500/10 font-semibold text-violet-600 dark:text-violet-400"
+                          : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-zinc-100"
+                      }`}
+                    >
+                      <span class="truncate">{item.label}</span>
+                      {"badge" in item && item.badge && (
+                        <span class="shrink-0 rounded-full border border-violet-500/30 bg-violet-500/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-300">
+                          {item.badge}
+                        </span>
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+
+    <!-- Center Documentation Content -->
+    <div class="min-w-0 flex-1 py-10 lg:px-10 xl:px-12">
+      <article class="mx-auto max-w-4xl">
+        <!-- Breadcrumb -->
+        <div class="mb-6">
+          <Breadcrumb
+            variant="station"
+            items={
+              activeSection === "components"
+                ? [
+                    { label: "Docs", href: "/docs/introduction" },
+                    { label: "Components", current: true },
+                  ]
+                : category === "Getting Started"
+                ? [
+                    { label: "Docs", href: "/docs/introduction" },
+                    { label: activeLabel, current: true },
+                  ]
+                : [
+                    { label: "Docs", href: "/docs/introduction" },
+                    { label: "Components", href: "/docs/components" },
+                    { label: activeLabel, current: true },
+                  ]
+            }
+          />
+        </div>
+
+        <slot />
+      </article>
+    </div>
+
+    <!-- Right Sticky TOC -->
+    {toc.length > 0 && (
+      <aside class="hidden xl:block w-56 shrink-0 py-10 pl-6">
+        <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rkd-scrollbar">
+          <h4 class="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+            On This Page
+          </h4>
+          <ul class="space-y-2 border-l border-zinc-200 dark:border-zinc-800">
+            {toc.map((item) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="-ml-px block border-l-2 border-transparent pl-3.5 text-xs text-zinc-500 hover:border-violet-500 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    )}
+  </div>
+
+  <script is:inline>
+    const sidebar = document.getElementById("docs-sidebar");
+    const activeLink = sidebar?.querySelector('[data-active="true"]');
+    if (activeLink) {
+      activeLink.scrollIntoView({ block: "nearest" });
+    }
+  </script>
+</RootLayout>
