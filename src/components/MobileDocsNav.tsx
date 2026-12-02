@@ -26,8 +26,8 @@ export function MobileDocsNav({
   groups,
   activeSection,
   product = "ui",
-  uiVersion = "v0.1.4",
-  playerVersion = "v0.0.2",
+  uiVersion = "v0.1.5",
+  playerVersion = "v0.0.3",
 }: MobileDocsNavProps) {
   const [open, setOpen] = useState(false);
 
