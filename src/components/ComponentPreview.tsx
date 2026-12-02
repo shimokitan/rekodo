@@ -107,7 +107,7 @@ export function ComponentPreview({
       )}
 
       {/* Unified Studio Frame */}
-      <div className="overflow-hidden rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/80 dark:bg-zinc-950/70 shadow-sm shadow-zinc-950/[0.03] dark:shadow-none backdrop-blur-xl transition-colors">
+      <div className="overflow-hidden rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/95 dark:bg-zinc-950/95 md:bg-white/80 md:dark:bg-zinc-950/70 shadow-sm shadow-zinc-950/[0.03] dark:shadow-none md:backdrop-blur-xl transition-colors">
         {/* Top Studio Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/80 dark:bg-zinc-900/45 px-3 py-2 sm:px-4">
           {/* Segmented View Tabs */}

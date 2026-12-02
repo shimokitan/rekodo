@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -275,14 +275,247 @@ function SectionHeader({
   );
 }
 
-export function OverviewHero() {
-  // Listening Room State
+function ListeningRoomSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(true);
   const [deckMode, setDeckMode] = useState<"cassette" | "vinyl">("cassette");
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0.32);
   const [side, setSide] = useState<"A" | "B">("A");
   const [activeTrackId, setActiveTrackId] = useState(SHOWCASE_TRACKS[0].id);
-  const [tone, setTone] = useState(68);
+
+  const trackDuration = 228;
+  const currentTime = progress * trackDuration;
+  const activeTrack =
+    SHOWCASE_TRACKS.find((t) => t.id === activeTrackId) ?? SHOWCASE_TRACKS[0];
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "100px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isPlaying || !inView) return;
+    const id = setInterval(() => {
+      setProgress((p) => (p >= 1 ? 0 : Math.min(1, p + 0.01)));
+    }, 500);
+    return () => clearInterval(id);
+  }, [isPlaying, inView]);
+
+  const handleSelectTrack = (track: TracklistItem) => {
+    if (track.id === activeTrackId) {
+      setIsPlaying((prev) => !prev);
+    } else {
+      setActiveTrackId(track.id);
+      setProgress(0.08);
+      setIsPlaying(true);
+    }
+  };
+
+  return (
+    <section ref={sectionRef} className="mt-20 sm:mt-24">
+      <SectionHeader
+        eyebrow="01 / Listening Room"
+        title="Tactile audio decks, ready to wire."
+        description="Switch between analog cassette and vinyl decks, scrub the mirrored waveform, and follow synced bilingual lyrics."
+        actionHref="/docs/cassette-player"
+        actionLabel="Cassette & Waveform docs"
+      />
+
+      <div className="overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/90">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Left: Cassette / Vinyl Deck */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-zinc-800/80 bg-black/40 p-6 sm:p-8">
+            <div className="flex items-center justify-between gap-3">
+              <div className="inline-flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setDeckMode("cassette")}
+                  className={`rounded-[5px] px-3 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
+                    deckMode === "cassette"
+                      ? "bg-zinc-800 text-white"
+                      : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  Cassette
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDeckMode("vinyl")}
+                  className={`rounded-[5px] px-3 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
+                    deckMode === "vinyl"
+                      ? "bg-zinc-800 text-white"
+                      : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  Vinyl
+                </button>
+              </div>
+
+              <Equalizer isPlaying={isPlaying && inView} bars={5} size="sm" color="violet" />
+            </div>
+
+            <div className="flex flex-1 items-center justify-center py-2">
+              {deckMode === "cassette" ? (
+                <CassettePlayer
+                  title={activeTrack.title}
+                  artist={activeTrack.artist}
+                  side={side}
+                  tapeType="C-60 · CrO2"
+                  accent="violet"
+                  isPlaying={isPlaying && inView}
+                  progress={progress}
+                  duration={trackDuration}
+                  onPlayPause={() => setIsPlaying((p) => !p)}
+                  onRewind={() => setProgress((p) => Math.max(0, p - 0.12))}
+                  onFastForward={() => setProgress((p) => Math.min(1, p + 0.12))}
+                  onFlipSide={() => {
+                    setSide((s) => (s === "A" ? "B" : "A"));
+                    setProgress(0);
+                  }}
+                  onSeek={setProgress}
+                />
+              ) : (
+                <AudioPlayer
+                  variant="square"
+                  isPlaying={isPlaying && inView}
+                  currentTime={progress * trackDuration}
+                  duration={trackDuration}
+                  onPlayChange={setIsPlaying}
+                  onSeek={(sec) =>
+                    setProgress(
+                      trackDuration > 0
+                        ? Math.max(0, Math.min(1, sec / trackDuration))
+                        : 0
+                    )
+                  }
+                  onNext={() => {
+                    const idx = SHOWCASE_TRACKS.findIndex(
+                      (t) => t.id === activeTrackId
+                    );
+                    const next =
+                      SHOWCASE_TRACKS[(idx + 1) % SHOWCASE_TRACKS.length];
+                    setActiveTrackId(next.id);
+                    setProgress(0);
+                  }}
+                  onPrev={() => {
+                    const idx = SHOWCASE_TRACKS.findIndex(
+                      (t) => t.id === activeTrackId
+                    );
+                    const prev =
+                      SHOWCASE_TRACKS[
+                        (idx - 1 + SHOWCASE_TRACKS.length) %
+                          SHOWCASE_TRACKS.length
+                      ];
+                    setActiveTrackId(prev.id);
+                    setProgress(0);
+                  }}
+                  track={{
+                    title: activeTrack.title,
+                    artist: activeTrack.artist,
+                    cover: activeTrack.cover,
+                    format: activeTrack.format,
+                    duration: trackDuration,
+                  }}
+                />
+              )}
+            </div>
+
+            <div className="flex items-center justify-between border-t border-zinc-900 pt-4 font-mono text-[11px] text-zinc-500">
+              <span>SIDE {side} · ANALOG DECK</span>
+              <span>SHIMOKITAZAWA</span>
+            </div>
+          </div>
+
+          {/* Right: Waveform + Tracklist / Synced Lyrics */}
+          <div className="lg:col-span-7 flex flex-col justify-between gap-6 p-6 sm:p-8">
+            <div className="space-y-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                    Now Spinning · {activeTrack.artist}
+                  </p>
+                  <h3 className="mt-1 truncate text-xl sm:text-2xl font-semibold tracking-tight text-white">
+                    {activeTrack.title}
+                  </h3>
+                </div>
+                <span className="shrink-0 rounded border border-zinc-800 bg-zinc-900/70 px-2 py-0.5 font-mono text-[11px] text-zinc-400">
+                  {activeTrack.format}
+                </span>
+              </div>
+
+              {/* Interactive Waveform */}
+              <div className="rounded-lg border border-zinc-800/80 bg-black/50 p-4">
+                <Waveform
+                  variant="mirror"
+                  accent="violet"
+                  progress={progress}
+                  onSeek={setProgress}
+                  duration={trackDuration}
+                  showTime
+                  height={52}
+                />
+              </div>
+
+              {/* Tracklist / Synced Lyrics */}
+              <Tabs defaultValue="tracks">
+                <TabsList>
+                  <TabsTrigger value="tracks">Tracklist</TabsTrigger>
+                  <TabsTrigger value="lyrics">Synced Lyrics (JP / EN)</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="tracks" className="pt-4">
+                  <Tracklist
+                    tracks={SHOWCASE_TRACKS}
+                    activeTrackId={activeTrackId}
+                    isPlaying={isPlaying}
+                    onSelectTrack={handleSelectTrack}
+                    title="After Hours EP — Side A"
+                    showCover={false}
+                  />
+                </TabsContent>
+
+                <TabsContent value="lyrics" className="pt-4">
+                  <Lyrics
+                    mode="synced"
+                    accent="violet"
+                    currentTime={currentTime}
+                    maxHeight={228}
+                    onSelectLine={(line) => {
+                      if (line.time !== undefined) {
+                        setProgress(Math.min(1, line.time / trackDuration));
+                      }
+                    }}
+                    lines={SHOWCASE_LYRICS}
+                  />
+                </TabsContent>
+              </Tabs>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-900 pt-4 text-xs text-zinc-500">
+              <span>100% presentational — wire to HTML5 Audio, Howler.js, or Web Audio.</span>
+              <a
+                href="/docs/lyrics"
+                className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-white"
+              >
+                Lyrics docs
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function OverviewHero() {
   const [copiedInstall, setCopiedInstall] = useState(false);
 
   // Stage & Catalog State
@@ -301,29 +534,6 @@ export function OverviewHero() {
   const [gapless, setGapless] = useState(true);
   const [monoSum, setMonoSum] = useState(false);
 
-  const trackDuration = 228;
-  const currentTime = progress * trackDuration;
-  const activeTrack =
-    SHOWCASE_TRACKS.find((t) => t.id === activeTrackId) ?? SHOWCASE_TRACKS[0];
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    const id = setInterval(() => {
-      setProgress((p) => (p >= 1 ? 0 : Math.min(1, p + 0.004)));
-    }, 200);
-    return () => clearInterval(id);
-  }, [isPlaying]);
-
-  const handleSelectTrack = (track: TracklistItem) => {
-    if (track.id === activeTrackId) {
-      setIsPlaying((prev) => !prev);
-    } else {
-      setActiveTrackId(track.id);
-      setProgress(0.08);
-      setIsPlaying(true);
-    }
-  };
-
   const handleCopyInstall = () => {
     navigator.clipboard?.writeText("bun add @rekodo/react");
     setCopiedInstall(true);
@@ -340,7 +550,7 @@ export function OverviewHero() {
       {/* Subtle top nocturnal glow — single muted violet hue */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-violet-500/[0.06] blur-[120px]"
+        className="pointer-events-none hidden sm:block absolute -top-24 left-1/2 -z-10 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-violet-500/[0.06] blur-[120px]"
       />
 
       {/* ── 1. HERO ── */}
@@ -426,199 +636,7 @@ export function OverviewHero() {
       </section>
 
       {/* ── 2. LISTENING ROOM (FLAGSHIP INTERACTIVE DECK) ── */}
-      <section className="mt-20 sm:mt-24">
-        <SectionHeader
-          eyebrow="01 / Listening Room"
-          title="Tactile audio decks, ready to wire."
-          description="Switch between analog cassette and vinyl decks, scrub the mirrored waveform, and follow synced bilingual lyrics."
-          actionHref="/docs/cassette-player"
-          actionLabel="Cassette & Waveform docs"
-        />
-
-        <div className="overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/90">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left: Cassette / Vinyl Deck */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-zinc-800/80 bg-black/40 p-6 sm:p-8">
-              <div className="flex items-center justify-between gap-3">
-                <div className="inline-flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setDeckMode("cassette")}
-                    className={`rounded-[5px] px-3 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
-                      deckMode === "cassette"
-                        ? "bg-zinc-800 text-white"
-                        : "text-zinc-500 hover:text-zinc-300"
-                    }`}
-                  >
-                    Cassette
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDeckMode("vinyl")}
-                    className={`rounded-[5px] px-3 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
-                      deckMode === "vinyl"
-                        ? "bg-zinc-800 text-white"
-                        : "text-zinc-500 hover:text-zinc-300"
-                    }`}
-                  >
-                    Vinyl
-                  </button>
-                </div>
-
-                <Equalizer isPlaying={isPlaying} bars={5} size="sm" color="violet" />
-              </div>
-
-              <div className="flex flex-1 items-center justify-center py-2">
-                {deckMode === "cassette" ? (
-                  <CassettePlayer
-                    title={activeTrack.title}
-                    artist={activeTrack.artist}
-                    side={side}
-                    tapeType="C-60 · CrO2"
-                    accent="violet"
-                    isPlaying={isPlaying}
-                    progress={progress}
-                    duration={trackDuration}
-                    onPlayPause={() => setIsPlaying((p) => !p)}
-                    onRewind={() => setProgress((p) => Math.max(0, p - 0.12))}
-                    onFastForward={() => setProgress((p) => Math.min(1, p + 0.12))}
-                    onFlipSide={() => {
-                      setSide((s) => (s === "A" ? "B" : "A"));
-                      setProgress(0);
-                    }}
-                    onSeek={setProgress}
-                  />
-                ) : (
-                  <AudioPlayer
-                    variant="square"
-                    isPlaying={isPlaying}
-                    currentTime={progress * trackDuration}
-                    duration={trackDuration}
-                    onPlayChange={setIsPlaying}
-                    onSeek={(sec) =>
-                      setProgress(
-                        trackDuration > 0
-                          ? Math.max(0, Math.min(1, sec / trackDuration))
-                          : 0
-                      )
-                    }
-                    onNext={() => {
-                      const idx = SHOWCASE_TRACKS.findIndex(
-                        (t) => t.id === activeTrackId
-                      );
-                      const next =
-                        SHOWCASE_TRACKS[(idx + 1) % SHOWCASE_TRACKS.length];
-                      setActiveTrackId(next.id);
-                      setProgress(0);
-                    }}
-                    onPrev={() => {
-                      const idx = SHOWCASE_TRACKS.findIndex(
-                        (t) => t.id === activeTrackId
-                      );
-                      const prev =
-                        SHOWCASE_TRACKS[
-                          (idx - 1 + SHOWCASE_TRACKS.length) %
-                            SHOWCASE_TRACKS.length
-                        ];
-                      setActiveTrackId(prev.id);
-                      setProgress(0);
-                    }}
-                    track={{
-                      title: activeTrack.title,
-                      artist: activeTrack.artist,
-                      cover: activeTrack.cover,
-                      format: activeTrack.format,
-                      duration: trackDuration,
-                    }}
-                  />
-                )}
-              </div>
-
-              <div className="flex items-center justify-between border-t border-zinc-900 pt-4 font-mono text-[11px] text-zinc-500">
-                <span>SIDE {side} · ANALOG DECK</span>
-                <span>SHIMOKITAZAWA</span>
-              </div>
-            </div>
-
-            {/* Right: Waveform + Tracklist / Synced Lyrics */}
-            <div className="lg:col-span-7 flex flex-col justify-between gap-6 p-6 sm:p-8">
-              <div className="space-y-5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                      Now Spinning · {activeTrack.artist}
-                    </p>
-                    <h3 className="mt-1 truncate text-xl sm:text-2xl font-semibold tracking-tight text-white">
-                      {activeTrack.title}
-                    </h3>
-                  </div>
-                  <span className="shrink-0 rounded border border-zinc-800 bg-zinc-900/70 px-2 py-0.5 font-mono text-[11px] text-zinc-400">
-                    {activeTrack.format}
-                  </span>
-                </div>
-
-                {/* Interactive Waveform */}
-                <div className="rounded-lg border border-zinc-800/80 bg-black/50 p-4">
-                  <Waveform
-                    variant="mirror"
-                    accent="violet"
-                    progress={progress}
-                    onSeek={setProgress}
-                    duration={trackDuration}
-                    showTime
-                    height={52}
-                  />
-                </div>
-
-                {/* Tracklist / Synced Lyrics */}
-                <Tabs defaultValue="tracks">
-                  <TabsList>
-                    <TabsTrigger value="tracks">Tracklist</TabsTrigger>
-                    <TabsTrigger value="lyrics">Synced Lyrics (JP / EN)</TabsTrigger>
-                  </TabsList>
-
-                  <TabsContent value="tracks" className="pt-4">
-                    <Tracklist
-                      tracks={SHOWCASE_TRACKS}
-                      activeTrackId={activeTrackId}
-                      isPlaying={isPlaying}
-                      onSelectTrack={handleSelectTrack}
-                      title="After Hours EP — Side A"
-                      showCover={false}
-                    />
-                  </TabsContent>
-
-                  <TabsContent value="lyrics" className="pt-4">
-                    <Lyrics
-                      mode="synced"
-                      accent="violet"
-                      currentTime={currentTime}
-                      maxHeight={228}
-                      onSelectLine={(line) => {
-                        if (line.time !== undefined) {
-                          setProgress(Math.min(1, line.time / trackDuration));
-                        }
-                      }}
-                      lines={SHOWCASE_LYRICS}
-                    />
-                  </TabsContent>
-                </Tabs>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-900 pt-4 text-xs text-zinc-500">
-                <span>100% presentational — wire to HTML5 Audio, Howler.js, or Web Audio.</span>
-                <a
-                  href="/docs/lyrics"
-                  className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-white"
-                >
-                  Lyrics docs
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ListeningRoomSection />
 
       {/* ── 3. LIVE STAGE & PHYSICAL MEDIA ── */}
       <section className="mt-28 sm:mt-36">
@@ -888,19 +906,20 @@ export function OverviewHero() {
           actionLabel="Breadcrumb docs"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/80 p-6 space-y-4">
-            <div>
-              <div className="flex items-center justify-between">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+          <div className="min-w-0 flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/80 p-4 sm:p-6 space-y-4">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-white">Station Rail Variant</h3>
                 <span className="font-mono text-[11px] text-zinc-500">variant="station"</span>
               </div>
               <p className="mt-1 text-xs text-zinc-500">
                 Inspired by Keio Inokashira line transit signs with track numbers and stop dots.
               </p>
-              <div className="mt-6 overflow-x-auto rkd-hide-scrollbar py-2">
+              <div className="mt-5 sm:mt-6 -mx-1 px-1 overflow-x-auto no-scrollbar py-2">
                 <Breadcrumb
                   variant="station"
+                  className="max-w-none whitespace-nowrap [&>ol]:flex-nowrap"
                   items={[
                     { label: "Shibuya", href: "/docs/breadcrumb" },
                     { label: "Shimokitazawa", href: "/docs/breadcrumb" },
@@ -910,24 +929,25 @@ export function OverviewHero() {
               </div>
             </div>
 
-            <div className="border-t border-zinc-900 pt-3 flex items-center justify-between text-xs text-zinc-500">
+            <div className="border-t border-zinc-900 pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
               <span>Station stop pill format</span>
               <span className="font-mono text-[11px] text-violet-400">INOKASHIRA LINE</span>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/80 p-6 space-y-4">
-            <div>
-              <div className="flex items-center justify-between">
+          <div className="min-w-0 flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/80 p-4 sm:p-6 space-y-4">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-white">Alley Signpost Variant</h3>
                 <span className="font-mono text-[11px] text-zinc-500">variant="alley"</span>
               </div>
               <p className="mt-1 text-xs text-zinc-500">
                 Hairline slash separators with custom leading icons for deep crate exploration.
               </p>
-              <div className="mt-6 overflow-x-auto rkd-hide-scrollbar py-2">
+              <div className="mt-5 sm:mt-6 -mx-1 px-1 overflow-x-auto no-scrollbar py-2">
                 <Breadcrumb
                   variant="alley"
+                  className="max-w-none whitespace-nowrap [&>ol]:flex-nowrap"
                   items={[
                     {
                       label: "Chazawa-dori",
@@ -945,7 +965,7 @@ export function OverviewHero() {
               </div>
             </div>
 
-            <div className="border-t border-zinc-900 pt-3 flex items-center justify-between text-xs text-zinc-500">
+            <div className="border-t border-zinc-900 pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
               <span>Icon-accented alley path</span>
               <span className="font-mono text-[11px] text-violet-400">NORTH EXIT ALLEY</span>
             </div>

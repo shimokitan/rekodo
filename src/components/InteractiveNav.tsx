@@ -326,8 +326,8 @@ export default function InteractiveNav({ activeNav }: Props) {
             <header
               className={`relative flex items-center justify-between border transition-all duration-300 ${
                 isScrolled
-                  ? "h-13 sm:h-14 rounded-full border-white/10 bg-zinc-950/70 sm:bg-zinc-950/45 px-3.5 sm:px-6 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)]"
-                  : "h-14 sm:h-16 rounded-none border-transparent bg-black/80 px-0 backdrop-blur-2xl shadow-none"
+                  ? "h-13 sm:h-14 rounded-full border-white/10 bg-zinc-950/95 md:bg-zinc-950/45 px-3.5 sm:px-6 md:backdrop-blur-2xl md:backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)]"
+                  : "h-14 sm:h-16 rounded-none border-transparent bg-black/95 md:bg-black/80 px-0 md:backdrop-blur-2xl shadow-none"
               }`}
             >
               {/* Top Accent Line */}
@@ -378,7 +378,7 @@ export default function InteractiveNav({ activeNav }: Props) {
 
             {/* Mobile Collapsible Dropdown */}
             {mobileMenuOpen && (
-              <div className="md:hidden mt-2 mx-3 sm:mx-4 rounded-2xl border border-white/10 bg-zinc-950/95 p-3 backdrop-blur-2xl shadow-2xl">
+              <div className="md:hidden mt-2 mx-3 sm:mx-4 rounded-2xl border border-white/10 bg-zinc-950/98 p-3 shadow-2xl">
                 <div className="px-2 pb-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
                   Products
                 </div>
@@ -431,7 +431,7 @@ export default function InteractiveNav({ activeNav }: Props) {
         </div>
       ) : (
         /* Full-Width Navbar for Docs */
-        <header className="sticky top-0 z-40 h-14 sm:h-16 w-full bg-black/80 backdrop-blur-2xl transition-colors">
+        <header className="sticky top-0 z-40 h-14 sm:h-16 w-full bg-black/95 md:bg-black/80 md:backdrop-blur-2xl transition-colors">
           <div className="relative mx-auto flex h-full max-w-[1400px] items-center justify-between px-3 sm:px-6 lg:px-8">
             {/* Left: Brand */}
             <div className="flex items-center min-w-[120px] sm:min-w-[160px]">

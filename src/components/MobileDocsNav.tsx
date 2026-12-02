@@ -41,7 +41,7 @@ export function MobileDocsNav({
 
   return (
     <>
-      <div className="lg:hidden sticky top-16 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-xl px-4 py-2.5">
+      <div className="lg:hidden sticky top-14 sm:top-16 z-30 border-b border-zinc-800/80 bg-zinc-950/95 px-4 py-2.5">
         <div className="flex items-center justify-between">
           <button
             type="button"

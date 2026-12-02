@@ -111,7 +111,7 @@ export function PlayerHero() {
       {/* Subtle top nocturnal glow — single muted violet hue (matches homepage) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-violet-500/[0.06] blur-[120px]"
+        className="pointer-events-none hidden sm:block absolute -top-24 left-1/2 -z-10 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-violet-500/[0.06] blur-[120px]"
       />
 
       {/* ── 1. HERO (matches homepage OverviewHero rhythm) ── */}
