@@ -580,7 +580,11 @@ export function Example() {
 | `showTonearm` | `boolean` | `true (inline/floating), false (square/compact)` | Controls whether the mechanical tonearm is shown on the vinyl platter. |
 | `spawnPosition` | `"bottom-center" \| "bottom-left" \| "bottom-right" \| "top-right" \| "center" \| { x: number; y: number }` | `"bottom-center"` | Initial viewport anchor or coordinates when using the floating variant. |
 | `defaultExpanded` | `boolean` | `true` | Whether the floating variant starts expanded as a deck or minimized as a vinyl disc. |
+| `isPlaying` | `boolean` | — | Controlled playback state when driving AudioPlayer with an external engine such as useAudioPlayer(). |
+| `currentTime` | `number` | — | Controlled playback position in seconds (disables the internal demo timer when provided). |
+| `duration` | `number` | — | Controlled track duration in seconds. |
 | `onPlayChange` | `(isPlaying: boolean) => void` | — | Callback fired whenever playback state toggles. |
+| `onSeek` | `(time: number) => void` | — | Callback fired when scrubbing the progress slider, receiving the target time in seconds. |
 | `repeatMode` | `"off" \| "all" \| "one"` | `"off"` | Repeat playback mode: 'off', repeat playlist/all ('all'), or repeat current track ('one'). Supports controlled or uncontrolled via defaultRepeatMode. |
 | `shuffle` | `boolean` | `false` | Whether shuffle playback mode is enabled. Supports controlled or uncontrolled via defaultShuffle. |
 | `onRepeatModeChange` | `(mode: "off" \| "all" \| "one") => void` | — | Callback triggered when clicking the repeat button. |

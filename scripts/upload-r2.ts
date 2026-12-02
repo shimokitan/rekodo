@@ -27,18 +27,41 @@ const DRY_RUN = process.argv.includes("--dry-run");
 
 const MIME_BY_EXT: Record<string, string> = {
   ".mp4": "video/mp4",
+  ".mp3": "audio/mpeg",
+  ".m4a": "audio/mp4",
+  ".aac": "audio/aac",
+  ".ogg": "audio/ogg",
+  ".opus": "audio/opus",
+  ".flac": "audio/flac",
+  ".wav": "audio/wav",
   ".m3u8": "application/vnd.apple.mpegurl",
   ".ts": "video/mp2t",
   ".mpd": "application/dash+xml",
   ".m4s": "video/iso.segment",
   ".vtt": "text/vtt; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
   ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".png": "image/png",
 };
 
-const IMMUTABLE_EXTS = new Set([".ts", ".m4s", ".mp4", ".webp", ".jpg", ".jpeg", ".png"]);
+const IMMUTABLE_EXTS = new Set([
+  ".ts",
+  ".m4s",
+  ".mp4",
+  ".mp3",
+  ".m4a",
+  ".aac",
+  ".ogg",
+  ".opus",
+  ".flac",
+  ".wav",
+  ".webp",
+  ".jpg",
+  ".jpeg",
+  ".png",
+]);
 
 function sha256Hex(data: Uint8Array | string): string {
   return createHash("sha256").update(data).digest("hex");
@@ -153,8 +176,12 @@ async function uploadObject(opts: {
 }
 
 async function main() {
-  const sourceDir = resolve(ROOT, process.env.R2_SOURCE_DIR ?? "public/video/sprite-fight");
-  const prefix = (process.env.R2_PREFIX ?? "video/sprite-fight").replace(/^\/+|\/+$/g, "");
+  const isAudio = process.argv.includes("--audio");
+  const defaultSourceDir = isAudio ? "public/audio/tranquil-trails" : "public/video/sprite-fight";
+  const defaultPrefix = isAudio ? "audio/tranquil-trails" : "video/sprite-fight";
+
+  const sourceDir = resolve(ROOT, process.env.R2_SOURCE_DIR ?? defaultSourceDir);
+  const prefix = (process.env.R2_PREFIX ?? defaultPrefix).replace(/^\/+|\/+$/g, "");
   const concurrency = Math.max(1, Number(process.env.R2_CONCURRENCY ?? "8") || 8);
 
   const files = collectFiles(sourceDir);
@@ -236,9 +263,15 @@ async function main() {
   );
   console.log(`Done! Uploaded ${completed} files (${totalMb} MB) to R2 bucket "${bucket}".`);
   console.log(`Public base URL: ${publicBase}/${prefix}`);
-  console.log(`  MP4 : ${publicBase}/${prefix}/full.mp4`);
-  console.log(`  HLS : ${publicBase}/${prefix}/master.m3u8`);
-  console.log(`  DASH: ${publicBase}/${prefix}/dash/manifest.mpd`);
+  if (isAudio) {
+    console.log(`  Cover : ${publicBase}/${prefix}/cover.webp`);
+    console.log(`  Index : ${publicBase}/${prefix}/tracks.json`);
+    console.log(`  Set PUBLIC_AUDIO_BASE_URL=${publicBase}/${prefix} to serve from R2.`);
+  } else {
+    console.log(`  MP4 : ${publicBase}/${prefix}/full.mp4`);
+    console.log(`  HLS : ${publicBase}/${prefix}/master.m3u8`);
+    console.log(`  DASH: ${publicBase}/${prefix}/dash/manifest.mpd`);
+  }
 }
 
 main().catch((err) => {

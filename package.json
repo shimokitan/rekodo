@@ -5,15 +5,17 @@
   "scripts": {
     "dev": "astro dev",
     "generate:llms": "bun scripts/generate-llms.ts",
+    "process:audio": "bun scripts/process-audio.ts",
     "upload:r2": "bun scripts/upload-r2.ts",
+    "upload:r2:audio": "bun scripts/upload-r2.ts --audio",
     "prebuild": "bun scripts/generate-llms.ts",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "@rekodo/player": "^0.0.4",
-    "@rekodo/react": "^0.1.6",
+    "@rekodo/player": "^0.0.5",
+    "@rekodo/react": "^0.1.7",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "dashjs": "^5.3.0",

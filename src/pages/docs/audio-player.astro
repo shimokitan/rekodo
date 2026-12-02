@@ -61,9 +61,29 @@ const props = [
     description: "Whether the floating variant starts expanded as a deck or minimized as a vinyl disc.",
   },
   {
+    name: "isPlaying",
+    type: "boolean",
+    description: "Controlled playback state when driving AudioPlayer with an external engine such as useAudioPlayer().",
+  },
+  {
+    name: "currentTime",
+    type: "number",
+    description: "Controlled playback position in seconds (disables the internal demo timer when provided).",
+  },
+  {
+    name: "duration",
+    type: "number",
+    description: "Controlled track duration in seconds.",
+  },
+  {
     name: "onPlayChange",
     type: "(isPlaying: boolean) => void",
     description: "Callback fired whenever playback state toggles.",
+  },
+  {
+    name: "onSeek",
+    type: "(time: number) => void",
+    description: "Callback fired when scrubbing the progress slider, receiving the target time in seconds.",
   },
   {
     name: "repeatMode",

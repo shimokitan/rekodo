@@ -15,6 +15,7 @@ out/
 .cache/
 storybook-static/
 public/video/
+public/audio/
 
 # Framework caches
 .astro/

@@ -21,8 +21,8 @@ const PLAYGROUNDS = [
     eyebrow: "01 / AUDIO PLAYGROUND",
     title: "Audio Engine Deck",
     description:
-      "Test useAudioPlayer() and useAudioAnalyser() live — wired to Rekodo UI's AudioPlayer, Waveform, Tracklist, and time-synced Lyrics with chapters, A-B loop, and real-time spectrum bars.",
-    tags: ["Web Audio Analyser", "Chapters", "A-B Loop", "Synced Lyrics", "Queue"],
+      "Test useAudioPlayer() and useAudioAnalyser() live — switch between controlled AudioPlayer and Waveform decks with HLS, MPEG-DASH, and progressive MP3 presets, real RMS peaks, and A-B loop.",
+    tags: ["HLS & DASH", "Controlled AudioPlayer", "Waveform Peaks", "Web Audio Analyser", "A-B Loop"],
     icon: Disc3,
   },
   {
@@ -30,8 +30,8 @@ const PLAYGROUNDS = [
     eyebrow: "02 / VIDEO PLAYGROUND",
     title: "Video Monitor Deck",
     description:
-      "Test useVideoPlayer() in full controlled mode — wired to Rekodo UI's VideoPlayer across Flat, Cinema, and CRT frames with quality switching, Fullscreen, Picture-in-Picture, and chapters.",
-    tags: ["Controlled Mode", "Fullscreen", "PiP", "Chapters", "Quality Switch"],
+      "Test useVideoPlayer() in full controlled mode — switch between HLS, MPEG-DASH, and progressive MP4 presets with adaptive quality switching, WebVTT thumbnails, chapters, captions, Fullscreen, and PiP.",
+    tags: ["HLS & DASH", "Controlled Mode", "Fullscreen", "PiP", "Chapters"],
     icon: Film,
   },
 ];
@@ -118,7 +118,7 @@ export function PlayerHero() {
       <section className="mx-auto max-w-3xl text-center">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-medium text-violet-300">
           <Sparkles className="h-3 w-3" />
-          <span>EXPERIMENTAL · v0.0.4</span>
+          <span>EXPERIMENTAL · v0.0.5</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08]">
