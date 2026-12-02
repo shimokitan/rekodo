@@ -1,60 +1,100 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import Hls from "hls.js";
 import { VideoPlayer, type VideoPlayerVariant } from "@rekodo/react";
 import { useKeyboardShortcuts, useVideoPlayer } from "@rekodo/player/react";
+import {
+  createHlsJsAdapter,
+  createNativeHlsAdapter,
+} from "@rekodo/player/streaming";
 import { ArrowLeft, ArrowUpRight, Disc3 } from "lucide-react";
 
-const VIDEO_QUALITY_SOURCES: Record<string, string> = {
-  "1080P": "https://files.vidstack.io/sprite-fight/1080p.mp4",
-  "720P": "https://files.vidstack.io/sprite-fight/720p.mp4",
-  "480P": "https://files.vidstack.io/sprite-fight/480p.mp4",
-};
+const HLS_SOURCE = "/video/sprite-fight/master.m3u8";
+const VIDEO_POSTER = "/video/sprite-fight/poster.webp";
+const VIDEO_THUMBNAILS = "/video/sprite-fight/thumbnails.vtt";
 
-const VIDEO_POSTER = "https://files.vidstack.io/sprite-fight/poster.webp";
+const VIDEO_SUBTITLES = [
+  {
+    src: "/video/sprite-fight/subs/english.vtt",
+    label: "English",
+    srclang: "en",
+    kind: "subtitles" as const,
+    default: true,
+  },
+  {
+    src: "/video/sprite-fight/subs/spanish.vtt",
+    label: "Español",
+    srclang: "es",
+    kind: "subtitles" as const,
+  },
+];
 
 const VIDEO_CHAPTERS = [
-  { id: "opening", title: "01 / Opening", startTime: 0, endTime: 45 },
-  { id: "camp", title: "02 / The Woods", startTime: 45, endTime: 150 },
-  { id: "encounter", title: "03 / Sprite Encounter", startTime: 150, endTime: 320 },
-  { id: "finale", title: "04 / Finale", startTime: 320, endTime: 634 },
+  { id: "opening", title: "01 / Opening", startTime: 0, endTime: 17 },
+  { id: "snail", title: "02 / Mr. Snail", startTime: 17, endTime: 45 },
+  { id: "woods", title: "03 / The Woods", startTime: 45, endTime: 71 },
+  { id: "campfire", title: "04 / Campfire", startTime: 71, endTime: 90 },
 ];
 
 export function PlayerVideoDemo() {
   const [videoVariant, setVideoVariant] = useState<VideoPlayerVariant>("flat");
-  const [videoQuality, setVideoQuality] = useState("720P");
+  const [selectedQuality, setSelectedQuality] = useState<string>("AUTO");
+  const defaultSubsAppliedRef = useRef(false);
 
   const video = useVideoPlayer({
+    streamingAdapters: [createHlsJsAdapter(Hls), createNativeHlsAdapter()],
     tracks: [
       {
-        id: "sprite-fright",
-        src: VIDEO_QUALITY_SOURCES["720P"],
+        id: "sprite-fright-hls",
+        src: HLS_SOURCE,
+        type: "application/vnd.apple.mpegurl",
         title: "Sprite Fright — Blender Studio",
         poster: VIDEO_POSTER,
         chapters: VIDEO_CHAPTERS,
+        textTracks: VIDEO_SUBTITLES,
       },
     ],
     mediaSession: false,
   });
 
-  useKeyboardShortcuts(video.player);
+  useEffect(() => {
+    if (!defaultSubsAppliedRef.current && video.textTracks.length > 0) {
+      defaultSubsAppliedRef.current = true;
+      video.setTextTrack(0);
+    }
+  }, [video.textTracks.length, video]);
+
+  useKeyboardShortcuts(video.player, { seekStep: 1 });
+
+  const qualityOptions = useMemo(() => {
+    if (video.qualities.length === 0) {
+      return ["AUTO", "720P", "480P", "360P"];
+    }
+    const sorted = [...video.qualities].sort(
+      (a, b) => (b.height ?? 0) - (a.height ?? 0)
+    );
+    return ["AUTO", ...sorted.map((q) => q.label.toUpperCase())];
+  }, [video.qualities]);
+
+  const activeQualityLabel = useMemo(() => {
+    const active = video.qualities.find((q) => q.id === video.currentQuality);
+    if (selectedQuality === "AUTO") {
+      return active ? `AUTO (${active.label.toUpperCase()})` : "AUTO";
+    }
+    return selectedQuality;
+  }, [selectedQuality, video.qualities, video.currentQuality]);
 
   const handleVideoQualityChange = (nextQuality: string) => {
-    const resumeAt = video.currentTime;
-    const wasPlaying = video.isPlaying;
-    setVideoQuality(nextQuality);
-    void video
-      .load(
-        {
-          id: `sprite-fright-${nextQuality}`,
-          src: VIDEO_QUALITY_SOURCES[nextQuality],
-          title: "Sprite Fright — Blender Studio",
-          poster: VIDEO_POSTER,
-          chapters: VIDEO_CHAPTERS,
-        },
-        wasPlaying
-      )
-      .then(() => {
-        if (resumeAt > 0) video.seek(resumeAt);
-      });
+    setSelectedQuality(nextQuality);
+    if (nextQuality === "AUTO") {
+      video.setQuality(-1);
+      return;
+    }
+    const match = video.qualities.find(
+      (q) => q.label.toUpperCase() === nextQuality
+    );
+    if (match) {
+      video.setQuality(match.id);
+    }
   };
 
   return (
@@ -77,7 +117,7 @@ export function PlayerVideoDemo() {
             <code className="font-mono text-xs text-violet-300">
               useVideoPlayer()
             </code>{" "}
-            in full controlled mode — Space, ←/→, M, F (fullscreen), P (PiP).
+            in full controlled mode — Space, ←/→ (±1s), J/L (±10s), M, F (fullscreen), P (PiP).
           </p>
         </div>
 
@@ -122,9 +162,10 @@ export function PlayerVideoDemo() {
         </div>
 
         <div className="font-mono text-[11px] text-zinc-500">
+          HLS ·{" "}
           {video.videoWidth > 0
             ? `${video.videoWidth}×${video.videoHeight}`
-            : videoQuality}{" "}
+            : activeQualityLabel}{" "}
           · BUF {Math.round(video.bufferedProgress * 100)}%
         </div>
       </div>
@@ -135,8 +176,8 @@ export function PlayerVideoDemo() {
           ref={video.containerRef}
           videoRef={video.videoRef}
           poster={VIDEO_POSTER}
+          thumbnails={VIDEO_THUMBNAILS}
           title="Sprite Fright — Blender Studio"
-          meta={`${videoQuality} · ${video.status.toUpperCase()}`}
           variant={videoVariant}
           accent="violet"
           isPlaying={video.isPlaying}
@@ -148,8 +189,34 @@ export function PlayerVideoDemo() {
           playbackRate={video.playbackRate}
           loop={video.repeat === "one"}
           isFullscreen={video.isFullscreen}
-          qualities={["1080P", "720P", "480P"]}
-          quality={videoQuality}
+          isPiP={video.isPiP}
+          qualities={qualityOptions}
+          quality={selectedQuality}
+          audioTracks={
+            video.audioTracks.length > 0
+              ? video.audioTracks
+              : [{ id: "default", label: "Original (Stereo)" }]
+          }
+          activeAudioTrack={
+            video.audioTracks.find((t) => t.active)?.id ?? "default"
+          }
+          subtitles={(video.textTracks.length > 0
+            ? video.textTracks
+            : VIDEO_SUBTITLES.map((t, index) => ({
+                index,
+                label: t.label,
+                language: t.srclang,
+              }))
+          ).map((t) => ({
+            id: t.index,
+            label: t.label,
+            language: t.language,
+          }))}
+          activeSubtitle={
+            video.activeTextTrackIndex >= 0 ? video.activeTextTrackIndex : null
+          }
+          chapters={video.chapters}
+          seekStep={1}
           onPlayPause={() => void video.toggle()}
           onSeek={(sec) => video.seek(sec)}
           onVolumeChange={(vol) => video.setVolume(vol)}
@@ -158,33 +225,22 @@ export function PlayerVideoDemo() {
           onLoopChange={(loop) => video.setRepeat(loop ? "one" : "off")}
           onPipToggle={() => void video.togglePiP()}
           onQualityChange={handleVideoQualityChange}
+          onAudioTrackChange={(id) => {
+            if (video.audioTracks.length > 0) {
+              video.setAudioTrack(id);
+            }
+          }}
+          onSubtitleChange={(id) => {
+            if (id === null) {
+              video.disableTextTracks();
+            } else {
+              video.setTextTrack(Number(id));
+            }
+          }}
           onFullscreenToggle={() => void video.toggleFullscreen()}
         />
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-zinc-800/80">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 mr-1">
-              Chapters
-            </span>
-            {video.chapters.map((ch) => {
-              const active = video.currentChapter?.id === ch.id;
-              return (
-                <button
-                  key={ch.id}
-                  type="button"
-                  onClick={() => video.seekToChapter(ch.id)}
-                  className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
-                    active
-                      ? "border-violet-500/50 bg-violet-500/15 text-violet-200"
-                      : "border-zinc-800 bg-black text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  {ch.title}
-                </button>
-              );
-            })}
-          </div>
-
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-800/80">
           <button
             type="button"
             onClick={() =>
@@ -200,11 +256,29 @@ export function PlayerVideoDemo() {
           >
             A-B Loop: {video.loopRange ? "00:20–00:35" : "Off"}
           </button>
-        </div>
 
-        <p className="text-right font-mono text-[10px] text-zinc-500">
-          Sample video: Sprite Fright © Blender Studio (CC BY 4.0)
-        </p>
+          <p className="font-mono text-[10px] text-zinc-500">
+            Sample video:{" "}
+            <a
+              href="https://studio.blender.org/films/sprite-fight/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-zinc-700 hover:text-zinc-300 transition-colors"
+            >
+              Sprite Fright
+            </a>{" "}
+            © Blender Foundation (90s HLS excerpt,{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-zinc-700 hover:text-zinc-300 transition-colors"
+            >
+              CC BY 4.0
+            </a>
+            )
+          </p>
+        </div>
       </div>
     </div>
   );

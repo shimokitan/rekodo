@@ -10,10 +10,11 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "@rekodo/player": "^0.0.2",
-    "@rekodo/react": "^0.1.4",
+    "@rekodo/player": "link:../packages/packages/player",
+    "@rekodo/react": "link:../packages/packages/react",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
+    "hls.js": "^1.7.4",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
