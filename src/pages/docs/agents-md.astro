@@ -8,11 +8,11 @@ const toc = [
   { id: "raw", label: "Raw File" },
 ];
 
-const agentsSnippet = `## UI Library — Rekodo (v0.1.5)
-- Install: \`bun add @rekodo/react\`
+const agentsSnippet = `## UI & Media — Rekodo (@rekodo/react v0.1.5, @rekodo/player v0.0.3)
+- Install UI: \`bun add @rekodo/react\` | Optional headless playback engine: \`bun add @rekodo/player\`
 - Always import \`"@rekodo/react/styles.css"\` once at the app entry point.
-- Keep audio components (\`CassettePlayer\`, \`Vinyl\`, \`Waveform\`, \`Lyrics\`, \`Tracklist\`) controlled and engine-agnostic.
-- Prefer Rekodo form & input primitives (\`Combobox\`, \`DatePicker\`, \`Calendar\`, \`Select\`, \`Input\`, \`Slider\`) over raw HTML controls.
+- Keep audio/video UI (\`CassettePlayer\`, \`Vinyl\`, \`VideoPlayer\`, \`Waveform\`, \`Lyrics\`, \`Tracklist\`) controlled — pair with \`@rekodo/player/react\` (\`useAudioPlayer\`, \`useVideoPlayer\`, \`useAudioAnalyser\`, \`useKeyboardShortcuts\`) and \`@rekodo/player/streaming\` (HLS/DASH) for playback.
+- Prefer Rekodo primitives (\`Combobox\`, \`DatePicker\`, \`Calendar\`, \`ProgressBar\`, \`SubmitButton\`, \`Select\`, \`Input\`, \`Slider\`) over raw HTML controls.
 - Default to a monochrome dark canvas (\`bg-black\`, \`bg-zinc-950\`, \`border-zinc-800/80\`) with a single restrained accent (\`accent="violet"\`).
 - Do NOT mix \`rose\` (red) and \`violet\` together on the same screen.
 - Full docs: /llms-full.txt | Visual guide: /DESIGN.md`;

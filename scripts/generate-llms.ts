@@ -3,11 +3,21 @@ import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dir, "..");
 const DOCS_DIR = join(ROOT, "src/pages/docs");
+const PLAYER_DOCS_DIR = join(ROOT, "src/pages/docs/player");
 const LAYOUT_PATH = join(ROOT, "src/layouts/DocsLayout.astro");
 const PUBLIC_DIR = join(ROOT, "public");
 const TOKENS_PATH = join(ROOT, "node_modules/@rekodo/react/dist/index.css");
 const AGENTS_SRC = join(ROOT, "AGENTS.md");
 const DESIGN_SRC = join(ROOT, "DESIGN.md");
+
+const PLAYER_DOC_ORDER = [
+  "introduction",
+  "installation",
+  "audio",
+  "video",
+  "streaming",
+  "react",
+];
 
 const NON_COMPONENT_SLUGS = new Set([
   "index",
@@ -78,11 +88,55 @@ function extractProps(frontmatter: string): PropEntry[] {
   return [];
 }
 
+interface PlayerDoc {
+  slug: string;
+  title: string;
+  description: string;
+  snippets: Array<{ name: string; code: string }>;
+}
+
+function extractSnippets(frontmatter: string): Array<{ name: string; code: string }> {
+  const results: Array<{ name: string; code: string }> = [];
+  const regex = /const\s+(\w+Snippet)\s*=\s*`([\s\S]*?)`;/g;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(frontmatter)) !== null) {
+    results.push({
+      name: match[1],
+      code: match[2].replace(/\\`/g, "`").replace(/\\\$/g, "$").trim(),
+    });
+  }
+  return results;
+}
+
+function parsePlayerDocPage(slug: string, src: string): PlayerDoc {
+  const frontmatter = extractFrontmatter(src);
+  const body = src.replace(/^---\r?\n[\s\S]*?\r?\n---/, "");
+
+  const h1Match = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  const headerPMatch =
+    body.match(/<header[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/header>/) ??
+    body.match(/<section[\s\S]*?<h1[^>]*>[\s\S]*?<\/h1>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/);
+
+  const fallbackTitle = slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
+  return {
+    slug,
+    title: h1Match ? stripHtmlAndJsx(h1Match[1]) : fallbackTitle,
+    description: headerPMatch ? stripHtmlAndJsx(headerPMatch[1]) : "",
+    snippets: extractSnippets(frontmatter),
+  };
+}
+
 function loadSidebarCategoryMap(): Map<string, string> {
   const map = new Map<string, string>();
   if (!existsSync(LAYOUT_PATH)) return map;
   const src = readFileSync(LAYOUT_PATH, "utf8");
-  const groupsMatch = src.match(/const\s+SIDEBAR_GROUPS\s*=\s*(\[[\s\S]*?\n\]);/);
+  const groupsMatch =
+    src.match(/const\s+UI_SIDEBAR_GROUPS\s*=\s*(\[[\s\S]*?\n\]);/) ??
+    src.match(/const\s+SIDEBAR_GROUPS\s*=\s*(\[[\s\S]*?\n\]);/);
   if (!groupsMatch) return map;
   try {
     const groups = new Function(`return (${groupsMatch[1]});`)();
@@ -193,16 +247,38 @@ function main() {
     return ia - ib;
   });
 
+  const playerDocs: PlayerDoc[] = [];
+  if (existsSync(PLAYER_DOCS_DIR)) {
+    const playerFiles = readdirSync(PLAYER_DOCS_DIR)
+      .filter((f) => f.endsWith(".astro") && f !== "index.astro")
+      .sort((a, b) => {
+        const sa = a.replace(/\.astro$/, "");
+        const sb = b.replace(/\.astro$/, "");
+        const ia = PLAYER_DOC_ORDER.indexOf(sa);
+        const ib = PLAYER_DOC_ORDER.indexOf(sb);
+        if (ia === -1 && ib === -1) return sa.localeCompare(sb);
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
+      });
+    for (const file of playerFiles) {
+      const slug = file.replace(/\.astro$/, "");
+      const raw = readFileSync(join(PLAYER_DOCS_DIR, file), "utf8");
+      playerDocs.push(parsePlayerDocPage(slug, raw));
+    }
+  }
+
   // 1. Build llms.txt (compact index)
   const llmsLines: string[] = [
     "# Rekodo",
     "",
-    "> Nocturnal React UI component library for indie music & culture — presentational, engine-agnostic audio decks, stage setlists, physical media packaging, and accessible React + Tailwind Variants primitives.",
+    "> Nocturnal React UI component library (`@rekodo/react`) and headless audio/video playback engine (`@rekodo/player`) for indie music & culture — presentational audio decks, video monitor, HLS/DASH streaming, stage setlists, physical media packaging, and accessible React + Tailwind Variants primitives.",
     "",
     "## Quick Install",
     "",
     "```bash",
     "bun add @rekodo/react",
+    "bun add @rekodo/player # optional headless audio/video engine",
     "```",
     "",
     "Import the stylesheet once at your app entry point:",
@@ -213,9 +289,9 @@ function main() {
     "",
     "## AI & Agent Resources",
     "",
-    "- [Full Documentation (Single File)](/llms-full.txt): Complete props, usage examples, and theme tokens for all components.",
+    "- [Full Documentation (Single File)](/llms-full.txt): Complete props, usage examples, `@rekodo/player` engine guides, and theme tokens.",
     "- [Agent Skills](/docs/agent-skills): Portable SKILL.md instruction package (`skills/rekodo/`) for coding agents.",
-    "- [AGENTS.md](/AGENTS.md): Coding rules, conventions, and audio wiring guidelines for AI agents.",
+    "- [AGENTS.md](/AGENTS.md): Coding rules, conventions, and audio/video wiring guidelines for AI agents.",
     "- [DESIGN.md](/DESIGN.md): Visual design system, color restraint rules, typography, and spacing tokens.",
     "",
     "## Getting Started",
@@ -226,6 +302,15 @@ function main() {
     "- [All Components](/docs/components): Visual directory of every component.",
     "",
   ];
+
+  if (playerDocs.length > 0) {
+    llmsLines.push("## Rekodo Player (`@rekodo/player`)", "");
+    for (const item of playerDocs) {
+      const desc = item.description ? `: ${item.description}` : "";
+      llmsLines.push(`- [${item.title}](/docs/player/${item.slug})${desc}`);
+    }
+    llmsLines.push("");
+  }
 
   for (const cat of sortedCategories) {
     const items = byCategory.get(cat) ?? [];
@@ -246,17 +331,19 @@ function main() {
   const fullLines: string[] = [
     "# Rekodo — Full Documentation for LLMs",
     "",
-    "> Auto-generated complete reference covering installation, design rules, CSS theme tokens, and all components.",
+    "> Auto-generated complete reference covering `@rekodo/react` (UI), `@rekodo/player` (headless audio/video/streaming engine), design rules, CSS theme tokens, and all components.",
     "",
     "## Installation",
     "",
     "```bash",
     "bun add @rekodo/react",
+    "bun add @rekodo/player",
     "```",
     "",
     "```tsx",
     'import "@rekodo/react/styles.css";',
-    'import { CassettePlayer, Waveform, Setlist } from "@rekodo/react";',
+    'import { CassettePlayer, VideoPlayer, Waveform, Setlist } from "@rekodo/react";',
+    'import { useAudioPlayer, useVideoPlayer } from "@rekodo/player/react";',
     "```",
     "",
     "---",
@@ -273,9 +360,26 @@ function main() {
     "",
     "---",
     "",
-    `## Component API Reference (${docs.length} Components)`,
-    "",
   ];
+
+  if (playerDocs.length > 0) {
+    fullLines.push(`## Rekodo Player Reference (\`@rekodo/player\`)`, "");
+    for (const item of playerDocs) {
+      fullLines.push(`### ${item.title}`);
+      fullLines.push(`- Docs: \`/docs/player/${item.slug}\``);
+      if (item.description) {
+        fullLines.push(`- Description: ${item.description}`);
+      }
+      fullLines.push("");
+      for (const snippet of item.snippets) {
+        const lang = snippet.name === "installSnippet" ? "bash" : "tsx";
+        fullLines.push(`\`\`\`${lang}`, snippet.code, "```", "");
+      }
+    }
+    fullLines.push("---", "");
+  }
+
+  fullLines.push(`## Component API Reference (${docs.length} Components)`, "");
 
   for (const cat of sortedCategories) {
     const items = byCategory.get(cat) ?? [];
@@ -301,7 +405,7 @@ function main() {
   writeFileSync(join(PUBLIC_DIR, "llms-full.txt"), fullLines.join("\n").trim() + "\n");
 
   console.log(
-    `Generated llms.txt, llms-full.txt, AGENTS.md, and DESIGN.md in apps/docs/public (${docs.length} components indexed).`
+    `Generated llms.txt, llms-full.txt, AGENTS.md, and DESIGN.md in public/ (${docs.length} UI components, ${playerDocs.length} player guides indexed).`
   );
 }
 

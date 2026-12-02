@@ -70,10 +70,14 @@ cp -r skills/rekodo .claude/skills/rekodo`;
         <li class="flex items-start gap-2.5">
           <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span>
           <span>
-            <strong class="text-zinc-200">Controlled audio architecture:</strong> Wiring HTML5{" "}
-            <code class="font-mono text-xs text-zinc-300">&lt;audio&gt;</code>, Howler.js, or Web
-            Audio into <code class="font-mono text-xs text-zinc-300">CassettePlayer</code>,{" "}
+            <strong class="text-zinc-200">Controlled audio &amp; video architecture:</strong> Wiring{" "}
+            <code class="font-mono text-xs text-zinc-300">@rekodo/player</code> (
+            <code class="font-mono text-xs text-zinc-300">useAudioPlayer</code>,{" "}
+            <code class="font-mono text-xs text-zinc-300">useVideoPlayer</code>, HLS/DASH adapters)
+            or HTML5 media into{" "}
+            <code class="font-mono text-xs text-zinc-300">CassettePlayer</code>,{" "}
             <code class="font-mono text-xs text-zinc-300">Vinyl</code>,{" "}
+            <code class="font-mono text-xs text-zinc-300">VideoPlayer</code>,{" "}
             <code class="font-mono text-xs text-zinc-300">Waveform</code>, and{" "}
             <code class="font-mono text-xs text-zinc-300">Lyrics</code>.
           </span>
@@ -89,11 +93,14 @@ cp -r skills/rekodo .claude/skills/rekodo`;
         <li class="flex items-start gap-2.5">
           <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span>
           <span>
-            <strong class="text-zinc-200">Complete component map (43 components):</strong> Accurate
-            props for audio decks, physical media, and zero-dependency inputs like{" "}
-            <code class="font-mono text-xs text-zinc-300">Combobox</code> (searchable/creatable) and{" "}
+            <strong class="text-zinc-200">Complete component map (46 UI components + @rekodo/player):</strong>{" "}
+            Accurate props for audio/video decks (including thumbnails, chapters, captions, PiP, and
+            screenshot), physical media, and zero-dependency inputs like{" "}
+            <code class="font-mono text-xs text-zinc-300">Combobox</code>,{" "}
             <code class="font-mono text-xs text-zinc-300">DatePicker</code> /{" "}
-            <code class="font-mono text-xs text-zinc-300">Calendar</code> (single &amp; range).
+            <code class="font-mono text-xs text-zinc-300">Calendar</code>,{" "}
+            <code class="font-mono text-xs text-zinc-300">ProgressBar</code>, and{" "}
+            <code class="font-mono text-xs text-zinc-300">SubmitButton</code>.
           </span>
         </li>
         <li class="flex items-start gap-2.5">

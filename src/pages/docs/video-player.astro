@@ -16,10 +16,17 @@ export function Example() {
   return (
     <VideoPlayer
       src="/live-session.mp4"
+      poster="/video/sprite-fight/poster.webp"
+      thumbnails="/video/sprite-fight/thumbnails.vtt"
       title="SHIMOKITA LIVE ARCHIVE · REEL 04"
       meta="1080P · 24FPS"
       variant="crt"
       accent="violet"
+      chapters={[
+        { id: "opening", title: "01 / Opening", startTime: 0, endTime: 17 },
+        { id: "main", title: "02 / Main Set", startTime: 17, endTime: 71 },
+      ]}
+      enableScreenshot
     />
   );
 }`;
@@ -34,6 +41,11 @@ const props = [
     name: "poster",
     type: "string",
     description: "Poster image displayed prior to playback.",
+  },
+  {
+    name: "thumbnails",
+    type: "string",
+    description: "Optional WebVTT thumbnail sprite manifest URL (#xywh=...) for timeline scrub previews and chapter cards.",
   },
   {
     name: "title",
@@ -60,7 +72,7 @@ const props = [
   {
     name: "isPlaying",
     type: "boolean",
-    description: "Controlled playback state. Pair with any external media controller or engine.",
+    description: "Controlled playback state. Pair with @rekodo/player or any external media controller.",
   },
   {
     name: "currentTime / duration / buffered",
@@ -68,9 +80,9 @@ const props = [
     description: "Controlled timeline values in seconds.",
   },
   {
-    name: "volume / muted / isFullscreen",
+    name: "volume / muted",
     type: "number / boolean",
-    description: "Controlled volume (0..1), mute state, and fullscreen indicator.",
+    description: "Controlled volume (0..1) and mute state.",
   },
   {
     name: "playbackRate / loop",
@@ -79,14 +91,51 @@ const props = [
     description: "Controlled playback speed and loop toggle surfaced in the settings menu.",
   },
   {
+    name: "isFullscreen / isPiP",
+    type: "boolean",
+    description: "Controlled fullscreen and Picture-in-Picture states.",
+  },
+  {
     name: "qualities / quality",
     type: "string[] / string",
     description: "Optional quality options rendered inside the settings menu.",
   },
   {
-    name: "onPlayPause / onSeek / onVolumeChange / onMuteToggle / onPlaybackRateChange / onLoopChange / onPipToggle / onQualityChange / onFullscreenToggle",
+    name: "audioTracks / activeAudioTrack",
+    type: "VideoPlayerAudioTrack[] / string",
+    description: "Optional selectable audio tracks displayed under the Audio category in the settings menu.",
+  },
+  {
+    name: "subtitles / activeSubtitle",
+    type: "VideoPlayerSubtitleOption[] / string | number | null",
+    description: "Optional subtitle/caption tracks selectable inside the player controls (with built-in caption size scaling).",
+  },
+  {
+    name: "chapters",
+    type: "VideoPlayerChapter[]",
+    description: "Optional chapter markers highlighted along the seek scrubber, preview tooltip, and chapter drawer.",
+  },
+  {
+    name: "seekStep / skipStep",
+    type: "number",
+    defaultVal: "5 / 10",
+    description: "Seek step in seconds for focused scrub bar Left/Right arrows (seekStep) and skip buttons (skipStep).",
+  },
+  {
+    name: "enableScreenshot / onScreenshot",
+    type: "boolean / (dataUrl: string) => void",
+    defaultVal: "true",
+    description: "Enables the camera frame-capture button in the control bar and optionally receives the captured PNG data URL.",
+  },
+  {
+    name: "videoRef",
+    type: "React.Ref<HTMLVideoElement>",
+    description: "Optional ref forwarded to the internal <video> element (used when binding @rekodo/player useVideoPlayer().videoRef).",
+  },
+  {
+    name: "onPlayPause / onSeek / onVolumeChange / onMuteToggle / onPlaybackRateChange / onLoopChange / onPipToggle / onQualityChange / onAudioTrackChange / onSubtitleChange / onFullscreenToggle",
     type: "Callbacks",
-    description: "Transport and menu callbacks fired by the player.",
+    description: "Transport, track selection, and settings menu callbacks fired by the player.",
   },
 ];
 ---

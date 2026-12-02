@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "generate:llms": "bun scripts/generate-llms.ts",
     "prebuild": "bun scripts/generate-llms.ts",
     "build": "astro build",
     "preview": "astro preview"

@@ -18,7 +18,7 @@ npm install @rekodo/player
 pnpm add @rekodo/player`;
 
 const quickStartSnippet = `import { useAudioPlayer } from "@rekodo/player/react";
-import { Vinyl, Waveform } from "@rekodo/react";
+import { Button, Vinyl, Waveform } from "@rekodo/react";
 
 export function Deck() {
   const player = useAudioPlayer({
@@ -30,7 +30,10 @@ export function Deck() {
 
   return (
     <>
-      <Vinyl isPlaying={player.isPlaying} onPlayPause={player.toggle} />
+      <Vinyl isSpinning={player.isPlaying} showTonearm />
+      <Button onClick={() => void player.toggle()}>
+        {player.isPlaying ? "Pause" : "Play"}
+      </Button>
       <Waveform progress={player.progress} onSeek={player.seekProgress} />
     </>
   );

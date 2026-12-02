@@ -100,11 +100,15 @@ const COMPONENT_SECTIONS = [
       { name: "Alert", href: "/docs/alert", desc: "Semantic notifications with icons and dismiss action." },
       { name: "Toast", href: "/docs/toast", desc: "Ephemeral floating toast notifications." },
       { name: "Empty State", href: "/docs/empty-state", desc: "Zero-data views with default and quiet minimal variants." },
+      { name: "Progress Bar", href: "/docs/progress-bar", desc: "Determinate and indeterminate progress bars in default, segmented LED, striped, and brutalist styles." },
+      { name: "Submit State", href: "/docs/submit-state", desc: "Async SubmitButton, Spinner (ring, equalizer, dots), and LoadingState surfaces." },
       { name: "Kbd", href: "/docs/kbd", desc: "Tactile mechanical keyboard shortcut keycaps." },
       { name: "Label", href: "/docs/label", desc: "Monospace editorial label in title // subtitle format." },
     ],
   },
 ];
+
+const totalComponents = COMPONENT_SECTIONS.reduce((sum, s) => sum + s.items.length, 0);
 ---
 
 <DocsLayout
@@ -117,7 +121,7 @@ const COMPONENT_SECTIONS = [
     <!-- Header -->
     <section id="overview" class="scroll-mt-24 border-b border-zinc-800/80 pb-8">
       <div class="flex items-center gap-2 mb-3">
-        <span class="text-xs font-mono text-zinc-500">43 Components</span>
+        <span class="text-xs font-mono text-zinc-500">{totalComponents} Components</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
         Components

@@ -11,7 +11,14 @@ const QUALITY_SOURCES: Record<string, string> = {
   "720P": "https://files.vidstack.io/sprite-fight/720p.mp4",
   "480P": "https://files.vidstack.io/sprite-fight/480p.mp4",
 };
-const SAMPLE_VIDEO_POSTER = "https://files.vidstack.io/sprite-fight/poster.webp";
+const SAMPLE_VIDEO_POSTER = "/video/sprite-fight/poster.webp";
+const SAMPLE_VIDEO_THUMBNAILS = "/video/sprite-fight/thumbnails.vtt";
+const SAMPLE_CHAPTERS = [
+  { id: "opening", title: "01 / Opening", startTime: 0, endTime: 17 },
+  { id: "snail", title: "02 / Mr. Snail", startTime: 17, endTime: 45 },
+  { id: "woods", title: "03 / The Woods", startTime: 45, endTime: 71 },
+  { id: "campfire", title: "04 / Campfire", startTime: 71, endTime: 90 },
+];
 
 export function VideoPlayerDemo() {
   const [variant, setVariant] = useState<VideoPlayerVariant>("flat");
@@ -24,11 +31,17 @@ export function VideoMonitorExample() {
   return (
     <VideoPlayer
       src="https://files.vidstack.io/sprite-fight/720p.mp4"
-      poster="https://files.vidstack.io/sprite-fight/poster.webp"
+      poster="/video/sprite-fight/poster.webp"
+      thumbnails="/video/sprite-fight/thumbnails.vtt"
       title="Sprite Fright — Blender Studio"
       meta="${quality} · 24FPS"
       variant="${variant}"
       accent="${accent}"
+      chapters={[
+        { id: "opening", title: "01 / Opening", startTime: 0, endTime: 17 },
+        { id: "snail", title: "02 / Mr. Snail", startTime: 17, endTime: 45 },
+      ]}
+      enableScreenshot
     />
   );
 }`;
@@ -90,13 +103,16 @@ export function VideoMonitorExample() {
           <VideoPlayer
             src={QUALITY_SOURCES[quality]}
             poster={SAMPLE_VIDEO_POSTER}
+            thumbnails={SAMPLE_VIDEO_THUMBNAILS}
             title="Sprite Fright — Blender Studio"
             meta={`${quality} · 24FPS`}
             variant={variant}
             accent={accent}
+            chapters={SAMPLE_CHAPTERS}
             qualities={["1080P", "720P", "480P"]}
             quality={quality}
             onQualityChange={setQuality}
+            enableScreenshot
           />
           <p className="text-right font-mono text-[10px] text-zinc-500">
             Sample video: Sprite Fright © Blender Studio (CC BY 4.0)
