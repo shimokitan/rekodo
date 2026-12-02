@@ -366,7 +366,7 @@ export default function InteractiveNav({ activeNav }: Props) {
                     Rekodo
                   </span>
                   <span className="font-mono text-[11px] sm:text-xs text-zinc-500">
-                    v0.1.5
+                    v0.1.6
                   </span>
                 </div>
               </a>

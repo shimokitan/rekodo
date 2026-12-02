@@ -118,7 +118,7 @@ export function PlayerHero() {
       <section className="mx-auto max-w-3xl text-center">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-medium text-violet-300">
           <Sparkles className="h-3 w-3" />
-          <span>EXPERIMENTAL · v0.0.3</span>
+          <span>EXPERIMENTAL · v0.0.4</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08]">

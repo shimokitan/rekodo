@@ -49,7 +49,7 @@ import "@rekodo/react/styles.css";
 - [Lyrics](/docs/lyrics): Time-synced lyrics viewport and printed liner-sheet viewer with bilingual translation lines and click-to-seek support.
 - [Setlist](/docs/setlist): Live-house stage setlist sheet with Encore dividers, MC talk cues, guitar tunings, BPM/key metadata, played check-off states, and optional gaffer-tape framing.
 - [Tracklist](/docs/tracklist): Hi-fi record sleeve tracklist designed to drive AudioPlayer with active row highlighting and live Equalizer indicators.
-- [Video Player](/docs/video-player): Minimalist, engine-agnostic video player in flat, cinema, and crt presets. Works standalone with an HTML5 src or fully controlled with your own media engine.
+- [Video Player](/docs/video-player): Minimalist, engine-agnostic video player with WebVTT thumbnail scrubbing, chapters, captions, Picture-in-Picture, and screenshot capture. Works standalone with an HTML5 src or fully controlled with @rekodo/player.
 - [Vinyl](/docs/vinyl): The signature Rekodo display primitive: a rotating grooved record disc with album center label and optional mechanical tonearm.
 - [Waveform](/docs/waveform): Engine-agnostic audio waveform scrubber featuring fluid vector splines, mirrored acoustic reflection, retro stepped meters, playhead needle, and hover timestamp seeking.
 

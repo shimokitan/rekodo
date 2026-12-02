@@ -793,7 +793,7 @@ export function Example({ tracks, activeTrackId, onSelectTrack }) {
 
 #### Video Player
 - Docs: `/docs/video-player`
-- Description: Minimalist, engine-agnostic video player in flat, cinema, and crt presets. Works standalone with an HTML5 src or fully controlled with your own media engine.
+- Description: Minimalist, engine-agnostic video player with WebVTT thumbnail scrubbing, chapters, captions, Picture-in-Picture, and screenshot capture. Works standalone with an HTML5 src or fully controlled with @rekodo/player.
 
 ```tsx
 import { VideoPlayer } from "@rekodo/react";
@@ -805,8 +805,6 @@ export function Example() {
       poster="/video/sprite-fight/poster.webp"
       thumbnails="/video/sprite-fight/thumbnails.vtt"
       title="SHIMOKITA LIVE ARCHIVE · REEL 04"
-      meta="1080P · 24FPS"
-      variant="crt"
       accent="violet"
       chapters={[
         { id: "opening", title: "01 / Opening", startTime: 0, endTime: 17 },
@@ -824,9 +822,7 @@ export function Example() {
 | `poster` | `string` | — | Poster image displayed prior to playback. |
 | `thumbnails` | `string` | — | Optional WebVTT thumbnail sprite manifest URL (#xywh=...) for timeline scrub previews and chapter cards. |
 | `title` | `string` | — | Optional reel or channel label rendered in the top monitor HUD. |
-| `meta` | `string` | — | Optional mono metadata tag (e.g. '1080P · 24FPS'). |
-| `variant` | `"flat" \| "cinema" \| "crt"` | `"flat"` | Visual preset: minimalist docked bar (flat), edge-to-edge auto-fade (cinema), or subtle scanline frame (crt). |
-| `accent` | `"violet" \| "amber" \| "rose"` | `"violet"` | Accent color applied to the play button, live indicator dot, and scrubber. |
+| `accent` | `"violet" \| "amber" \| "rose" \| "emerald" \| "sky" \| "zinc"` | `"violet"` | Accent color applied to the play button, active controls, and scrubber. |
 | `isPlaying` | `boolean` | — | Controlled playback state. Pair with @rekodo/player or any external media controller. |
 | `currentTime / duration / buffered` | `number` | — | Controlled timeline values in seconds. |
 | `volume / muted` | `number / boolean` | — | Controlled volume (0..1) and mute state. |
@@ -839,6 +835,7 @@ export function Example() {
 | `seekStep / skipStep` | `number` | `5 / 10` | Seek step in seconds for focused scrub bar Left/Right arrows (seekStep) and skip buttons (skipStep). |
 | `enableScreenshot / onScreenshot` | `boolean / (dataUrl: string) => void` | `true` | Enables the camera frame-capture button in the control bar and optionally receives the captured PNG data URL. |
 | `videoRef` | `React.Ref<HTMLVideoElement>` | — | Optional ref forwarded to the internal <video> element (used when binding @rekodo/player useVideoPlayer().videoRef). |
+| `crossOrigin` | `"" \| "anonymous" \| "use-credentials"` | — | Cross-origin attribute forwarded to the internal <video> element (use 'anonymous' for CDN captions and screenshot capture). |
 | `onPlayPause / onSeek / onVolumeChange / onMuteToggle / onPlaybackRateChange / onLoopChange / onPipToggle / onQualityChange / onAudioTrackChange / onSubtitleChange / onFullscreenToggle` | `Callbacks` | — | Transport, track selection, and settings menu callbacks fired by the player. |
 
 #### Vinyl

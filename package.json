@@ -5,16 +5,18 @@
   "scripts": {
     "dev": "astro dev",
     "generate:llms": "bun scripts/generate-llms.ts",
+    "upload:r2": "bun scripts/upload-r2.ts",
     "prebuild": "bun scripts/generate-llms.ts",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "@rekodo/player": "^0.0.3",
-    "@rekodo/react": "^0.1.5",
+    "@rekodo/player": "^0.0.4",
+    "@rekodo/react": "^0.1.6",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
+    "dashjs": "^5.3.0",
     "hls.js": "^1.7.4",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",

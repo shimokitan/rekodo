@@ -42,7 +42,7 @@ export function Navbar({
                 Rekodo
               </span>
               <span className="rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-600 dark:text-zinc-400">
-                v0.1.5
+                v0.1.6
               </span>
             </div>
           </button>

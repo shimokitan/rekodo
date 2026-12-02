@@ -19,8 +19,6 @@ export function Example() {
       poster="/video/sprite-fight/poster.webp"
       thumbnails="/video/sprite-fight/thumbnails.vtt"
       title="SHIMOKITA LIVE ARCHIVE · REEL 04"
-      meta="1080P · 24FPS"
-      variant="crt"
       accent="violet"
       chapters={[
         { id: "opening", title: "01 / Opening", startTime: 0, endTime: 17 },
@@ -53,21 +51,10 @@ const props = [
     description: "Optional reel or channel label rendered in the top monitor HUD.",
   },
   {
-    name: "meta",
-    type: "string",
-    description: "Optional mono metadata tag (e.g. '1080P · 24FPS').",
-  },
-  {
-    name: "variant",
-    type: `"flat" | "cinema" | "crt"`,
-    defaultVal: `"flat"`,
-    description: "Visual preset: minimalist docked bar (flat), edge-to-edge auto-fade (cinema), or subtle scanline frame (crt).",
-  },
-  {
     name: "accent",
-    type: `"violet" | "amber" | "rose"`,
+    type: `"violet" | "amber" | "rose" | "emerald" | "sky" | "zinc"`,
     defaultVal: `"violet"`,
-    description: "Accent color applied to the play button, live indicator dot, and scrubber.",
+    description: "Accent color applied to the play button, active controls, and scrubber.",
   },
   {
     name: "isPlaying",
@@ -133,6 +120,11 @@ const props = [
     description: "Optional ref forwarded to the internal <video> element (used when binding @rekodo/player useVideoPlayer().videoRef).",
   },
   {
+    name: "crossOrigin",
+    type: `"" | "anonymous" | "use-credentials"`,
+    description: "Cross-origin attribute forwarded to the internal <video> element (use 'anonymous' for CDN captions and screenshot capture).",
+  },
+  {
     name: "onPlayPause / onSeek / onVolumeChange / onMuteToggle / onPlaybackRateChange / onLoopChange / onPipToggle / onQualityChange / onAudioTrackChange / onSubtitleChange / onFullscreenToggle",
     type: "Callbacks",
     description: "Transport, track selection, and settings menu callbacks fired by the player.",
@@ -152,11 +144,7 @@ const props = [
         Video Player
       </h1>
       <p class="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-        Minimalist, engine-agnostic video player in{" "}
-        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">flat</code>,{" "}
-        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">cinema</code>, and{" "}
-        <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">crt</code>{" "}
-        presets. Works standalone with an HTML5 <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">src</code> or fully controlled with your own media engine.
+        Minimalist, engine-agnostic video player with WebVTT thumbnail scrubbing, chapters, captions, Picture-in-Picture, and screenshot capture. Works standalone with an HTML5 <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">src</code> or fully controlled with <code class="rounded-md bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-violet-600 dark:text-violet-300">@rekodo/player</code>.
       </p>
     </header>
 
