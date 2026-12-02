@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import {
   AlbumArt,
+  AudioPlayer,
   Avatar,
   Badge,
   Breadcrumb,
@@ -488,36 +489,48 @@ export function OverviewHero() {
                     onSeek={setProgress}
                   />
                 ) : (
-                  <div className="flex w-full flex-col items-center gap-6">
-                    <Vinyl isSpinning={isPlaying} size="md" showTonearm />
-                    <div className="flex w-full items-center justify-between gap-4 border-t border-zinc-900 pt-5">
-                      <button
-                        type="button"
-                        onClick={() => setIsPlaying((p) => !p)}
-                        className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 text-xs font-medium text-white transition-colors hover:border-zinc-700 hover:bg-zinc-800 cursor-pointer"
-                      >
-                        {isPlaying ? (
-                          <>
-                            <Pause className="h-3.5 w-3.5" />
-                            Pause Deck
-                          </>
-                        ) : (
-                          <>
-                            <Play className="h-3.5 w-3.5" />
-                            Spin Deck
-                          </>
-                        )}
-                      </button>
-                      <Knob
-                        value={tone}
-                        onValueChange={setTone}
-                        min={0}
-                        max={100}
-                        size="sm"
-                        label="Tone"
-                      />
-                    </div>
-                  </div>
+                  <AudioPlayer
+                    variant="square"
+                    isPlaying={isPlaying}
+                    currentTime={progress * trackDuration}
+                    duration={trackDuration}
+                    onPlayChange={setIsPlaying}
+                    onSeek={(sec) =>
+                      setProgress(
+                        trackDuration > 0
+                          ? Math.max(0, Math.min(1, sec / trackDuration))
+                          : 0
+                      )
+                    }
+                    onNext={() => {
+                      const idx = SHOWCASE_TRACKS.findIndex(
+                        (t) => t.id === activeTrackId
+                      );
+                      const next =
+                        SHOWCASE_TRACKS[(idx + 1) % SHOWCASE_TRACKS.length];
+                      setActiveTrackId(next.id);
+                      setProgress(0);
+                    }}
+                    onPrev={() => {
+                      const idx = SHOWCASE_TRACKS.findIndex(
+                        (t) => t.id === activeTrackId
+                      );
+                      const prev =
+                        SHOWCASE_TRACKS[
+                          (idx - 1 + SHOWCASE_TRACKS.length) %
+                            SHOWCASE_TRACKS.length
+                        ];
+                      setActiveTrackId(prev.id);
+                      setProgress(0);
+                    }}
+                    track={{
+                      title: activeTrack.title,
+                      artist: activeTrack.artist,
+                      cover: activeTrack.cover,
+                      format: activeTrack.format,
+                      duration: trackDuration,
+                    }}
+                  />
                 )}
               </div>
 
