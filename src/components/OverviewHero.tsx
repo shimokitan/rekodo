@@ -344,6 +344,13 @@ export function OverviewHero() {
 
       {/* ── 1. HERO ── */}
       <section className="mx-auto max-w-3xl text-center">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800/90 bg-zinc-950/80 px-3.5 py-1 font-mono text-[11px] font-medium text-zinc-300">
+          <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+          <span>@rekodo/react</span>
+          <span className="text-zinc-600">·</span>
+          <span className="text-violet-300">v0.1.7</span>
+        </div>
+
         <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08]">
           Nocturnal UI for{" "}
           <span className="text-zinc-400">indie music &amp; culture.</span>

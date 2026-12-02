@@ -19,7 +19,7 @@ const PRODUCTS = [
   {
     id: "ui",
     name: "Rekodo UI",
-    href: "/docs/introduction",
+    href: "/",
     description: "Tactile React UI primitives for indie music & audio apps.",
     badge: null as string | null,
     icon: Layers,
@@ -35,12 +35,33 @@ const PRODUCTS = [
   },
 ];
 
+const DOCS_LINKS = [
+  {
+    id: "ui-docs",
+    name: "Rekodo UI",
+    href: "/docs/introduction",
+    description: "Components, theming, and API reference for @rekodo/react.",
+    badge: null as string | null,
+    icon: Layers,
+  },
+  {
+    id: "player-docs",
+    name: "Rekodo Player",
+    href: "/docs/player/introduction",
+    description: "Headless audio, video, HLS/DASH streaming, and React hooks.",
+    badge: "Experimental",
+    icon: Disc3,
+  },
+];
+
 export default function InteractiveNav({ activeNav }: Props) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [docsOpen, setDocsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const productsRef = useRef<HTMLDivElement | null>(null);
+  const docsRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,6 +81,7 @@ export default function InteractiveNav({ activeNav }: Props) {
         setSearchOpen(false);
         setMobileMenuOpen(false);
         setProductsOpen(false);
+        setDocsOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -67,41 +89,41 @@ export default function InteractiveNav({ activeNav }: Props) {
   }, []);
 
   useEffect(() => {
-    if (!productsOpen) return;
+    if (!productsOpen && !docsOpen) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
+      const target = e.target as Node;
+      if (productsRef.current && !productsRef.current.contains(target)) {
         setProductsOpen(false);
+      }
+      if (docsRef.current && !docsRef.current.contains(target)) {
+        setDocsOpen(false);
       }
     };
     document.addEventListener("mousedown", onPointerDown);
     return () => document.removeEventListener("mousedown", onPointerDown);
-  }, [productsOpen]);
-
-  const navItems = [
-    { href: "/docs", label: "Docs", id: "docs" as const },
-  ];
+  }, [productsOpen, docsOpen]);
 
   const isHome = activeNav === "overview" || activeNav === "player";
 
   const productsDropdown = (pill: boolean) => (
-    <div ref={dropdownRef} className="relative">
+    <div ref={productsRef} className="relative">
       <button
         type="button"
-        onClick={() => setProductsOpen((prev) => !prev)}
+        onClick={() => {
+          setDocsOpen(false);
+          setProductsOpen((prev) => !prev);
+        }}
         aria-expanded={productsOpen}
         aria-haspopup="menu"
         className={`inline-flex items-center gap-1.5 font-medium transition-colors cursor-pointer ${
           pill
             ? `rounded-full px-4 py-1.5 text-xs sm:text-sm ${
-                productsOpen || activeNav === "player"
+                productsOpen || activeNav === "overview" || activeNav === "player"
                   ? "text-white bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
                   : "text-zinc-400 hover:text-white hover:bg-white/5"
               }`
             : `rounded-lg px-3.5 py-1.5 text-sm ${
-                productsOpen || activeNav === "player"
+                productsOpen
                   ? "text-white bg-zinc-800/80"
                   : "text-zinc-400 hover:text-white hover:bg-zinc-900/70"
               }`
@@ -127,8 +149,8 @@ export default function InteractiveNav({ activeNav }: Props) {
             {PRODUCTS.map((product) => {
               const Icon = product.icon;
               const isCurrent =
-                (product.id === "player" && activeNav === "player") ||
-                (product.id === "ui" && activeNav === "docs");
+                (product.id === "ui" && activeNav === "overview") ||
+                (product.id === "player" && activeNav === "player");
               return (
                 <a
                   key={product.id}
@@ -174,6 +196,87 @@ export default function InteractiveNav({ activeNav }: Props) {
     </div>
   );
 
+  const docsDropdown = (pill: boolean) => (
+    <div ref={docsRef} className="relative">
+      <button
+        type="button"
+        onClick={() => {
+          setProductsOpen(false);
+          setDocsOpen((prev) => !prev);
+        }}
+        aria-expanded={docsOpen}
+        aria-haspopup="menu"
+        className={`relative inline-flex items-center gap-1.5 font-medium transition-colors cursor-pointer ${
+          pill
+            ? `rounded-full px-4 py-1.5 text-xs sm:text-sm ${
+                docsOpen || activeNav === "docs"
+                  ? "text-white bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+                  : "text-zinc-400 hover:text-white hover:bg-white/5"
+              }`
+            : `rounded-lg px-3.5 py-1.5 text-sm ${
+                docsOpen || activeNav === "docs"
+                  ? "text-white bg-zinc-800/80"
+                  : "text-zinc-400 hover:text-white hover:bg-zinc-900/70"
+              }`
+        }`}
+      >
+        <span>Docs</span>
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+            docsOpen ? "rotate-180 text-violet-400" : "text-zinc-500"
+          }`}
+        />
+        {!pill && activeNav === "docs" && (
+          <span className="absolute inset-x-3 -bottom-[17px] sm:-bottom-[19px] h-0.5 rounded-full bg-violet-500" />
+        )}
+      </button>
+
+      {docsOpen && (
+        <div
+          role="menu"
+          className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[340px] rounded-2xl border border-zinc-800/90 bg-zinc-950/95 p-2 backdrop-blur-2xl shadow-[0_16px_48px_rgba(0,0,0,0.75)]"
+        >
+          <div className="px-2.5 pt-1.5 pb-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+            Documentation
+          </div>
+          <div className="flex flex-col gap-1">
+            {DOCS_LINKS.map((doc) => {
+              const Icon = doc.icon;
+              return (
+                <a
+                  key={doc.id}
+                  href={doc.href}
+                  role="menuitem"
+                  onClick={() => setDocsOpen(false)}
+                  className="group flex items-start gap-3 rounded-xl border border-transparent p-2.5 transition-colors hover:bg-zinc-900/70 hover:border-zinc-800/80"
+                >
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 group-hover:border-violet-500/30 group-hover:text-violet-300 transition-colors">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-medium text-zinc-100 group-hover:text-white">
+                        {doc.name}
+                      </span>
+                      {doc.badge && (
+                        <span className="rounded-full border border-violet-500/35 bg-violet-500/15 px-2 py-0.5 font-mono text-[10px] font-medium text-violet-300">
+                          {doc.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">
+                      {doc.description}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   const searchButton = (
     <button
       onClick={() => setSearchOpen(true)}
@@ -198,7 +301,7 @@ export default function InteractiveNav({ activeNav }: Props) {
 
   const githubLink = (
     <a
-      href="https://github.com/shimokitan/rekodo"
+      href="https://github.com/rekododev/rekodo"
       target="_blank"
       rel="noreferrer"
       aria-label="GitHub repository"
@@ -249,25 +352,10 @@ export default function InteractiveNav({ activeNav }: Props) {
                 </a>
               </div>
 
-              {/* Center: Products Dropdown + Docs Navigation Link */}
+              {/* Center: Products Dropdown + Docs Dropdown */}
               <nav className="hidden md:flex items-center justify-center gap-1 absolute left-1/2 -translate-x-1/2">
                 {productsDropdown(true)}
-                {navItems.map((item) => {
-                  const isActive = activeNav === item.id;
-                  return (
-                    <a
-                      key={item.id}
-                      href={item.href}
-                      className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
-                        isActive
-                          ? "text-white bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
-                          : "text-zinc-400 hover:text-white hover:bg-white/5"
-                      }`}
-                    >
-                      {item.label}
-                    </a>
-                  );
-                })}
+                {docsDropdown(true)}
               </nav>
 
               {/* Right controls */}
@@ -322,24 +410,20 @@ export default function InteractiveNav({ activeNav }: Props) {
 
                   <div className="my-1 border-t border-zinc-800/80" />
 
-                  {navItems.map((item) => {
-                    const isActive = activeNav === item.id;
-                    return (
-                      <a
-                        key={item.id}
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-                          isActive
-                            ? "bg-violet-500/15 text-violet-400 font-semibold"
-                            : "text-zinc-400 hover:bg-white/5 hover:text-white"
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        <ArrowRight className="h-3.5 w-3.5 text-zinc-600" />
-                      </a>
-                    );
-                  })}
+                  <div className="px-2 pt-1 pb-1 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                    Docs
+                  </div>
+                  {DOCS_LINKS.map((doc) => (
+                    <a
+                      key={doc.id}
+                      href={doc.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
+                    >
+                      <span>{doc.name} Docs</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-zinc-600" />
+                    </a>
+                  ))}
                 </nav>
               </div>
             )}
@@ -361,39 +445,16 @@ export default function InteractiveNav({ activeNav }: Props) {
                   className="h-5 w-5 sm:h-6 sm:w-6"
                 />
 
-                <div className="flex items-baseline gap-2">
-                  <span className="font-semibold text-sm sm:text-base tracking-tight text-white select-none">
-                    Rekodo
-                  </span>
-                  <span className="font-mono text-[11px] sm:text-xs text-zinc-500">
-                    v0.1.7
-                  </span>
-                </div>
+                <span className="font-semibold text-sm sm:text-base tracking-tight text-white select-none">
+                  Rekodo
+                </span>
               </a>
             </div>
 
-            {/* Center: Products Dropdown + Docs link */}
+            {/* Center: Products Dropdown + Docs Dropdown */}
             <nav className="hidden md:flex items-center justify-center gap-1 absolute left-1/2 -translate-x-1/2">
               {productsDropdown(false)}
-              {navItems.map((item) => {
-                const isActive = activeNav === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    className={`relative rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                      isActive
-                        ? "text-white bg-zinc-800/80"
-                        : "text-zinc-400 hover:text-white hover:bg-zinc-900/70"
-                    }`}
-                  >
-                    {item.label}
-                    {isActive && (
-                      <span className="absolute inset-x-3 -bottom-[17px] sm:-bottom-[19px] h-0.5 rounded-full bg-violet-500" />
-                    )}
-                  </a>
-                );
-              })}
+              {docsDropdown(false)}
             </nav>
 
             {/* Right controls */}

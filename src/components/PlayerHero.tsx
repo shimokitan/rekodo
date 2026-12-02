@@ -107,7 +107,7 @@ export function PlayerHero() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-28 sm:pb-36">
+    <div className="relative mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-16">
       {/* Subtle top nocturnal glow — single muted violet hue (matches homepage) */}
       <div
         aria-hidden="true"
@@ -116,9 +116,13 @@ export function PlayerHero() {
 
       {/* ── 1. HERO (matches homepage OverviewHero rhythm) ── */}
       <section className="mx-auto max-w-3xl text-center">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-medium text-violet-300">
-          <Sparkles className="h-3 w-3" />
-          <span>EXPERIMENTAL · v0.0.5</span>
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800/90 bg-zinc-950/80 px-3.5 py-1 font-mono text-[11px] font-medium text-zinc-300">
+          <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+          <span>@rekodo/player</span>
+          <span className="text-zinc-600">·</span>
+          <span className="text-violet-300">v0.0.5</span>
+          <span className="text-zinc-600">·</span>
+          <span className="text-zinc-400">Experimental</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08]">
@@ -199,35 +203,83 @@ export function PlayerHero() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {PLAYGROUNDS.map((item) => {
             const Icon = item.icon;
+            const isAudio = item.href.includes("/audio");
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/85 p-6 sm:p-8 backdrop-blur-xl transition-colors hover:border-violet-500/40"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-950/90 backdrop-blur-xl transition-all hover:border-violet-500/40"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-                      {item.eyebrow}
-                    </span>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300 transition-colors group-hover:border-violet-500/40 group-hover:text-violet-300">
-                      <Icon className="h-4 w-4" />
+                {/* Top Deck Strip */}
+                <div className="flex items-center justify-between border-b border-zinc-800/80 bg-black/50 px-5 py-3">
+                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-violet-400/80" />
+                    <span>{item.eyebrow}</span>
+                  </div>
+                  <span className="font-mono text-[11px] text-zinc-500 group-hover:text-zinc-300 transition-colors">
+                    {item.href}
+                  </span>
+                </div>
+
+                {/* Body */}
+                <div className="flex-1 p-6 sm:p-7 space-y-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-2">
+                      <h3 className="text-xl font-semibold tracking-tight text-white group-hover:text-violet-200 transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-zinc-400">
+                        {item.description}
+                      </p>
+                    </div>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/90 text-zinc-300 transition-colors group-hover:border-violet-500/40 group-hover:bg-violet-500/10 group-hover:text-violet-300">
+                      <Icon className="h-4.5 w-4.5" />
                     </span>
                   </div>
 
-                  <div className="space-y-2">
-                    <h3 className="text-xl font-semibold tracking-tight text-white">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-zinc-400">
-                      {item.description}
-                    </p>
+                  {/* Subtle Deck Preview Strip */}
+                  <div className="rounded-xl border border-zinc-800/80 bg-black/60 px-4 py-3">
+                    {isAudio ? (
+                      <div className="flex items-center justify-between gap-4">
+                        <div className="flex h-7 flex-1 items-end gap-[3px]">
+                          {[28, 46, 38, 72, 92, 64, 84, 52, 76, 95, 68, 44, 62, 82, 56, 36, 58, 74, 48, 32].map(
+                            (h, idx) => (
+                              <span
+                                key={idx}
+                                className={`flex-1 rounded-full transition-colors ${
+                                  idx < 9
+                                    ? "bg-violet-500/80 group-hover:bg-violet-400"
+                                    : "bg-zinc-800 group-hover:bg-zinc-700"
+                                }`}
+                                style={{ height: `${h}%` }}
+                              />
+                            )
+                          )}
+                        </div>
+                        <span className="shrink-0 font-mono text-[10px] text-zinc-500">
+                          HLS · DASH · MP3
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                          <span>720P / 480P / 360P</span>
+                          <span>HLS · DASH · MP4</span>
+                        </div>
+                        <div className="grid grid-cols-12 gap-1">
+                          <span className="col-span-4 h-1.5 rounded-full bg-violet-500/80 group-hover:bg-violet-400 transition-colors" />
+                          <span className="col-span-3 h-1.5 rounded-full bg-zinc-700" />
+                          <span className="col-span-3 h-1.5 rounded-full bg-zinc-800" />
+                          <span className="col-span-2 h-1.5 rounded-full bg-zinc-800" />
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
@@ -239,9 +291,10 @@ export function PlayerHero() {
                   </div>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between border-t border-zinc-800/80 pt-5 text-sm font-medium text-zinc-200 group-hover:text-white">
+                {/* Footer Action */}
+                <div className="flex items-center justify-between border-t border-zinc-800/80 bg-black/30 px-6 py-4 text-sm font-medium text-zinc-200 group-hover:text-white transition-colors">
                   <span>Open {item.title}</span>
-                  <ArrowRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:text-violet-400" />
+                  <ArrowRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:translate-x-1 group-hover:text-violet-400" />
                 </div>
               </a>
             );
@@ -296,12 +349,14 @@ export function PlayerHero() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-800/80 border border-zinc-800/80 rounded-xl overflow-hidden">
-          {SUBPATHS.map((item) => (
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-px bg-zinc-800/80 border border-zinc-800/80 rounded-xl overflow-hidden">
+          {SUBPATHS.map((item, idx) => (
             <a
               key={item.pkg}
               href={item.href}
-              className="group bg-zinc-950/90 p-6 space-y-2 transition-colors hover:bg-zinc-900/70"
+              className={`group bg-zinc-950/90 p-6 space-y-2 transition-colors hover:bg-zinc-900/70 ${
+                idx < 3 ? "md:col-span-2" : "md:col-span-3"
+              }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <code className="font-mono text-xs font-semibold text-white group-hover:text-violet-300 transition-colors">

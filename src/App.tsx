@@ -62,7 +62,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/60 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1400px] flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-6">
+        <div className="mx-auto flex max-w-[1200px] flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center gap-2.5">
             <div className="h-2.5 w-2.5 rotate-45 rounded-[1px] bg-violet-600 dark:bg-violet-500" />
             <span className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">

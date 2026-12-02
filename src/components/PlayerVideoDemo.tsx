@@ -511,7 +511,7 @@ export function PlayerVideoDemo() {
   const codeMeta = PRESET_CODE_META[preset];
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-28 space-y-10">
+    <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 space-y-10">
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-6">
         <div className="space-y-2">

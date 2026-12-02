@@ -37,14 +37,9 @@ export function Navbar({
               className="h-5 w-5 sm:h-6 sm:w-6"
             />
 
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-base sm:text-lg tracking-tight text-zinc-950 dark:text-white select-none">
-                Rekodo
-              </span>
-              <span className="rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-600 dark:text-zinc-400">
-                v0.1.7
-              </span>
-            </div>
+            <span className="font-semibold text-base sm:text-lg tracking-tight text-zinc-950 dark:text-white select-none">
+              Rekodo
+            </span>
           </button>
         </div>
 
@@ -97,7 +92,7 @@ export function Navbar({
           </button>
 
           <a
-            href="https://github.com/shimokitan/rekodo"
+            href="https://github.com/rekododev/rekodo"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub repository"

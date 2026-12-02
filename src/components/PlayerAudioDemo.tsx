@@ -75,7 +75,8 @@ function createLazyDashAdapter(): StreamingAdapter {
 }
 
 const AUDIO_BASE_URL = (
-  import.meta.env.PUBLIC_AUDIO_BASE_URL || "/audio/tranquil-trails"
+  import.meta.env.PUBLIC_AUDIO_BASE_URL ||
+  "https://cdn.rekodo.shimokitan.live/audio/tranquil-trails"
 ).replace(/\/+$/, "");
 
 const ALBUM_COVER = `${AUDIO_BASE_URL}/cover.webp`;
@@ -565,7 +566,7 @@ export function PlayerAudioDemo() {
     : undefined;
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-28 space-y-10">
+    <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 space-y-10">
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-6">
         <div className="space-y-2">
